@@ -1,0 +1,1770 @@
+{
+  "GHSA-g3hv-75wg-m249": {
+    "source": {
+      "ghsa_id": "GHSA-g3hv-75wg-m249",
+      "cve_id": "CVE-2026-118764",
+      "url": "https://api.github.com/advisories/GHSA-g3hv-75wg-m249",
+      "html_url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+      "summary": "minimatch has potential denial of service via globparts amplification",
+      "type": "reviewed",
+      "severity": "medium",
+      "repository_advisory_url": "https://api.github.com/repos/isaacs/minimatch/security-advisories/GHSA-g3hv-75wg-m249",
+      "source_code_location": "https://github.com/isaacs/minimatch",
+      "identifiers": [
+        {
+          "value": "GHSA-g3hv-75wg-m249",
+          "type": "GHSA"
+        },
+        {
+          "value": "CVE-2026-118764",
+          "type": "CVE"
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/minimatch/security/advisories/GHSA-g3hv-75wg-m249",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-118764",
+        "https://github.com/isaacs/minimatch/commit/77a0f5c4b80bdc641c3c930a1d9edf5ad2db57f8",
+        "https://github.com/isaacs/minimatch/releases/tag/v11.0.1",
+        "https://github.com/isaacs/minimatch/commit/297b6c1a01f2410b3ba1ebed14ba222d0c3c1033",
+        "https://github.com/isaacs/minimatch/commit/fd0b3ab9cbc5bf1aff1c99f1f46e413c2b3340da",
+        "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+      ],
+      "published_at": "2026-10-30T23:09:55Z",
+      "updated_at": "2026-11-04T16:50:04Z",
+      "github_reviewed_at": "2026-10-30T23:09:55Z",
+      "nvd_published_at": "2026-10-29T17:18:07Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "minimatch"
+          },
+          "vulnerable_version_range": ">= 7.0.0, < 11.0.1",
+          "first_patched_version": "11.0.1",
+          "vulnerable_functions": []
+        }
+      ],
+      "cvss_severities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0.0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+          "score": 6.9
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-405",
+          "name": "Asymmetric Resource Consumption (Amplification)"
+        }
+      ],
+      "credits": [
+        {
+          "user": {
+            "login": "b1nv0id",
+            "id": 194707351,
+            "node_id": "U_kgDOC5r_lw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/194707351?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/b1nv0id",
+            "html_url": "https://github.com/b1nv0id",
+            "followers_url": "https://api.github.com/users/b1nv0id/followers",
+            "following_url": "https://api.github.com/users/b1nv0id/following{/other_user}",
+            "gists_url": "https://api.github.com/users/b1nv0id/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/b1nv0id/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/b1nv0id/subscriptions",
+            "organizations_url": "https://api.github.com/users/b1nv0id/orgs",
+            "repos_url": "https://api.github.com/users/b1nv0id/repos",
+            "events_url": "https://api.github.com/users/b1nv0id/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/b1nv0id/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "reporter"
+        },
+        {
+          "user": {
+            "login": "ramonpzg",
+            "id": 40837339,
+            "node_id": "MDQ6VXNlcjQwODM3MzM5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/40837339?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/ramonpzg",
+            "html_url": "https://github.com/ramonpzg",
+            "followers_url": "https://api.github.com/users/ramonpzg/followers",
+            "following_url": "https://api.github.com/users/ramonpzg/following{/other_user}",
+            "gists_url": "https://api.github.com/users/ramonpzg/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/ramonpzg/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/ramonpzg/subscriptions",
+            "organizations_url": "https://api.github.com/users/ramonpzg/orgs",
+            "repos_url": "https://api.github.com/users/ramonpzg/repos",
+            "events_url": "https://api.github.com/users/ramonpzg/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/ramonpzg/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        },
+        {
+          "user": {
+            "login": "mgx-systems",
+            "id": 290883849,
+            "node_id": "U_kgDOEVaJCQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/290883849?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/mgx-systems",
+            "html_url": "https://github.com/mgx-systems",
+            "followers_url": "https://api.github.com/users/mgx-systems/followers",
+            "following_url": "https://api.github.com/users/mgx-systems/following{/other_user}",
+            "gists_url": "https://api.github.com/users/mgx-systems/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/mgx-systems/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/mgx-systems/subscriptions",
+            "organizations_url": "https://api.github.com/users/mgx-systems/orgs",
+            "repos_url": "https://api.github.com/users/mgx-systems/repos",
+            "events_url": "https://api.github.com/users/mgx-systems/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/mgx-systems/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        },
+        {
+          "user": {
+            "login": "1abcdefggs",
+            "id": 121541219,
+            "node_id": "U_kgDOBz6SYw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/121541219?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/1abcdefggs",
+            "html_url": "https://github.com/1abcdefggs",
+            "followers_url": "https://api.github.com/users/1abcdefggs/followers",
+            "following_url": "https://api.github.com/users/1abcdefggs/following{/other_user}",
+            "gists_url": "https://api.github.com/users/1abcdefggs/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/1abcdefggs/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/1abcdefggs/subscriptions",
+            "organizations_url": "https://api.github.com/users/1abcdefggs/orgs",
+            "repos_url": "https://api.github.com/users/1abcdefggs/repos",
+            "events_url": "https://api.github.com/users/1abcdefggs/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/1abcdefggs/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        },
+        {
+          "user": {
+            "login": "khucanhduy9-cloud",
+            "id": 261466627,
+            "node_id": "U_kgDOD5WqAw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/261466627?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/khucanhduy9-cloud",
+            "html_url": "https://github.com/khucanhduy9-cloud",
+            "followers_url": "https://api.github.com/users/khucanhduy9-cloud/followers",
+            "following_url": "https://api.github.com/users/khucanhduy9-cloud/following{/other_user}",
+            "gists_url": "https://api.github.com/users/khucanhduy9-cloud/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/khucanhduy9-cloud/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/khucanhduy9-cloud/subscriptions",
+            "organizations_url": "https://api.github.com/users/khucanhduy9-cloud/orgs",
+            "repos_url": "https://api.github.com/users/khucanhduy9-cloud/repos",
+            "events_url": "https://api.github.com/users/khucanhduy9-cloud/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/khucanhduy9-cloud/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        },
+        {
+          "user": {
+            "login": "worldwideskier-alpine",
+            "id": 235633743,
+            "node_id": "U_kgDODgt8Tw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/235633743?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/worldwideskier-alpine",
+            "html_url": "https://github.com/worldwideskier-alpine",
+            "followers_url": "https://api.github.com/users/worldwideskier-alpine/followers",
+            "following_url": "https://api.github.com/users/worldwideskier-alpine/following{/other_user}",
+            "gists_url": "https://api.github.com/users/worldwideskier-alpine/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/worldwideskier-alpine/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/worldwideskier-alpine/subscriptions",
+            "organizations_url": "https://api.github.com/users/worldwideskier-alpine/orgs",
+            "repos_url": "https://api.github.com/users/worldwideskier-alpine/repos",
+            "events_url": "https://api.github.com/users/worldwideskier-alpine/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/worldwideskier-alpine/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        },
+        {
+          "user": {
+            "login": "yadinesh1",
+            "id": 192731341,
+            "node_id": "U_kgDOC3zYzQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/192731341?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/yadinesh1",
+            "html_url": "https://github.com/yadinesh1",
+            "followers_url": "https://api.github.com/users/yadinesh1/followers",
+            "following_url": "https://api.github.com/users/yadinesh1/following{/other_user}",
+            "gists_url": "https://api.github.com/users/yadinesh1/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/yadinesh1/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/yadinesh1/subscriptions",
+            "organizations_url": "https://api.github.com/users/yadinesh1/orgs",
+            "repos_url": "https://api.github.com/users/yadinesh1/repos",
+            "events_url": "https://api.github.com/users/yadinesh1/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/yadinesh1/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        }
+      ],
+      "comments": 2,
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "epss": {
+        "percentage": 0.00301,
+        "percentile": 0.22997
+      }
+    },
+    "installed": "minimatch 10.1.1 backend. Les versions frontend 3.1.5 et 5.1.9 sortent de la plage actualisée.",
+    "exposure": "La condition est un motif glob hostile. Aucun motif client transmis à cette dépendance dans les routes contrôlées."
+  },
+  "GHSA-r4q5-vmmm-2653": {
+    "source": {
+      "ghsa_id": "GHSA-r4q5-vmmm-2653",
+      "cve_id": "CVE-2026-40895",
+      "url": "https://api.github.com/advisories/GHSA-r4q5-vmmm-2653",
+      "html_url": "https://github.com/advisories/GHSA-r4q5-vmmm-2653",
+      "summary": "follow-redirects leaks Custom Authentication Headers to Cross-Domain Redirect Targets",
+      "type": "reviewed",
+      "severity": "medium",
+      "repository_advisory_url": "https://api.github.com/repos/follow-redirects/follow-redirects/security-advisories/GHSA-r4q5-vmmm-2653",
+      "source_code_location": "https://github.com/follow-redirects/follow-redirects",
+      "identifiers": [
+        {
+          "value": "GHSA-r4q5-vmmm-2653",
+          "type": "GHSA"
+        },
+        {
+          "value": "CVE-2026-40895",
+          "type": "CVE"
+        }
+      ],
+      "references": [
+        "https://github.com/follow-redirects/follow-redirects/security/advisories/GHSA-r4q5-vmmm-2653",
+        "https://github.com/follow-redirects/follow-redirects/commit/844c4d302ac963d29bdb5dc1754ec7df3d70d7f9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-40895",
+        "https://github.com/advisories/GHSA-r4q5-vmmm-2653"
+      ],
+      "published_at": "2026-04-14T01:11:11Z",
+      "updated_at": "2026-11-02T23:19:21Z",
+      "github_reviewed_at": "2026-04-14T01:11:11Z",
+      "nvd_published_at": "2026-04-21T21:16:44Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "follow-redirects"
+          },
+          "vulnerable_version_range": "<= 1.15.11",
+          "first_patched_version": "1.16.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "cvss_severities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0.0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+          "score": 6.9
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-200",
+          "name": "Exposure of Sensitive Information to an Unauthorized Actor"
+        }
+      ],
+      "credits": [
+        {
+          "user": {
+            "login": "Den-Sec",
+            "id": 156823722,
+            "node_id": "U_kgDOCVjwqg",
+            "avatar_url": "https://avatars.githubusercontent.com/u/156823722?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Den-Sec",
+            "html_url": "https://github.com/Den-Sec",
+            "followers_url": "https://api.github.com/users/Den-Sec/followers",
+            "following_url": "https://api.github.com/users/Den-Sec/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Den-Sec/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Den-Sec/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Den-Sec/subscriptions",
+            "organizations_url": "https://api.github.com/users/Den-Sec/orgs",
+            "repos_url": "https://api.github.com/users/Den-Sec/repos",
+            "events_url": "https://api.github.com/users/Den-Sec/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Den-Sec/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "reporter"
+        }
+      ],
+      "comments": 8,
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "epss": {
+        "percentage": 0.00486,
+        "percentile": 0.41568
+      }
+    },
+    "installed": "follow-redirects 1.15.11 via Axios frontend.",
+    "exposure": "La fuite nécessite l’adaptateur HTTP Node et un en-tête personnalisé lors d’une redirection interorigine. La SPA utilise le transport navigateur et le compagnon utilise son propre fetch."
+  },
+  "GHSA-f23m-r3pf-42rh": {
+    "source": {
+      "ghsa_id": "GHSA-f23m-r3pf-42rh",
+      "cve_id": "CVE-2026-2950",
+      "url": "https://api.github.com/advisories/GHSA-f23m-r3pf-42rh",
+      "html_url": "https://github.com/advisories/GHSA-f23m-r3pf-42rh",
+      "summary": "lodash vulnerable to prototype pollution via array-path bypass in `_.unset`, `_.omit`, and `_.pullAt",
+      "type": "reviewed",
+      "severity": "medium",
+      "repository_advisory_url": "https://api.github.com/repos/lodash/lodash/security-advisories/GHSA-f23m-r3pf-42rh",
+      "source_code_location": "https://github.com/lodash/lodash",
+      "identifiers": [
+        {
+          "value": "GHSA-f23m-r3pf-42rh",
+          "type": "GHSA"
+        },
+        {
+          "value": "CVE-2026-2950",
+          "type": "CVE"
+        }
+      ],
+      "references": [
+        "https://github.com/lodash/lodash/security/advisories/GHSA-f23m-r3pf-42rh",
+        "https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-2950",
+        "https://github.com/lodash/lodash/commit/4f0e376589e1889e8993e212a5c9041112ad178e",
+        "https://github.com/lodash/lodash/commit/87e6676934f7b4450fad68c35f0325ba165b48f8",
+        "https://github.com/lodash/lodash/commit/bbcf0036d27ef936f175bf26e73e247994d8e1e4",
+        "https://github.com/lodash/lodash/commit/db27b6bb14b12a1451b20edf87dfe307b87a337d",
+        "https://github.com/lodash/lodash/commit/fe8d32eda854377349a4f922ab7655c8e5df9a0b",
+        "https://cna.openjsf.org/security-advisories.html",
+        "https://github.com/lodash/lodash/releases/tag/4.18.1",
+        "https://github.com/advisories/GHSA-f23m-r3pf-42rh"
+      ],
+      "published_at": "2026-04-01T23:50:27Z",
+      "updated_at": "2026-11-03T15:37:13Z",
+      "github_reviewed_at": "2026-04-01T23:50:27Z",
+      "nvd_published_at": "2026-03-31T20:16:26Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash"
+          },
+          "vulnerable_version_range": "= 4.17.23",
+          "first_patched_version": "4.18.1",
+          "vulnerable_functions": []
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash-es"
+          },
+          "vulnerable_version_range": "= 4.17.23",
+          "first_patched_version": "4.18.1",
+          "vulnerable_functions": []
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash-amd"
+          },
+          "vulnerable_version_range": "= 4.17.23",
+          "first_patched_version": "4.18.1",
+          "vulnerable_functions": []
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash.unset"
+          },
+          "vulnerable_version_range": "< 4.18.0",
+          "first_patched_version": "4.18.0",
+          "vulnerable_functions": []
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash.omit"
+          },
+          "vulnerable_version_range": "< 4.18.0",
+          "first_patched_version": "4.18.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "cvss_severities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "score": 6.5
+        },
+        "cvss_v4": {
+          "vector_string": null,
+          "score": 0.0
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-1321",
+          "name": "Improperly Controlled Modification of Object Prototype Attributes"
+        }
+      ],
+      "credits": [
+        {
+          "user": {
+            "login": "Haruna38",
+            "id": 59250517,
+            "node_id": "MDQ6VXNlcjU5MjUwNTE3",
+            "avatar_url": "https://avatars.githubusercontent.com/u/59250517?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Haruna38",
+            "html_url": "https://github.com/Haruna38",
+            "followers_url": "https://api.github.com/users/Haruna38/followers",
+            "following_url": "https://api.github.com/users/Haruna38/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Haruna38/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Haruna38/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Haruna38/subscriptions",
+            "organizations_url": "https://api.github.com/users/Haruna38/orgs",
+            "repos_url": "https://api.github.com/users/Haruna38/repos",
+            "events_url": "https://api.github.com/users/Haruna38/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Haruna38/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "reporter"
+        },
+        {
+          "user": {
+            "login": "shpik-kr",
+            "id": 12602773,
+            "node_id": "MDQ6VXNlcjEyNjAyNzcz",
+            "avatar_url": "https://avatars.githubusercontent.com/u/12602773?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/shpik-kr",
+            "html_url": "https://github.com/shpik-kr",
+            "followers_url": "https://api.github.com/users/shpik-kr/followers",
+            "following_url": "https://api.github.com/users/shpik-kr/following{/other_user}",
+            "gists_url": "https://api.github.com/users/shpik-kr/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/shpik-kr/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/shpik-kr/subscriptions",
+            "organizations_url": "https://api.github.com/users/shpik-kr/orgs",
+            "repos_url": "https://api.github.com/users/shpik-kr/repos",
+            "events_url": "https://api.github.com/users/shpik-kr/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/shpik-kr/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "finder"
+        },
+        {
+          "user": {
+            "login": "maru1009",
+            "id": 117577436,
+            "node_id": "U_kgDOBwIW3A",
+            "avatar_url": "https://avatars.githubusercontent.com/u/117577436?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/maru1009",
+            "html_url": "https://github.com/maru1009",
+            "followers_url": "https://api.github.com/users/maru1009/followers",
+            "following_url": "https://api.github.com/users/maru1009/following{/other_user}",
+            "gists_url": "https://api.github.com/users/maru1009/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/maru1009/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/maru1009/subscriptions",
+            "organizations_url": "https://api.github.com/users/maru1009/orgs",
+            "repos_url": "https://api.github.com/users/maru1009/repos",
+            "events_url": "https://api.github.com/users/maru1009/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/maru1009/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "finder"
+        },
+        {
+          "user": {
+            "login": "ott3r07",
+            "id": 18024818,
+            "node_id": "MDQ6VXNlcjE4MDI0ODE4",
+            "avatar_url": "https://avatars.githubusercontent.com/u/18024818?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/ott3r07",
+            "html_url": "https://github.com/ott3r07",
+            "followers_url": "https://api.github.com/users/ott3r07/followers",
+            "following_url": "https://api.github.com/users/ott3r07/following{/other_user}",
+            "gists_url": "https://api.github.com/users/ott3r07/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/ott3r07/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/ott3r07/subscriptions",
+            "organizations_url": "https://api.github.com/users/ott3r07/orgs",
+            "repos_url": "https://api.github.com/users/ott3r07/repos",
+            "events_url": "https://api.github.com/users/ott3r07/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/ott3r07/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "finder"
+        },
+        {
+          "user": {
+            "login": "zolbooo",
+            "id": 33338165,
+            "node_id": "MDQ6VXNlcjMzMzM4MTY1",
+            "avatar_url": "https://avatars.githubusercontent.com/u/33338165?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/zolbooo",
+            "html_url": "https://github.com/zolbooo",
+            "followers_url": "https://api.github.com/users/zolbooo/followers",
+            "following_url": "https://api.github.com/users/zolbooo/following{/other_user}",
+            "gists_url": "https://api.github.com/users/zolbooo/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/zolbooo/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/zolbooo/subscriptions",
+            "organizations_url": "https://api.github.com/users/zolbooo/orgs",
+            "repos_url": "https://api.github.com/users/zolbooo/repos",
+            "events_url": "https://api.github.com/users/zolbooo/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/zolbooo/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "finder"
+        },
+        {
+          "user": {
+            "login": "backuardo",
+            "id": 26575622,
+            "node_id": "MDQ6VXNlcjI2NTc1NjIy",
+            "avatar_url": "https://avatars.githubusercontent.com/u/26575622?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/backuardo",
+            "html_url": "https://github.com/backuardo",
+            "followers_url": "https://api.github.com/users/backuardo/followers",
+            "following_url": "https://api.github.com/users/backuardo/following{/other_user}",
+            "gists_url": "https://api.github.com/users/backuardo/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/backuardo/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/backuardo/subscriptions",
+            "organizations_url": "https://api.github.com/users/backuardo/orgs",
+            "repos_url": "https://api.github.com/users/backuardo/repos",
+            "events_url": "https://api.github.com/users/backuardo/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/backuardo/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "finder"
+        },
+        {
+          "user": {
+            "login": "falsyvalues",
+            "id": 1199350,
+            "node_id": "MDQ6VXNlcjExOTkzNTA=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/1199350?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/falsyvalues",
+            "html_url": "https://github.com/falsyvalues",
+            "followers_url": "https://api.github.com/users/falsyvalues/followers",
+            "following_url": "https://api.github.com/users/falsyvalues/following{/other_user}",
+            "gists_url": "https://api.github.com/users/falsyvalues/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/falsyvalues/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/falsyvalues/subscriptions",
+            "organizations_url": "https://api.github.com/users/falsyvalues/orgs",
+            "repos_url": "https://api.github.com/users/falsyvalues/repos",
+            "events_url": "https://api.github.com/users/falsyvalues/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/falsyvalues/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "remediation_developer"
+        },
+        {
+          "user": {
+            "login": "jonchurch",
+            "id": 12915163,
+            "node_id": "MDQ6VXNlcjEyOTE1MTYz",
+            "avatar_url": "https://avatars.githubusercontent.com/u/12915163?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/jonchurch",
+            "html_url": "https://github.com/jonchurch",
+            "followers_url": "https://api.github.com/users/jonchurch/followers",
+            "following_url": "https://api.github.com/users/jonchurch/following{/other_user}",
+            "gists_url": "https://api.github.com/users/jonchurch/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/jonchurch/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/jonchurch/subscriptions",
+            "organizations_url": "https://api.github.com/users/jonchurch/orgs",
+            "repos_url": "https://api.github.com/users/jonchurch/repos",
+            "events_url": "https://api.github.com/users/jonchurch/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/jonchurch/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "remediation_developer"
+        },
+        {
+          "user": {
+            "login": "jdalton",
+            "id": 4303,
+            "node_id": "MDQ6VXNlcjQzMDM=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/4303?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/jdalton",
+            "html_url": "https://github.com/jdalton",
+            "followers_url": "https://api.github.com/users/jdalton/followers",
+            "following_url": "https://api.github.com/users/jdalton/following{/other_user}",
+            "gists_url": "https://api.github.com/users/jdalton/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/jdalton/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/jdalton/subscriptions",
+            "organizations_url": "https://api.github.com/users/jdalton/orgs",
+            "repos_url": "https://api.github.com/users/jdalton/repos",
+            "events_url": "https://api.github.com/users/jdalton/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/jdalton/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        },
+        {
+          "user": {
+            "login": "UlisesGascon",
+            "id": 5110813,
+            "node_id": "MDQ6VXNlcjUxMTA4MTM=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/5110813?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/UlisesGascon",
+            "html_url": "https://github.com/UlisesGascon",
+            "followers_url": "https://api.github.com/users/UlisesGascon/followers",
+            "following_url": "https://api.github.com/users/UlisesGascon/following{/other_user}",
+            "gists_url": "https://api.github.com/users/UlisesGascon/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/UlisesGascon/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/UlisesGascon/subscriptions",
+            "organizations_url": "https://api.github.com/users/UlisesGascon/orgs",
+            "repos_url": "https://api.github.com/users/UlisesGascon/repos",
+            "events_url": "https://api.github.com/users/UlisesGascon/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/UlisesGascon/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "remediation_reviewer"
+        },
+        {
+          "user": {
+            "login": "Kteamk",
+            "id": 86893771,
+            "node_id": "MDQ6VXNlcjg2ODkzNzcx",
+            "avatar_url": "https://avatars.githubusercontent.com/u/86893771?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Kteamk",
+            "html_url": "https://github.com/Kteamk",
+            "followers_url": "https://api.github.com/users/Kteamk/followers",
+            "following_url": "https://api.github.com/users/Kteamk/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Kteamk/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Kteamk/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Kteamk/subscriptions",
+            "organizations_url": "https://api.github.com/users/Kteamk/orgs",
+            "repos_url": "https://api.github.com/users/Kteamk/repos",
+            "events_url": "https://api.github.com/users/Kteamk/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Kteamk/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        },
+        {
+          "user": {
+            "login": "eoftedal",
+            "id": 238804,
+            "node_id": "MDQ6VXNlcjIzODgwNA==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/238804?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/eoftedal",
+            "html_url": "https://github.com/eoftedal",
+            "followers_url": "https://api.github.com/users/eoftedal/followers",
+            "following_url": "https://api.github.com/users/eoftedal/following{/other_user}",
+            "gists_url": "https://api.github.com/users/eoftedal/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/eoftedal/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/eoftedal/subscriptions",
+            "organizations_url": "https://api.github.com/users/eoftedal/orgs",
+            "repos_url": "https://api.github.com/users/eoftedal/repos",
+            "events_url": "https://api.github.com/users/eoftedal/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/eoftedal/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        }
+      ],
+      "comments": 12,
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+        "score": 6.5
+      },
+      "epss": {
+        "percentage": 0.00337,
+        "percentile": 0.27057
+      }
+    },
+    "installed": "lodash 4.17.23 dans l’outillage frontend. Les versions lodash-es 4.17.21/4.17.22 backend sortent de cette plage exacte.",
+    "exposure": "La pollution de prototype nécessite qu’un chemin sous forme de tableau atteigne unset, omit ou pullAt. Ce chemin n’est pas établi dans l’application. Les versions backend plus anciennes restent couvertes par CVE-2025-13465."
+  },
+  "GHSA-xxjr-mmjv-4gpg": {
+    "source": {
+      "ghsa_id": "GHSA-xxjr-mmjv-4gpg",
+      "cve_id": "CVE-2025-13465",
+      "url": "https://api.github.com/advisories/GHSA-xxjr-mmjv-4gpg",
+      "html_url": "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg",
+      "summary": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+      "type": "reviewed",
+      "severity": "medium",
+      "repository_advisory_url": "https://api.github.com/repos/lodash/lodash/security-advisories/GHSA-xxjr-mmjv-4gpg",
+      "source_code_location": "https://github.com/lodash/lodash",
+      "identifiers": [
+        {
+          "value": "GHSA-xxjr-mmjv-4gpg",
+          "type": "GHSA"
+        },
+        {
+          "value": "CVE-2025-13465",
+          "type": "CVE"
+        }
+      ],
+      "references": [
+        "https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-13465",
+        "https://github.com/lodash/lodash/commit/edadd452146f7e4bad4ea684e955708931d84d81",
+        "https://cert-portal.siemens.com/productcert/html/ssa-253495.html",
+        "https://security.access.redhat.com/data/csaf/v2/vex/2025/cve-2025-13465.json",
+        "https://access.redhat.com/errata/RHSA-2026:41928",
+        "https://access.redhat.com/errata/RHSA-2026:41064",
+        "https://access.redhat.com/errata/RHSA-2026:40984",
+        "https://access.redhat.com/errata/RHSA-2026:40945",
+        "https://access.redhat.com/errata/RHSA-2026:40138",
+        "https://access.redhat.com/errata/RHSA-2026:40118",
+        "https://access.redhat.com/errata/RHSA-2026:3962",
+        "https://access.redhat.com/errata/RHSA-2026:3960",
+        "https://access.redhat.com/errata/RHSA-2026:3958",
+        "https://access.redhat.com/errata/RHSA-2026:3884",
+        "https://access.redhat.com/errata/RHSA-2026:3874",
+        "https://access.redhat.com/errata/RHSA-2026:3870",
+        "https://access.redhat.com/errata/RHSA-2026:3869",
+        "https://access.redhat.com/errata/RHSA-2026:3825",
+        "https://access.redhat.com/errata/RHSA-2026:3782",
+        "https://access.redhat.com/errata/RHSA-2026:3710",
+        "https://access.redhat.com/errata/RHSA-2026:36882",
+        "https://access.redhat.com/errata/RHSA-2026:36651",
+        "https://access.redhat.com/errata/RHSA-2026:34608",
+        "https://access.redhat.com/errata/RHSA-2026:3422",
+        "https://access.redhat.com/errata/RHSA-2026:34100",
+        "https://cna.openjsf.org/security-advisories.html",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2431740",
+        "https://access.redhat.com/security/cve/CVE-2025-13465",
+        "https://access.redhat.com/errata/RHSA-2026:9848",
+        "https://access.redhat.com/errata/RHSA-2026:8229",
+        "https://access.redhat.com/errata/RHSA-2026:8218",
+        "https://access.redhat.com/errata/RHSA-2026:6567",
+        "https://access.redhat.com/errata/RHSA-2026:6497",
+        "https://access.redhat.com/errata/RHSA-2026:6288",
+        "https://access.redhat.com/errata/RHSA-2026:6192",
+        "https://access.redhat.com/errata/RHSA-2026:57487",
+        "https://access.redhat.com/errata/RHSA-2026:5636",
+        "https://access.redhat.com/errata/RHSA-2026:5633",
+        "https://access.redhat.com/errata/RHSA-2026:4782",
+        "https://access.redhat.com/errata/RHSA-2026:4630",
+        "https://access.redhat.com/errata/RHSA-2026:4467",
+        "https://access.redhat.com/errata/RHSA-2026:4466",
+        "https://access.redhat.com/errata/RHSA-2026:4423",
+        "https://access.redhat.com/errata/RHSA-2026:41944",
+        "https://access.redhat.com/errata/RHSA-2026:41941",
+        "https://access.redhat.com/errata/RHSA-2026:24331",
+        "https://access.redhat.com/errata/RHSA-2026:21658",
+        "https://access.redhat.com/errata/RHSA-2026:2149",
+        "https://access.redhat.com/errata/RHSA-2026:2148",
+        "https://access.redhat.com/errata/RHSA-2026:2147",
+        "https://access.redhat.com/errata/RHSA-2026:2145",
+        "https://access.redhat.com/errata/RHSA-2026:2119",
+        "https://access.redhat.com/errata/RHSA-2026:2078",
+        "https://access.redhat.com/errata/RHSA-2026:20088",
+        "https://access.redhat.com/errata/RHSA-2026:20042",
+        "https://access.redhat.com/errata/RHSA-2026:19712",
+        "https://access.redhat.com/errata/RHSA-2026:18868",
+        "https://access.redhat.com/errata/RHSA-2026:18480",
+        "https://access.redhat.com/errata/RHSA-2026:1845",
+        "https://access.redhat.com/errata/RHSA-2026:17469",
+        "https://access.redhat.com/errata/RHSA-2026:15091",
+        "https://access.redhat.com/errata/RHSA-2026:14871",
+        "https://access.redhat.com/errata/RHSA-2026:14870",
+        "https://access.redhat.com/errata/RHSA-2026:14774",
+        "https://access.redhat.com/errata/RHSA-2026:13829",
+        "https://access.redhat.com/errata/RHSA-2026:13548",
+        "https://access.redhat.com/errata/RHSA-2026:13542",
+        "https://access.redhat.com/errata/RHSA-2026:11414",
+        "https://access.redhat.com/errata/RHSA-2026:33371",
+        "https://access.redhat.com/errata/RHSA-2026:33154",
+        "https://access.redhat.com/errata/RHSA-2026:3087",
+        "https://access.redhat.com/errata/RHSA-2026:2990",
+        "https://access.redhat.com/errata/RHSA-2026:2984",
+        "https://access.redhat.com/errata/RHSA-2026:2926",
+        "https://access.redhat.com/errata/RHSA-2026:2900",
+        "https://access.redhat.com/errata/RHSA-2026:2819",
+        "https://access.redhat.com/errata/RHSA-2026:2818",
+        "https://access.redhat.com/errata/RHSA-2026:2817",
+        "https://access.redhat.com/errata/RHSA-2026:2816",
+        "https://access.redhat.com/errata/RHSA-2026:2694",
+        "https://access.redhat.com/errata/RHSA-2026:2675",
+        "https://access.redhat.com/errata/RHSA-2026:2672",
+        "https://access.redhat.com/errata/RHSA-2026:2661",
+        "https://access.redhat.com/errata/RHSA-2026:2651",
+        "https://access.redhat.com/errata/RHSA-2026:25089",
+        "https://access.redhat.com/errata/RHSA-2026:2484",
+        "https://access.redhat.com/errata/RHSA-2026:2469",
+        "https://access.redhat.com/errata/RHSA-2026:2465",
+        "https://access.redhat.com/errata/RHSA-2026:2462",
+        "https://access.redhat.com/errata/RHSA-2026:2452",
+        "https://access.redhat.com/errata/RHSA-2026:2438",
+        "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg"
+      ],
+      "published_at": "2026-01-21T23:01:22Z",
+      "updated_at": "2026-11-04T03:08:57Z",
+      "github_reviewed_at": "2026-01-21T23:01:22Z",
+      "nvd_published_at": "2026-01-21T20:16:05Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash"
+          },
+          "vulnerable_version_range": ">= 4.0.0, <= 4.17.22",
+          "first_patched_version": "4.17.23",
+          "vulnerable_functions": []
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash-amd"
+          },
+          "vulnerable_version_range": ">= 4.0.0, <= 4.17.22",
+          "first_patched_version": "4.17.23",
+          "vulnerable_functions": []
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash-es"
+          },
+          "vulnerable_version_range": ">= 4.0.0, < 4.17.23",
+          "first_patched_version": "4.17.23",
+          "vulnerable_functions": []
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash.omit"
+          },
+          "vulnerable_version_range": ">= 4.0.0, < 4.18.0",
+          "first_patched_version": "4.18.0",
+          "vulnerable_functions": []
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash.unset"
+          },
+          "vulnerable_version_range": ">= 4.0.0, < 4.18.0",
+          "first_patched_version": "4.18.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "cvss_severities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "score": 6.5
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:H/SI:H/SA:H/E:P",
+          "score": 6.9
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-1321",
+          "name": "Improperly Controlled Modification of Object Prototype Attributes"
+        }
+      ],
+      "credits": [
+        {
+          "user": {
+            "login": "lukas-eu",
+            "id": 62448426,
+            "node_id": "MDQ6VXNlcjYyNDQ4NDI2",
+            "avatar_url": "https://avatars.githubusercontent.com/u/62448426?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/lukas-eu",
+            "html_url": "https://github.com/lukas-eu",
+            "followers_url": "https://api.github.com/users/lukas-eu/followers",
+            "following_url": "https://api.github.com/users/lukas-eu/following{/other_user}",
+            "gists_url": "https://api.github.com/users/lukas-eu/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/lukas-eu/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/lukas-eu/subscriptions",
+            "organizations_url": "https://api.github.com/users/lukas-eu/orgs",
+            "repos_url": "https://api.github.com/users/lukas-eu/repos",
+            "events_url": "https://api.github.com/users/lukas-eu/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/lukas-eu/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "reporter"
+        },
+        {
+          "user": {
+            "login": "ljharb",
+            "id": 45469,
+            "node_id": "MDQ6VXNlcjQ1NDY5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/45469?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/ljharb",
+            "html_url": "https://github.com/ljharb",
+            "followers_url": "https://api.github.com/users/ljharb/followers",
+            "following_url": "https://api.github.com/users/ljharb/following{/other_user}",
+            "gists_url": "https://api.github.com/users/ljharb/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/ljharb/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/ljharb/subscriptions",
+            "organizations_url": "https://api.github.com/users/ljharb/orgs",
+            "repos_url": "https://api.github.com/users/ljharb/repos",
+            "events_url": "https://api.github.com/users/ljharb/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/ljharb/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        },
+        {
+          "user": {
+            "login": "UlisesGascon",
+            "id": 5110813,
+            "node_id": "MDQ6VXNlcjUxMTA4MTM=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/5110813?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/UlisesGascon",
+            "html_url": "https://github.com/UlisesGascon",
+            "followers_url": "https://api.github.com/users/UlisesGascon/followers",
+            "following_url": "https://api.github.com/users/UlisesGascon/following{/other_user}",
+            "gists_url": "https://api.github.com/users/UlisesGascon/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/UlisesGascon/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/UlisesGascon/subscriptions",
+            "organizations_url": "https://api.github.com/users/UlisesGascon/orgs",
+            "repos_url": "https://api.github.com/users/UlisesGascon/repos",
+            "events_url": "https://api.github.com/users/UlisesGascon/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/UlisesGascon/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "remediation_developer"
+        },
+        {
+          "user": {
+            "login": "falsyvalues",
+            "id": 1199350,
+            "node_id": "MDQ6VXNlcjExOTkzNTA=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/1199350?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/falsyvalues",
+            "html_url": "https://github.com/falsyvalues",
+            "followers_url": "https://api.github.com/users/falsyvalues/followers",
+            "following_url": "https://api.github.com/users/falsyvalues/following{/other_user}",
+            "gists_url": "https://api.github.com/users/falsyvalues/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/falsyvalues/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/falsyvalues/subscriptions",
+            "organizations_url": "https://api.github.com/users/falsyvalues/orgs",
+            "repos_url": "https://api.github.com/users/falsyvalues/repos",
+            "events_url": "https://api.github.com/users/falsyvalues/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/falsyvalues/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "remediation_reviewer"
+        },
+        {
+          "user": {
+            "login": "jdalton",
+            "id": 4303,
+            "node_id": "MDQ6VXNlcjQzMDM=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/4303?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/jdalton",
+            "html_url": "https://github.com/jdalton",
+            "followers_url": "https://api.github.com/users/jdalton/followers",
+            "following_url": "https://api.github.com/users/jdalton/following{/other_user}",
+            "gists_url": "https://api.github.com/users/jdalton/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/jdalton/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/jdalton/subscriptions",
+            "organizations_url": "https://api.github.com/users/jdalton/orgs",
+            "repos_url": "https://api.github.com/users/jdalton/repos",
+            "events_url": "https://api.github.com/users/jdalton/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/jdalton/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "coordinator"
+        },
+        {
+          "user": {
+            "login": "eoftedal",
+            "id": 238804,
+            "node_id": "MDQ6VXNlcjIzODgwNA==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/238804?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/eoftedal",
+            "html_url": "https://github.com/eoftedal",
+            "followers_url": "https://api.github.com/users/eoftedal/followers",
+            "following_url": "https://api.github.com/users/eoftedal/following{/other_user}",
+            "gists_url": "https://api.github.com/users/eoftedal/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/eoftedal/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/eoftedal/subscriptions",
+            "organizations_url": "https://api.github.com/users/eoftedal/orgs",
+            "repos_url": "https://api.github.com/users/eoftedal/repos",
+            "events_url": "https://api.github.com/users/eoftedal/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/eoftedal/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        }
+      ],
+      "comments": 3,
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+        "score": 6.5
+      },
+      "epss": {
+        "percentage": 0.01823,
+        "percentile": 0.78589
+      }
+    },
+    "installed": "lodash et lodash-es 4.17.21/4.17.22 dans le backend et ses outils.",
+    "exposure": "La pollution de prototype dépend d’un chemin contrôlé vers les fonctions en cause. Aucun chemin HTTP de ce type n’a été identifié. Monter vers une version qui couvre aussi CVE-2026-2950 quand les dépendances parentes le permettent."
+  },
+  "GHSA-9v8h-qqgm-4m35": {
+    "source": {
+      "ghsa_id": "GHSA-9v8h-qqgm-4m35",
+      "cve_id": "CVE-2026-111497",
+      "url": "https://api.github.com/advisories/GHSA-9v8h-qqgm-4m35",
+      "html_url": "https://github.com/advisories/GHSA-9v8h-qqgm-4m35",
+      "summary": "Brotli: Out-of-bounds write in the Brotli decoder (\"Node2Shell\") also affects the PyPI Brotli package",
+      "type": "reviewed",
+      "severity": "critical",
+      "repository_advisory_url": null,
+      "source_code_location": "https://github.com/google/brotli",
+      "identifiers": [
+        {
+          "value": "GHSA-9v8h-qqgm-4m35",
+          "type": "GHSA"
+        },
+        {
+          "value": "CVE-2026-111497",
+          "type": "CVE"
+        }
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-111497",
+        "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases#nodejs-brotli-decoder-out-of-bounds-write-permits-remote-code-execution-cve-2026-111497---high",
+        "https://github.com/google/brotli/commit/0ed4268a4401abcb4472096340477cf4af7d1a2b",
+        "https://github.com/google/brotli/commit/50a9b70a4d5e1443fc40927952276b68fffa83a0",
+        "https://github.com/google/brotli/commit/b418fa81c48262a86a95332b0bc6d62c30aa78b6",
+        "https://github.com/google/brotli/commit/da9806362874b9bd4b552a3af360b5d6347beb12",
+        "https://github.com/google/brotli/releases/tag/v1.0.10",
+        "https://github.com/google/brotli/releases/tag/v1.1.1",
+        "https://github.com/google/brotli/releases/tag/v1.2.1",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/brotli/PYSEC-2026-4322.yaml",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/brotlicffi/PYSEC-2026-4323.yaml",
+        "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
+        "https://opensourcemalware.com/blog/node2shell-affects-python",
+        "https://pypi.org/project/Brotli",
+        "https://pypi.org/project/brotlicffi",
+        "https://www.cve.org/CVERecord?id=CVE-2026-111497",
+        "https://github.com/dotnet/announcements/issues/494",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-111497",
+        "https://www.aikido.dev/blog/node2shell-nodejs-brotli-rce-cve-2026-111497",
+        "https://patchtheplanet.org/brotli",
+        "https://lists.debian.org/debian-lts-announce/2026/10/msg00049.html",
+        "https://github.com/andybalholm/brotli/releases/tag/v1.2.7",
+        "https://github.com/advisories/GHSA-9v8h-qqgm-4m35",
+        "https://ellio.tech/en/blog/node2shell-cve-2026-111497-rce-on-stock-nodejs-builds",
+        "https://broccoli2shell.com",
+        "http://www.openwall.com/lists/oss-security/2026/10/23/25",
+        "http://www.openwall.com/lists/oss-security/2026/10/24/6",
+        "http://www.openwall.com/lists/oss-security/2026/10/26/12",
+        "http://www.openwall.com/lists/oss-security/2026/10/26/13",
+        "http://www.openwall.com/lists/oss-security/2026/10/26/16",
+        "https://cert-portal.siemens.com/productcert/html/ssa-898633.html",
+        "https://cert-portal.siemens.com/productcert/html/ssa-443410.html",
+        "https://cert-portal.siemens.com/productcert/html/ssa-045512.html"
+      ],
+      "published_at": "2026-10-22T15:32:49Z",
+      "updated_at": "2026-11-03T17:10:28Z",
+      "github_reviewed_at": "2026-10-23T19:08:08Z",
+      "nvd_published_at": "2026-10-22T14:17:37Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "pip",
+            "name": "brotli"
+          },
+          "vulnerable_version_range": ">= 1.0.3, < 1.2.1",
+          "first_patched_version": "1.2.1",
+          "vulnerable_functions": []
+        },
+        {
+          "package": {
+            "ecosystem": "pip",
+            "name": "brotlicffi"
+          },
+          "vulnerable_version_range": ">= 1.0.3, < 1.2.1.0",
+          "first_patched_version": "1.2.1.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "cvss_severities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "score": 9.8
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+          "score": 9.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-252",
+          "name": "Unchecked Return Value"
+        }
+      ],
+      "credits": [],
+      "comments": 0,
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "score": 9.8
+      },
+      "epss": {
+        "percentage": 0.82641,
+        "percentile": 0.99665
+      }
+    },
+    "installed": "Brotli 1.2.0 installé dans le venv doublage. Node local 24.11.1 avec Brotli 1.1.0.",
+    "exposure": "Risque persistant SAMI-RUNTIME-001. Décodeur accessible dans le compagnon lorsqu’une source média sert une réponse Brotli."
+  },
+  "GHSA-2g87-pp6c-29x5": {
+    "source": {
+      "ghsa_id": "GHSA-2g87-pp6c-29x5",
+      "cve_id": null,
+      "url": "https://api.github.com/advisories/GHSA-2g87-pp6c-29x5",
+      "html_url": "https://github.com/advisories/GHSA-2g87-pp6c-29x5",
+      "summary": "aiohttp: Multiple instances of excessive or unbounded memory/CPU use",
+      "type": "reviewed",
+      "severity": "high",
+      "repository_advisory_url": "https://api.github.com/repos/aio-libs/aiohttp/security-advisories/GHSA-2g87-pp6c-29x5",
+      "source_code_location": "https://github.com/aio-libs/aiohttp",
+      "identifiers": [
+        {
+          "value": "GHSA-2g87-pp6c-29x5",
+          "type": "GHSA"
+        }
+      ],
+      "references": [
+        "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-2g87-pp6c-29x5",
+        "https://github.com/aio-libs/aiohttp/commit/09bcaa73ff084a0c539bbf16a0a78743acb7141f",
+        "https://github.com/aio-libs/aiohttp/commit/0ae507423f681161efa77d20052b4054397c7fb6",
+        "https://github.com/aio-libs/aiohttp/commit/3d850ee9b92573c7e913821cbcb96005beb3f4df",
+        "https://github.com/aio-libs/aiohttp/commit/47babd8c23ca79e2bae6cc8dcb5752b61e369fc7",
+        "https://github.com/aio-libs/aiohttp/commit/615fec3d4f088f30d2ee72cad760152e92aa1c53",
+        "https://github.com/aio-libs/aiohttp/commit/6963ee0befec1502b6bb7b4db6c72d044c08f4fa",
+        "https://github.com/aio-libs/aiohttp/commit/6a4f6682817839313b04b8e5cea2b39c1a88ab4f",
+        "https://github.com/aio-libs/aiohttp/commit/8cfbe9abe5e11b84006a10f9bdf82bf607671dab",
+        "https://github.com/aio-libs/aiohttp/commit/a555ab698e08e9baea7386d5b4c0761cb8956fdd",
+        "https://github.com/aio-libs/aiohttp/commit/c6ac0e44c3c573ff9616f4a6a532992538b31e43",
+        "https://github.com/aio-libs/aiohttp/commit/d925a80539ffd227da1d93ab4a5bff123cc777db",
+        "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4",
+        "https://github.com/advisories/GHSA-2g87-pp6c-29x5"
+      ],
+      "published_at": "2026-10-19T17:07:23Z",
+      "updated_at": "2026-11-08T18:56:34Z",
+      "github_reviewed_at": "2026-10-19T17:07:23Z",
+      "nvd_published_at": null,
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "pip",
+            "name": "aiohttp"
+          },
+          "vulnerable_version_range": "<= 3.14.3",
+          "first_patched_version": "3.14.4",
+          "vulnerable_functions": []
+        }
+      ],
+      "cvss_severities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0.0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+          "score": 8.7
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-770",
+          "name": "Allocation of Resources Without Limits or Throttling"
+        }
+      ],
+      "credits": [
+        {
+          "user": {
+            "login": "alimony",
+            "id": 331091,
+            "node_id": "MDQ6VXNlcjMzMTA5MQ==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/331091?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/alimony",
+            "html_url": "https://github.com/alimony",
+            "followers_url": "https://api.github.com/users/alimony/followers",
+            "following_url": "https://api.github.com/users/alimony/following{/other_user}",
+            "gists_url": "https://api.github.com/users/alimony/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/alimony/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/alimony/subscriptions",
+            "organizations_url": "https://api.github.com/users/alimony/orgs",
+            "repos_url": "https://api.github.com/users/alimony/repos",
+            "events_url": "https://api.github.com/users/alimony/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/alimony/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "reporter"
+        },
+        {
+          "user": {
+            "login": "Dreamsorcerer",
+            "id": 2203121,
+            "node_id": "MDQ6VXNlcjIyMDMxMjE=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/2203121?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Dreamsorcerer",
+            "html_url": "https://github.com/Dreamsorcerer",
+            "followers_url": "https://api.github.com/users/Dreamsorcerer/followers",
+            "following_url": "https://api.github.com/users/Dreamsorcerer/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Dreamsorcerer/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Dreamsorcerer/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Dreamsorcerer/subscriptions",
+            "organizations_url": "https://api.github.com/users/Dreamsorcerer/orgs",
+            "repos_url": "https://api.github.com/users/Dreamsorcerer/repos",
+            "events_url": "https://api.github.com/users/Dreamsorcerer/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Dreamsorcerer/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "remediation_developer"
+        }
+      ],
+      "comments": 3,
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "installed": "aiohttp 3.14.3 dans les environnements IA concernés.",
+    "exposure": "Risque de consommation de ressources en serveur aiohttp. Aucun serveur d’entrée correspondant identifié dans les scripts et services contrôlés."
+  },
+  "GHSA-2fqr-mr3j-6wp8": {
+    "source": {
+      "ghsa_id": "GHSA-2fqr-mr3j-6wp8",
+      "cve_id": "CVE-2026-54279",
+      "url": "https://api.github.com/advisories/GHSA-2fqr-mr3j-6wp8",
+      "html_url": "https://github.com/advisories/GHSA-2fqr-mr3j-6wp8",
+      "summary": "aiohttp: Host-Only Cookies Become Domain Cookies After CookieJar Persistence",
+      "type": "reviewed",
+      "severity": "low",
+      "repository_advisory_url": "https://api.github.com/repos/aio-libs/aiohttp/security-advisories/GHSA-2fqr-mr3j-6wp8",
+      "source_code_location": "https://github.com/aio-libs/aiohttp",
+      "identifiers": [
+        {
+          "value": "GHSA-2fqr-mr3j-6wp8",
+          "type": "GHSA"
+        },
+        {
+          "value": "CVE-2026-54279",
+          "type": "CVE"
+        }
+      ],
+      "references": [
+        "https://github.com/aio-libs/aiohttp/security/advisories/GHSA-2fqr-mr3j-6wp8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-54279",
+        "https://github.com/aio-libs/aiohttp/commit/a329a7aacad5284f087af36103aff778746da0f2",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/aiohttp/PYSEC-2026-2112.yaml",
+        "https://github.com/advisories/GHSA-2fqr-mr3j-6wp8"
+      ],
+      "published_at": "2026-06-15T20:08:51Z",
+      "updated_at": "2026-11-03T16:28:00Z",
+      "github_reviewed_at": "2026-06-15T20:08:51Z",
+      "nvd_published_at": "2026-06-22T18:16:46Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "pip",
+            "name": "aiohttp"
+          },
+          "vulnerable_version_range": "<= 3.14.0",
+          "first_patched_version": "3.14.1",
+          "vulnerable_functions": []
+        }
+      ],
+      "cvss_severities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "score": 7.5
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:N/SA:N/E:U",
+          "score": 1.3
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-665",
+          "name": "Improper Initialization"
+        }
+      ],
+      "credits": [
+        {
+          "user": {
+            "login": "denyspakizh-tob",
+            "id": 258815254,
+            "node_id": "U_kgDOD201Fg",
+            "avatar_url": "https://avatars.githubusercontent.com/u/258815254?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/denyspakizh-tob",
+            "html_url": "https://github.com/denyspakizh-tob",
+            "followers_url": "https://api.github.com/users/denyspakizh-tob/followers",
+            "following_url": "https://api.github.com/users/denyspakizh-tob/following{/other_user}",
+            "gists_url": "https://api.github.com/users/denyspakizh-tob/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/denyspakizh-tob/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/denyspakizh-tob/subscriptions",
+            "organizations_url": "https://api.github.com/users/denyspakizh-tob/orgs",
+            "repos_url": "https://api.github.com/users/denyspakizh-tob/repos",
+            "events_url": "https://api.github.com/users/denyspakizh-tob/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/denyspakizh-tob/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "reporter"
+        },
+        {
+          "user": {
+            "login": "bdraco",
+            "id": 663432,
+            "node_id": "MDQ6VXNlcjY2MzQzMg==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/663432?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/bdraco",
+            "html_url": "https://github.com/bdraco",
+            "followers_url": "https://api.github.com/users/bdraco/followers",
+            "following_url": "https://api.github.com/users/bdraco/following{/other_user}",
+            "gists_url": "https://api.github.com/users/bdraco/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/bdraco/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/bdraco/subscriptions",
+            "organizations_url": "https://api.github.com/users/bdraco/orgs",
+            "repos_url": "https://api.github.com/users/bdraco/repos",
+            "events_url": "https://api.github.com/users/bdraco/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/bdraco/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "remediation_developer"
+        },
+        {
+          "user": {
+            "login": "cookesan",
+            "id": 6601329,
+            "node_id": "MDQ6VXNlcjY2MDEzMjk=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/6601329?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/cookesan",
+            "html_url": "https://github.com/cookesan",
+            "followers_url": "https://api.github.com/users/cookesan/followers",
+            "following_url": "https://api.github.com/users/cookesan/following{/other_user}",
+            "gists_url": "https://api.github.com/users/cookesan/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/cookesan/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/cookesan/subscriptions",
+            "organizations_url": "https://api.github.com/users/cookesan/orgs",
+            "repos_url": "https://api.github.com/users/cookesan/repos",
+            "events_url": "https://api.github.com/users/cookesan/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/cookesan/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        },
+        {
+          "user": {
+            "login": "RogerF5-Security",
+            "id": 220914117,
+            "node_id": "U_kgDODSrhxQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/220914117?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/RogerF5-Security",
+            "html_url": "https://github.com/RogerF5-Security",
+            "followers_url": "https://api.github.com/users/RogerF5-Security/followers",
+            "following_url": "https://api.github.com/users/RogerF5-Security/following{/other_user}",
+            "gists_url": "https://api.github.com/users/RogerF5-Security/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/RogerF5-Security/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/RogerF5-Security/subscriptions",
+            "organizations_url": "https://api.github.com/users/RogerF5-Security/orgs",
+            "repos_url": "https://api.github.com/users/RogerF5-Security/repos",
+            "events_url": "https://api.github.com/users/RogerF5-Security/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/RogerF5-Security/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        }
+      ],
+      "comments": 6,
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "epss": {
+        "percentage": 0.00493,
+        "percentile": 0.42525
+      }
+    },
+    "installed": "aiohttp 3.14.3.",
+    "exposure": "Version locale au-delà de la plage affectée publiée pour cette fiche."
+  },
+  "GHSA-3r9x-f23j-gc73": {
+    "source": {
+      "ghsa_id": "GHSA-3r9x-f23j-gc73",
+      "cve_id": "CVE-2026-27489",
+      "url": "https://api.github.com/advisories/GHSA-3r9x-f23j-gc73",
+      "html_url": "https://github.com/advisories/GHSA-3r9x-f23j-gc73",
+      "summary": "onnx Vulnerable to Path Traversal via Symlink",
+      "type": "reviewed",
+      "severity": "high",
+      "repository_advisory_url": "https://api.github.com/repos/onnx/onnx/security-advisories/GHSA-3r9x-f23j-gc73",
+      "source_code_location": "https://github.com/onnx/onnx",
+      "identifiers": [
+        {
+          "value": "GHSA-3r9x-f23j-gc73",
+          "type": "GHSA"
+        },
+        {
+          "value": "CVE-2026-27489",
+          "type": "CVE"
+        }
+      ],
+      "references": [
+        "https://github.com/onnx/onnx/security/advisories/GHSA-3r9x-f23j-gc73",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-27489",
+        "https://github.com/onnx/onnx/commit/4755f8053928dce18a61db8fec71b69c74f786cb",
+        "https://access.redhat.com/errata/RHSA-2026:24977",
+        "https://access.redhat.com/security/cve/CVE-2026-27489",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2453929",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/onnx/PYSEC-2026-2239.yaml",
+        "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-27489.json",
+        "https://github.com/advisories/GHSA-3r9x-f23j-gc73"
+      ],
+      "published_at": "2026-03-31T22:34:25Z",
+      "updated_at": "2026-11-04T03:15:28Z",
+      "github_reviewed_at": "2026-03-31T22:34:25Z",
+      "nvd_published_at": "2026-04-01T18:16:28Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "pip",
+            "name": "onnx"
+          },
+          "vulnerable_version_range": "<= 1.20.0",
+          "first_patched_version": "1.21.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "cvss_severities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "score": 7.5
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+          "score": 8.7
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-22",
+          "name": "Improper Limitation of a Pathname to a Restricted Directory"
+        },
+        {
+          "cwe_id": "CWE-23",
+          "name": "Relative Path Traversal"
+        },
+        {
+          "cwe_id": "CWE-61",
+          "name": "UNIX Symbolic Link (Symlink) Following"
+        }
+      ],
+      "credits": [
+        {
+          "user": {
+            "login": "pi3ch",
+            "id": 803315,
+            "node_id": "MDQ6VXNlcjgwMzMxNQ==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/803315?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/pi3ch",
+            "html_url": "https://github.com/pi3ch",
+            "followers_url": "https://api.github.com/users/pi3ch/followers",
+            "following_url": "https://api.github.com/users/pi3ch/following{/other_user}",
+            "gists_url": "https://api.github.com/users/pi3ch/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/pi3ch/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/pi3ch/subscriptions",
+            "organizations_url": "https://api.github.com/users/pi3ch/orgs",
+            "repos_url": "https://api.github.com/users/pi3ch/repos",
+            "events_url": "https://api.github.com/users/pi3ch/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/pi3ch/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "reporter"
+        },
+        {
+          "user": {
+            "login": "devjoinedthechat",
+            "id": 235875317,
+            "node_id": "U_kgDODg8r9Q",
+            "avatar_url": "https://avatars.githubusercontent.com/u/235875317?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/devjoinedthechat",
+            "html_url": "https://github.com/devjoinedthechat",
+            "followers_url": "https://api.github.com/users/devjoinedthechat/followers",
+            "following_url": "https://api.github.com/users/devjoinedthechat/following{/other_user}",
+            "gists_url": "https://api.github.com/users/devjoinedthechat/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/devjoinedthechat/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/devjoinedthechat/subscriptions",
+            "organizations_url": "https://api.github.com/users/devjoinedthechat/orgs",
+            "repos_url": "https://api.github.com/users/devjoinedthechat/repos",
+            "events_url": "https://api.github.com/users/devjoinedthechat/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/devjoinedthechat/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        }
+      ],
+      "comments": 17,
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "score": 7.5
+      },
+      "epss": {
+        "percentage": 0.00616,
+        "percentile": 0.49516
+      }
+    },
+    "installed": "onnx 1.22.0.",
+    "exposure": "Version locale au-delà de la plage affectée publiée."
+  },
+  "GHSA-63cw-57p8-fm3p": {
+    "source": {
+      "ghsa_id": "GHSA-63cw-57p8-fm3p",
+      "cve_id": "CVE-2026-24747",
+      "url": "https://api.github.com/advisories/GHSA-63cw-57p8-fm3p",
+      "html_url": "https://github.com/advisories/GHSA-63cw-57p8-fm3p",
+      "summary": "PyTorch Vulnerable to Remote Code Execution via Untrusted Checkpoint Files",
+      "type": "reviewed",
+      "severity": "high",
+      "repository_advisory_url": "https://api.github.com/repos/pytorch/pytorch/security-advisories/GHSA-63cw-57p8-fm3p",
+      "source_code_location": "https://github.com/pytorch/pytorch",
+      "identifiers": [
+        {
+          "value": "GHSA-63cw-57p8-fm3p",
+          "type": "GHSA"
+        },
+        {
+          "value": "CVE-2026-24747",
+          "type": "CVE"
+        }
+      ],
+      "references": [
+        "https://github.com/pytorch/pytorch/security/advisories/GHSA-63cw-57p8-fm3p",
+        "https://github.com/pytorch/pytorch/issues/163105",
+        "https://github.com/pytorch/pytorch/163122/commit/954dc5183ee9205cbe79876ad05dd2d9ae752139",
+        "https://github.com/pytorch/pytorch/releases/tag/v2.10.0",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-24747",
+        "https://access.redhat.com/errata/RHSA-2026:24977",
+        "https://access.redhat.com/security/cve/CVE-2026-24747",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2433612",
+        "https://github.com/advisories/GHSA-63cw-57p8-fm3p",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/pytorch/PYSEC-2026-1856.yaml",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/torch/PYSEC-2026-2286.yaml",
+        "https://github.com/pytorch/pytorch",
+        "https://pypi.org/project/pytorch",
+        "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-24747.json"
+      ],
+      "published_at": "2026-01-27T20:10:54Z",
+      "updated_at": "2026-11-04T03:06:49Z",
+      "github_reviewed_at": "2026-01-27T20:10:54Z",
+      "nvd_published_at": "2026-01-27T22:15:56Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "pip",
+            "name": "torch"
+          },
+          "vulnerable_version_range": "< 2.10.0",
+          "first_patched_version": "2.10.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "cvss_severities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+          "score": 8.8
+        },
+        "cvss_v4": {
+          "vector_string": null,
+          "score": 0.0
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-94",
+          "name": "Improper Control of Generation of Code"
+        },
+        {
+          "cwe_id": "CWE-502",
+          "name": "Deserialization of Untrusted Data"
+        }
+      ],
+      "credits": [
+        {
+          "user": {
+            "login": "azraelxuemo",
+            "id": 60163868,
+            "node_id": "MDQ6VXNlcjYwMTYzODY4",
+            "avatar_url": "https://avatars.githubusercontent.com/u/60163868?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/azraelxuemo",
+            "html_url": "https://github.com/azraelxuemo",
+            "followers_url": "https://api.github.com/users/azraelxuemo/followers",
+            "following_url": "https://api.github.com/users/azraelxuemo/following{/other_user}",
+            "gists_url": "https://api.github.com/users/azraelxuemo/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/azraelxuemo/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/azraelxuemo/subscriptions",
+            "organizations_url": "https://api.github.com/users/azraelxuemo/orgs",
+            "repos_url": "https://api.github.com/users/azraelxuemo/repos",
+            "events_url": "https://api.github.com/users/azraelxuemo/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/azraelxuemo/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "reporter"
+        },
+        {
+          "user": {
+            "login": "khlaifiabilel",
+            "id": 31816208,
+            "node_id": "MDQ6VXNlcjMxODE2MjA4",
+            "avatar_url": "https://avatars.githubusercontent.com/u/31816208?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/khlaifiabilel",
+            "html_url": "https://github.com/khlaifiabilel",
+            "followers_url": "https://api.github.com/users/khlaifiabilel/followers",
+            "following_url": "https://api.github.com/users/khlaifiabilel/following{/other_user}",
+            "gists_url": "https://api.github.com/users/khlaifiabilel/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/khlaifiabilel/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/khlaifiabilel/subscriptions",
+            "organizations_url": "https://api.github.com/users/khlaifiabilel/orgs",
+            "repos_url": "https://api.github.com/users/khlaifiabilel/repos",
+            "events_url": "https://api.github.com/users/khlaifiabilel/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/khlaifiabilel/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "type": "analyst"
+        }
+      ],
+      "comments": 34,
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "score": 8.8
+      },
+      "epss": {
+        "percentage": 0.00799,
+        "percentile": 0.56512
+      }
+    },
+    "installed": "torch 2.6.0 et 2.8.0. Sortformer utilise torch 2.14.0.",
+    "exposure": "SAMI-AI-001. Un checkpoint hostile doit être chargé en mode weights_only. Pas de chemin établi depuis un upload utilisateur."
+  }
+}

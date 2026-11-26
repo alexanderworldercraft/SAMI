@@ -1,0 +1,47 @@
+
+ RUN  v2.1.9 /private/tmp/sami-audit-20261102-90mvz8o9/backend
+
+stdout | tests/passwordRecovery.integration.test.js
+[DEBUG] Connected to DB
+
+ ↓ tests/passwordRecovery.integration.test.js (19 tests | 19 skipped)
+ ✓ tests/voiceLibrary.test.js (27 tests) 1088ms
+   ✓ intégrité des originaux et des générations > importe un fichier, le conserve intact et sert l'écoute par plages et le téléchargement admin 575ms
+   ✓ intégrité des originaux et des générations > normalise un vrai extrait et refuse une plage hors du média 495ms
+stdout | tests/serverFactory.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/userPremium.test.js (23 tests) 68ms
+stdout | tests/voiceCrud.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/voiceCrud.test.js (20 tests) 8ms
+stdout | tests/aiDubbingVoiceMode.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/aiDubbingVoiceMode.test.js (17 tests) 6ms
+stdout | tests/protectedMediaService.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/protectedMediaService.test.js (4 tests) 2ms
+ ✓ tests/userSessionService.test.js (10 tests) 5ms
+ ✓ tests/videoMediaAccessToken.test.js (3 tests) 4ms
+stderr | tests/videoMediaAccessToken.test.js > videoMediaAccessToken > refuse un jeton signé qui n'est pas une autorisation média SAMI
+Invalid video media token: jwt audience invalid. expected: sami-video-media
+
+ ❯ tests/serverFactory.test.js (7 tests | 1 failed) 152ms
+   × createServer > ne rend publiques que les affiches d'une destination transférée publiée 12ms
+     → listen EPERM: operation not permitted 127.0.0.1
+ ✓ tests/mailService.test.js (5 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/serverFactory.test.js > createServer > ne rend publiques que les affiches d'une destination transférée publiée
+Error: listen EPERM: operation not permitted 127.0.0.1
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 8 passed | 1 skipped (10)
+      Tests  1 failed | 115 passed | 19 skipped (135)
+   Start at  10:11:43
+   Duration  2.30s (transform 248ms, setup 0ms, collect 2.34s, tests 1.34s, environment 1ms, prepare 214ms)
+

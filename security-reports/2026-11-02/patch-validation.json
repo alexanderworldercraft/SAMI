@@ -1,0 +1,16 @@
+[
+  {
+    "patch": "01-python-brotli.patch",
+    "apply_check_exit": 0,
+    "output": ""
+  },
+  {
+    "patch": "02-node-runtime-selection.patch",
+    "apply_check_exit": 0,
+    "output": ""
+  },
+  {
+    "node_syntax_exit": 0,
+    "output": ""
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "revision": "77e7684ddb1e07f2c074f546a95464047464aa0b",
+  "initial_status": " M backend/package.json\n?? backend/sami_local.js\n?? backend/server_local/\n?? security-reports/2026-11-02/\n?? security-reports/2026-11-09/\n?? seo-reports/\n",
+  "final_status_before_save": " M backend/package.json\n?? backend/sami_local.js\n?? backend/server_local/\n?? security-reports/2026-11-02/\n?? security-reports/2026-11-09/\n?? seo-reports/\n",
+  "source_files_checked": 725,
+  "changed_sources": [],
+  "patches_checked": 3,
+  "actual_database_used": false,
+  "dependencies_installed": false,
+  "runtime_upgraded": false,
+  "application_files_modified_by_audit": false,
+  "publication_performed": false
+}

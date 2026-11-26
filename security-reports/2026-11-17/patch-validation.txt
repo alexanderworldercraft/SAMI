@@ -1,0 +1,3 @@
+01-python-brotli.patch applicable au checkout audité
+02-node-runtime-selection.patch applicable au checkout audité
+03-extension-confirm-revocation.patch applicable au checkout audité

@@ -1,0 +1,26 @@
+
+ RUN  v2.1.9 /private/tmp/sami-audit-20261117-7bb5mtyu/snapshot/backend
+
+stdout | tests/auditLocalFactory.test.js
+[DEBUG] Connected to DB
+
+stdout | tests/serverFactory.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/auditLocalFactory.test.js (7 tests) 144ms
+ ✓ tests/serverFactory.test.js (7 tests) 144ms
+ ✓ tests/videoMediaAccessToken.test.js (3 tests) 4ms
+stderr | tests/videoMediaAccessToken.test.js > videoMediaAccessToken > refuse un jeton signé qui n'est pas une autorisation média SAMI
+Invalid video media token: jwt audience invalid. expected: sami-video-media
+
+ ✓ tests/userSessionService.test.js (10 tests) 5ms
+stdout | tests/extensionAuthService.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/extensionAuthService.test.js (3 tests) 1ms
+
+ Test Files  5 passed (5)
+      Tests  30 passed (30)
+   Start at  10:40:35
+   Duration  1.19s (transform 214ms, setup 0ms, collect 1.57s, tests 298ms, environment 0ms, prepare 95ms)
+

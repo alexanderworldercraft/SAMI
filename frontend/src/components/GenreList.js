@@ -29,6 +29,7 @@ const GenreList = ({
   selectedGenres,
   setSelectedGenres,
   allowNegation = false,
+  allowReorder = false,
   onSelectionCommit,
 }) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -127,10 +128,22 @@ const GenreList = ({
     );
   }, [genres, searchTerm]);
 
-  const selectedLabels = genres
-    .filter((g) => selectedGenres.some((id) => Math.abs(id) === g.GenreID))
-    .map((g) => (selectedGenres.includes(-g.GenreID) ? `Sans ${g.Nom}` : g.Nom))
+  const orderedGenres = selectedGenres
+    .map((id) => genres.find((genre) => genre.GenreID === Math.abs(id)))
+    .filter(Boolean);
+  const selectedLabels = orderedGenres
+    .map((genre) => selectedGenres.includes(-genre.GenreID) ? `Sans ${genre.Nom}` : genre.Nom)
     .join(", ");
+
+  const moveGenre = (index, offset) => {
+    setSelectedGenres((current) => {
+      const next = [...current];
+      const target = index + offset;
+      if (target < 0 || target >= next.length) return current;
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+  };
 
   const dropdown = dropdownOpen && menuPosition
     ? createPortal(
@@ -205,6 +218,24 @@ const GenreList = ({
         </button>
         {dropdown}
       </div>
+      {allowReorder && !allowNegation && orderedGenres.length > 0 && (
+        <div className="mt-3 space-y-2">
+          <p className="text-xs text-slate-600 dark:text-slate-300">
+            Le premier genre est le genre principal affiché sur l’accueil. Utilisez les flèches pour modifier l’ordre, puis enregistrez.
+          </p>
+          <ol className="space-y-2" aria-label="Ordre des genres">
+            {orderedGenres.map((genre, index) => (
+              <li key={genre.GenreID} className="flex items-center justify-between gap-3 rounded-lg border border-sky-500/20 px-3 py-2 text-sm dark:text-slate-100">
+                <span>{index + 1}. {genre.Nom}{index === 0 && <span className="ml-2 font-bold text-sky-600 dark:text-sky-300">Principal</span>}</span>
+                <span className="flex gap-2">
+                  <button type="button" aria-label={`Monter ${genre.Nom}`} disabled={index === 0} onClick={() => moveGenre(index, -1)} className="rounded border border-sky-500/30 px-3 py-1 hover:bg-sky-500/10 disabled:cursor-not-allowed disabled:opacity-40">↑</button>
+                  <button type="button" aria-label={`Descendre ${genre.Nom}`} disabled={index === orderedGenres.length - 1} onClick={() => moveGenre(index, 1)} className="rounded border border-sky-500/30 px-3 py-1 hover:bg-sky-500/10 disabled:cursor-not-allowed disabled:opacity-40">↓</button>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
     </div>
   );
 };

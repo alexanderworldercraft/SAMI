@@ -1,0 +1,9 @@
+{
+  "node": "v24.11.1",
+  "bundledBrotli": "1.1.0",
+  "scope": "loopback synthetic response only",
+  "contentEncoding": "br",
+  "decodedBytes": 38,
+  "automaticBrotliDecodingReached": true,
+  "maliciousInputUsed": false
+}

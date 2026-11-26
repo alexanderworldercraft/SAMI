@@ -1,0 +1,19 @@
+--- a/backend/scripts/ai-dubbing/requirements.txt
++++ b/backend/scripts/ai-dubbing/requirements.txt
+@@ -1,2 +1,4 @@
+ setuptools<81
+ soundfile>=0.12,<1
++# CVE-2026-111497 / GHSA-9v8h-qqgm-4m35
++Brotli>=1.2.1,<2
+--- a/backend/scripts/setupAiDubbing.mjs
++++ b/backend/scripts/setupAiDubbing.mjs
+@@ -368,6 +368,9 @@
+   if (!skipBandit) {
+     run(pythonPath, ["-m", "pip", "install", BANDIT_ADAPTER]);
+   }
++  // Enforce the Brotli security floor after optional engine dependencies are installed.
++  // Do this before any model download can decode an untrusted HTTP response.
++  run(pythonPath, ["-m", "pip", "install", "--upgrade", "Brotli>=1.2.1,<2"]);
+   const downloaded = parseLastJsonLine(run(pythonPath, [
+     path.join(scriptsRoot, "download_models.py"),
+     "--root", runtimeRoot,

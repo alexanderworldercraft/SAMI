@@ -1,0 +1,18 @@
+# Correctifs proposés le 9 novembre 2026
+
+Les trois diffs s’appliquent à `77e7684ddb1e07f2c074f546a95464047464aa0b`. Le diff extension a été appliqué et testé dans une archive temporaire. Les diffs des runtimes ont fait l’objet d’une vérification d’applicabilité.
+
+| Diff | Priorité et changement | Compatibilité |
+|---|---|---|
+| [01-python-brotli.patch](/Users/patricktarroz/Documents/pro/dev/sami/security-reports/2026-11-09/01-python-brotli.patch) | P1, relever Brotli à 1.2.1+ dans le setup du doublage avant le téléchargement des modèles | Maintient la série 1.x. Cible le venv principal où 1.2.0 a été observée. Vérifier aussi les autres venv si brotlicffi y est installé |
+| [02-node-runtime-selection.patch](/Users/patricktarroz/Documents/pro/dev/sami/security-reports/2026-11-09/02-node-runtime-selection.patch) | P1, sélectionner Node 24.22.2 dans `.nvmrc` et déclarer des seuils corrigés dans les manifests et lockfiles | Seuils 24.22.1 ou 26.12.1 pour le backend. Le compagnon accepte aussi 22.23.4 dans sa ligne. Mettre à jour l’exécutable réellement sélectionné par les lanceurs |
+| [03-extension-confirm-revocation.patch](/Users/patricktarroz/Documents/pro/dev/sami/security-reports/2026-11-09/03-extension-confirm-revocation.patch) | P2, contrôler la réponse du serveur avant l’effacement local, afficher l’échec et permettre une nouvelle tentative | API et format du jeton inchangés. Succès attendu 204. Le 401 est accepté avec le message de jeton invalide de l’API actuelle. Un 401 générique de proxy conserve le jeton pour réessayer |
+
+## Valider et revenir en arrière
+
+1. Vérifier les diffs avec `git apply --check` dans une branche de travail. Pour l’extension, exécuter `node --test tests/*.test.mjs` depuis `extension/`. Les six résultats simulés couverts sont panne réseau, 503, 200 inattendu, 401 générique de proxy, 204 et 401 propre au jeton invalide. Charger ensuite l’extension reconstruite dans un profil de test, vérifier le message en panne puis réessayer. Après un vrai 204 sur un serveur de test, vérifier qu’une copie factice du jeton est refusée. Contrôler la réponse 401 émise par la route en l’absence de proxy d’authentification sur le chemin.
+2. Mettre à jour Node et les bibliothèques Python dans des environnements de validation. Relever `process.version` et `process.versions.brotli` sur le backend, les workers et le lanceur du compagnon. Interroger le Python du venv avec `importlib.metadata` puis faire un cycle de téléchargement et de traitement avec un fichier factice. Vérifier les tests backend, le build frontend et le démarrage Native Messaging. Une déclaration `engines` seule ne remplace pas un binaire déjà installé.
+3. Pour le retour arrière des sources, inverser uniquement le diff concerné dans la branche de travail et reconstruire l’extension si nécessaire. Un jeton révoqué reste révoqué et demande une nouvelle connexion. Pour les runtimes, conserver les anciens environnements isolés et préparer un autre binaire corrigé pour un retour sûr. Restaurer un binaire vulnérable rouvrirait le constat Brotli.
+4. FFmpeg reste une opération sur le binaire de l’hôte. Valider la branche corrigée en préproduction avec FFmpeg et FFprobe de même provenance. Pour PyTorch et Nodemailer, établir la matrice de compatibilité dans une copie isolée avant de relever les versions. Le 2 novembre documente les scénarios et les versions SMTP à tester.
+
+[Résultats avant](/Users/patricktarroz/Documents/pro/dev/sami/security-reports/2026-11-09/revocation-before.txt) · [Résultats après](/Users/patricktarroz/Documents/pro/dev/sami/security-reports/2026-11-09/revocation-after.txt) · [Vérification des trois diffs](/Users/patricktarroz/Documents/pro/dev/sami/security-reports/2026-11-09/patch-validation.txt)

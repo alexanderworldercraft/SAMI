@@ -1,0 +1,27 @@
+{
+  "method": "Observations DOM et visuelles sur le vrai build B, avec API neutralisées et données factices.",
+  "base": "http://127.0.0.1:1896",
+  "version": "8.7.2",
+  "home": {
+    "title": "SAMI",
+    "canonical": [
+      "http://127.0.0.1:1896/"
+    ],
+    "robots": "index, follow",
+    "images": 38,
+    "lazyImages": 35,
+    "imagesMissingAlt": 0,
+    "hero": {
+      "loading": "eager",
+      "fetchpriority": "high",
+      "decoding": "async"
+    }
+  },
+  "mobile": {
+    "viewportWidth": 390,
+    "viewportHeight": 844,
+    "documentWidth": 385,
+    "viewportRestored": true
+  },
+  "productionBChecked": false
+}

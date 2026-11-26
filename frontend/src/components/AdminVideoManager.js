@@ -26,9 +26,7 @@ const emptyForm = {
 };
 
 const sameGenres = (left, right) => {
-  const a = [...left].sort((x, y) => x - y);
-  const b = [...right].sort((x, y) => x - y);
-  return a.length === b.length && a.every((value, index) => value === b[index]);
+  return left.length === right.length && left.every((value, index) => value === right[index]);
 };
 
 const videoLabel = (video) => {
@@ -419,6 +417,7 @@ const AdminVideoManager = () => {
                       )}
                       <GenreList
                         genres={genres}
+                        allowReorder
                         selectedGenres={selectedGenres}
                         setSelectedGenres={setSelectedGenres}
                       />

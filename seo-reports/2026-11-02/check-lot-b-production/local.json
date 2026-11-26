@@ -1,0 +1,54 @@
+[
+  {
+    "url": "/",
+    "status": 200,
+    "cache": "no-cache",
+    "robots": "index, follow"
+  },
+  {
+    "url": "/updates",
+    "status": 200,
+    "cache": "no-cache",
+    "robots": "index, follow"
+  },
+  {
+    "url": "/login",
+    "status": 200,
+    "cache": "no-cache",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "url": "/stats",
+    "status": 200,
+    "cache": "no-cache",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "url": "/lecture/0",
+    "status": 404,
+    "cache": "no-cache",
+    "robots": "noindex, nofollow"
+  },
+  {
+    "url": "/sitemap.xml",
+    "status": 200,
+    "cache": "no-cache",
+    "robots": null
+  },
+  {
+    "url": "/static/js/main.2af72637.js",
+    "status": 200,
+    "encoding": "br",
+    "bytes": 497785,
+    "cache": "public, max-age=31536000, immutable",
+    "vary": "Origin, Accept-Encoding"
+  },
+  {
+    "url": "/static/css/main.65c1cec2.css",
+    "status": 200,
+    "encoding": "br",
+    "bytes": 24579,
+    "cache": "public, max-age=31536000, immutable",
+    "vary": "Origin, Accept-Encoding"
+  }
+]

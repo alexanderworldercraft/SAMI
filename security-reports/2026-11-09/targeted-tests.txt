@@ -1,0 +1,38 @@
+
+ RUN  v2.1.9 /private/tmp/sami-audit-20261109-is0b6rf7/snapshot/backend
+
+stdout | tests/socialPreviewRoute.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/socialPreviewRoute.test.js (6 tests) 207ms
+stdout | tests/pageSeoRoutes.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/voiceLibrary.test.js (27 tests) 1367ms
+   ✓ intégrité des originaux et des générations > importe un fichier, le conserve intact et sert l'écoute par plages et le téléchargement admin 616ms
+   ✓ intégrité des originaux et des générations > normalise un vrai extrait et refuse une plage hors du média 733ms
+stdout | tests/frontendAssetDelivery.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/pageSeoRoutes.test.js (27 tests) 1035ms
+ ✓ tests/frontendAssetDelivery.test.js (8 tests) 584ms
+stdout | tests/voiceCrud.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/voiceCrud.test.js (20 tests) 21ms
+ ✓ tests/userSessionService.test.js (10 tests) 15ms
+ ✓ tests/internalVideoTransferAuth.test.js (3 tests) 7ms
+stderr | tests/videoMediaAccessToken.test.js > videoMediaAccessToken > refuse un jeton signé qui n'est pas une autorisation média SAMI
+Invalid video media token: jwt audience invalid. expected: sami-video-media
+
+ ✓ tests/videoMediaAccessToken.test.js (3 tests) 10ms
+stdout | tests/extensionAuthService.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/extensionAuthService.test.js (3 tests) 3ms
+
+ Test Files  9 passed (9)
+      Tests  107 passed (107)
+   Start at  17:27:30
+   Duration  4.52s (transform 278ms, setup 0ms, collect 4.01s, tests 3.25s, environment 1ms, prepare 397ms)
+

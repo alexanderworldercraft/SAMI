@@ -1,0 +1,22 @@
+[
+  {
+    "interpreter": "backend/var/ai-dubbing/venv/bin/python",
+    "exit": 0,
+    "version": "Python 3.11.14"
+  },
+  {
+    "interpreter": "backend/var/ai-dubbing/diarization-venv/bin/python",
+    "exit": 0,
+    "version": "Python 3.11.14"
+  },
+  {
+    "interpreter": "backend/var/ai-dubbing/sortformer-venv/bin/python",
+    "exit": 0,
+    "version": "Python 3.11.14"
+  },
+  {
+    "interpreter": "backend/var/ai-subtitles/venv/bin/python",
+    "exit": 0,
+    "version": "Python 3.9.6"
+  }
+]

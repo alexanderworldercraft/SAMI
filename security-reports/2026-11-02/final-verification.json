@@ -1,0 +1,23 @@
+{
+  "revision": "6efa87c1e3bc36516cbfc520ca0b83d107f866f6",
+  "final_git_status": " M backend/docs/voice-library.md\n M backend/services/voices/crud.js\n M backend/tests/voiceCrud.test.js\n M backend/tests/voiceLibrary.test.js\n M frontend/src/interfaces/classic/pages/VoiceLibrary.js\n M frontend/src/interfaces/classic/pages/VoiceLibrary.test.js\n?? security-reports/2026-11-02/\n",
+  "changed_source_files_since_isolated_snapshot": [],
+  "new_report_files_tracked": false,
+  "checks": {
+    "01-python-brotli.patch": {
+      "exit": 0,
+      "output": ""
+    },
+    "02-node-runtime-selection.patch": {
+      "exit": 0,
+      "output": ""
+    },
+    "git_diff_check": {
+      "exit": 0,
+      "output": ""
+    }
+  },
+  "production_writes": false,
+  "application_checkout_changes_by_audit": false,
+  "isolated_mysql_stopped": true
+}

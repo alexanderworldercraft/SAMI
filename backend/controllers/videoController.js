@@ -250,13 +250,13 @@ export const getRecommandation1 = async (request, reply) => {
     // Récupérer les vidéos indépendantes
     const allVideos = await prisma.video.findMany({
       where: { SaisonID: null, EtatID: ACTIVE_ETAT_ID },
-      include: { VideoGenres: { include: { Genre: true } } },
+      include: { VideoGenres: { include: { Genre: true }, orderBy: { VideoGenreID: "asc" } } },
     });
 
     // Récupérer les séries
     const allSeries = await prisma.series.findMany({
       include: {
-        SeriesGenres: { include: { Genre: true } },
+        SeriesGenres: { include: { Genre: true }, orderBy: { SeriesGenreID: "asc" } },
         Saisons: {
           include: {
             Episodes: {
@@ -341,7 +341,7 @@ export const getRecommandationsParGenres = async (request, reply) => {
         VideoID: Number(id),
         EtatID: ACTIVE_ETAT_ID,
       },
-      include: { VideoGenres: { include: { Genre: true } } },
+      include: { VideoGenres: { include: { Genre: true }, orderBy: { VideoGenreID: "asc" } } },
     });
     //console.log(`Détails du film/série actuel récupérés :`, currentVideo);
 
@@ -360,7 +360,7 @@ export const getRecommandationsParGenres = async (request, reply) => {
       // Récupérer la saison associée à l'épisode
       const saison = await prisma.saison.findUnique({
         where: { SaisonID: currentVideo.SaisonID },
-        include: { Series: { include: { SeriesGenres: { include: { Genre: true } } } } },
+        include: { Series: { include: { SeriesGenres: { include: { Genre: true }, orderBy: { SeriesGenreID: "asc" } } } } },
       });
 
       if (saison && saison.Series && saison.Series.SeriesGenres) {
@@ -385,7 +385,7 @@ export const getRecommandationsParGenres = async (request, reply) => {
     // Récupérer tous les films/séries
     const allVideos = await prisma.video.findMany({
       where: { VideoID: { not: Number(id) }, SaisonID: null, EtatID: ACTIVE_ETAT_ID }, // Exclure le film/série actuel
-      include: { VideoGenres: { include: { Genre: true } } },
+      include: { VideoGenres: { include: { Genre: true }, orderBy: { VideoGenreID: "asc" } } },
     });
     //console.log(`Tous les films/séries récupérés :`, allVideos);
 
@@ -395,7 +395,7 @@ export const getRecommandationsParGenres = async (request, reply) => {
     const allSeries = await prisma.series.findMany({
       where: seriesFilter,
       include: {
-        SeriesGenres: { include: { Genre: true } },
+        SeriesGenres: { include: { Genre: true }, orderBy: { SeriesGenreID: "asc" } },
         Saisons: {
           include: {
             Episodes: {
@@ -501,14 +501,14 @@ export const getPersonalizedRecommendations = async (request, reply) => {
           where: { VideoID: { in: Array.from(watchedVideoIds) }, EtatID: ACTIVE_ETAT_ID },
           select: {
             VideoID: true,
-            VideoGenres: { include: { Genre: true } },
+            VideoGenres: { include: { Genre: true }, orderBy: { VideoGenreID: "asc" } },
             Saison: {
               select: {
                 SaisonID: true,
                 Series: {
                   select: {
                     SeriesID: true,
-                    SeriesGenres: { include: { Genre: true } },
+                    SeriesGenres: { include: { Genre: true }, orderBy: { SeriesGenreID: "asc" } },
                   },
                 },
               },
@@ -538,7 +538,7 @@ export const getPersonalizedRecommendations = async (request, reply) => {
           where: { SeriesID: { in: Array.from(watchedSeriesIds) } },
           select: {
             SeriesID: true,
-            SeriesGenres: { include: { Genre: true } },
+            SeriesGenres: { include: { Genre: true }, orderBy: { SeriesGenreID: "asc" } },
           },
         })
       : [];
@@ -562,12 +562,12 @@ export const getPersonalizedRecommendations = async (request, reply) => {
 
     const allVideos = await prisma.video.findMany({
       where: { SaisonID: null, EtatID: ACTIVE_ETAT_ID },
-      include: { VideoGenres: { include: { Genre: true } } },
+      include: { VideoGenres: { include: { Genre: true }, orderBy: { VideoGenreID: "asc" } } },
     });
 
     const allSeries = await prisma.series.findMany({
       include: {
-        SeriesGenres: { include: { Genre: true } },
+        SeriesGenres: { include: { Genre: true }, orderBy: { SeriesGenreID: "asc" } },
         Saisons: {
           include: {
             Episodes: {
@@ -800,7 +800,7 @@ export const getVideosAndSeries = async (request, reply) => {
       },
       orderBy: orderByVideos,
       include: {
-        VideoGenres: { include: { Genre: true } },
+        VideoGenres: { include: { Genre: true }, orderBy: { VideoGenreID: "asc" } },
       },
       // On récupère CreateDate par défaut (pas besoin de select), mais on documente:
       // select: { ... , CreateDate: true } // (optionnel si ton Prisma renvoie tous les champs par défaut)
@@ -817,7 +817,7 @@ export const getVideosAndSeries = async (request, reply) => {
       },
       orderBy: orderBySeries,
       include: {
-        SeriesGenres: { include: { Genre: true } },
+        SeriesGenres: { include: { Genre: true }, orderBy: { SeriesGenreID: "asc" } },
         Saisons: {
           include: {
             Episodes: {
@@ -1238,14 +1238,14 @@ export const getMostWatchedLast30Days = async (request, reply) => {
     const videos = await prisma.video.findMany({
       where: { SaisonID: null, EtatID: ACTIVE_ETAT_ID },
       include: {
-        VideoGenres: { include: { Genre: true } },
+        VideoGenres: { include: { Genre: true }, orderBy: { VideoGenreID: "asc" } },
       },
     });
 
     // ---- SERIES ----
     const series = await prisma.series.findMany({
       include: {
-        SeriesGenres: { include: { Genre: true } },
+        SeriesGenres: { include: { Genre: true }, orderBy: { SeriesGenreID: "asc" } },
         Saisons: {
           include: {
             Episodes: { where: { EtatID: ACTIVE_ETAT_ID }, take: 1, orderBy: { Titre: "asc" } },
@@ -1403,6 +1403,7 @@ export const getVideoDetails = async (request, reply) => {
         },
         VideoGenres: {
           include: { Genre: true },
+          orderBy: { VideoGenreID: "asc" },
         },
         VideoSubtitles: {
           orderBy: { Label: "asc" },
@@ -2306,7 +2307,7 @@ export const updateVideoGenres = async (request, reply) => {
     // Retourne l’état courant (IDs + labels)
     const updated = await prisma.video.findUnique({
       where: { VideoID: videoId },
-      include: { VideoGenres: { include: { Genre: true } } },
+      include: { VideoGenres: { include: { Genre: true }, orderBy: { VideoGenreID: "asc" } } },
     });
 
     await createLog({

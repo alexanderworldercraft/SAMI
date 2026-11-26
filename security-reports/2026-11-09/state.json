@@ -1,0 +1,157 @@
+{
+  "date": "2026-11-09",
+  "revision": "77e7684ddb1e07f2c074f546a95464047464aa0b",
+  "branch": "master",
+  "previous_report": "2026-11-02/rapport.md",
+  "audit_status": "completed-with-scoped-limitations",
+  "application_checkout_modified": false,
+  "production_patch_applied": false,
+  "notification_reasons": [
+    "confirmed-extension-revocation-defect",
+    "runtime-mitigation-required",
+    "pytorch-advisory-requalified"
+  ],
+  "findings": [
+    {
+      "id": "SAMI-AUTH-001",
+      "severity": "high",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-AUTH-002",
+      "severity": "high",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-DEP-001",
+      "severity": "high",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "resolved-and-installed-patched-version",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-RUNTIME-001",
+      "severity": "high",
+      "new": false,
+      "production_status": "unverified",
+      "status": "open",
+      "evidence": "affected-local-runtime-and-benign-decode-path",
+      "change": "advisory-updated-local-runtime-still-affected",
+      "proposal": [
+        "01-python-brotli.patch",
+        "02-node-runtime-selection.patch"
+      ]
+    },
+    {
+      "id": "SAMI-AUTH-003",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-API-001",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-API-002",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-BILLING-001",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "documented-simulation-design",
+      "evidence": "source-docs-and-tests",
+      "change": "unchanged",
+      "conditional_risk": "real-payment-not-implemented"
+    },
+    {
+      "id": "SAMI-DEP-002",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "resolved-and-installed-patched-version",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-AI-001",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "open",
+      "evidence": "affected-selected-installed-versions-reachability-unproven",
+      "change": "pytorch-advisory-version-match-requalified",
+      "advisories_updated": [
+        "GHSA-63cw-57p8-fm3p",
+        "GHSA-2g87-pp6c-29x5"
+      ]
+    },
+    {
+      "id": "SAMI-MEDIA-001",
+      "severity": "moderate",
+      "new": false,
+      "status": "open",
+      "production_status": "unverified",
+      "evidence": "affected-local-version-and-decoder-available",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-DEP-003",
+      "severity": "moderate",
+      "new": false,
+      "status": "open-conditional",
+      "production_status": "unverified",
+      "evidence": "affected-local-nodemailer-smtp-path",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-EXT-001",
+      "new": true,
+      "severity": "moderate",
+      "priority": "P2",
+      "production_status": "unverified",
+      "status": "open-patch-tested-in-isolation",
+      "evidence": "synthetic-regression-fails-before-passes-after",
+      "change": "newly-confirmed-client-false-logout",
+      "proposal": [
+        "03-extension-confirm-revocation.patch"
+      ]
+    }
+  ],
+  "tests": {
+    "backend_targeted": 107,
+    "companion_targeted": 18,
+    "extension_original": 12,
+    "extension_patched": 14,
+    "git_apply_check": 3,
+    "production_reads": 5,
+    "production_authenticated": false,
+    "dependency_install": false,
+    "frontend_build": false
+  }
+}

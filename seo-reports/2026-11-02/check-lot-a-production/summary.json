@@ -1,0 +1,520 @@
+{
+  "rows": [
+    {
+      "route": "/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "index, follow",
+      "robotsMeta": "index, follow",
+      "canonical": [
+        "https://sami.worldercraft.fr/"
+      ],
+      "title": "SAMI",
+      "description": "Bienvenue sur SAMI, votre application de streaming privée.",
+      "ogTitle": "SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/updates",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "index, follow",
+      "robotsMeta": "index, follow",
+      "canonical": [
+        "https://sami.worldercraft.fr/updates"
+      ],
+      "title": "Mises à jour - SAMI",
+      "description": "Historique des mises à jour de SAMI.",
+      "ogTitle": "Mises à jour - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Mises à jour - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/politique-confidentialite",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "index, follow",
+      "robotsMeta": "index, follow",
+      "canonical": [
+        "https://sami.worldercraft.fr/politique-confidentialite"
+      ],
+      "title": "Politique de confidentialité - SAMI",
+      "description": "Politique de confidentialité de SAMI.",
+      "ogTitle": "Politique de confidentialité - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Politique de confidentialité - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/conditions-utilisation",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "index, follow",
+      "robotsMeta": "index, follow",
+      "canonical": [
+        "https://sami.worldercraft.fr/conditions-utilisation"
+      ],
+      "title": "Conditions d'utilisation - SAMI",
+      "description": "Conditions d'utilisation de SAMI.",
+      "ogTitle": "Conditions d'utilisation - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Conditions d'utilisation - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/conformite-donnees",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "index, follow",
+      "robotsMeta": "index, follow",
+      "canonical": [
+        "https://sami.worldercraft.fr/conformite-donnees"
+      ],
+      "title": "Conformité des données - SAMI",
+      "description": "Conformité des données de SAMI.",
+      "ogTitle": "Conformité des données - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Conformité des données - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/stats",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/stats"
+      ],
+      "title": "Statistiques - SAMI",
+      "description": "Statistiques et activité de SAMI.",
+      "ogTitle": "Statistiques - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Statistiques - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/login"
+      ],
+      "title": "Connexion - SAMI",
+      "description": "Connectez-vous pour accéder à votre compte SAMI.",
+      "ogTitle": "Connexion - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Connexion - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/register",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/login"
+      ],
+      "title": "Connexion - SAMI",
+      "description": "Connectez-vous pour accéder à votre compte SAMI.",
+      "ogTitle": "Connexion - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Connexion - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/recuperation-mot-de-passe",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/recuperation-mot-de-passe"
+      ],
+      "title": "Récupération du compte - SAMI",
+      "description": "Confirmez la récupération de votre compte SAMI.",
+      "ogTitle": "Récupération du compte - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Récupération du compte - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/profile",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/profile"
+      ],
+      "title": "Profil - SAMI",
+      "description": "Votre profil sur SAMI.",
+      "ogTitle": "Profil - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Profil - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/settings",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/settings"
+      ],
+      "title": "Paramètres - SAMI",
+      "description": "Vos paramètres sur SAMI.",
+      "ogTitle": "Paramètres - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Paramètres - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/videos",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/videos"
+      ],
+      "title": "Vidéos - SAMI",
+      "description": "Le catalogue vidéo de SAMI.",
+      "ogTitle": "Vidéos - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Vidéos - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/sagas",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/sagas"
+      ],
+      "title": "Sagas - SAMI",
+      "description": "Les sagas de SAMI.",
+      "ogTitle": "Sagas - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Sagas - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/musique",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/musique"
+      ],
+      "title": "Musique - SAMI",
+      "description": "Le catalogue musical de SAMI.",
+      "ogTitle": "Musique - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Musique - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/voix",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/voix"
+      ],
+      "title": "Voix - SAMI",
+      "description": "La bibliothèque vocale de SAMI.",
+      "ogTitle": "Voix - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Voix - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/personnes",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/personnes"
+      ],
+      "title": "Personnes - SAMI",
+      "description": "Les personnes associées aux contenus de SAMI.",
+      "ogTitle": "Personnes - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Personnes - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/administration",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/administration"
+      ],
+      "title": "Administration - SAMI",
+      "description": "Administration de SAMI.",
+      "ogTitle": "Administration - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Administration - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/nouvelle-video",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/nouvelle-video"
+      ],
+      "title": "Ajouter une vidéo - SAMI",
+      "description": "Ajout de vidéos dans SAMI.",
+      "ogTitle": "Ajouter une vidéo - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Ajouter une vidéo - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/nouvelle-musique",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/nouvelle-musique"
+      ],
+      "title": "Ajouter une musique - SAMI",
+      "description": "Ajout de musiques dans SAMI.",
+      "ogTitle": "Ajouter une musique - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Ajouter une musique - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/lecture/763",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [
+        "https://sami.worldercraft.fr/lecture/763"
+      ],
+      "title": "Les Trois Royaumes : Partie 2 - SAMI",
+      "description": "L’alliance fragile entre les forces de Sun Quan (Chang Chen) et Liu Bei (You Yong) est mise à l’épreuve alors que l’armée de Cao Cao (Zhang Fengyi), forte de centaines de milliers de soldats, se prép…",
+      "ogTitle": "Les Trois Royaumes : Partie 2 - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/uploads/images/1737366131024.webp",
+      "twitterTitle": "Les Trois Royaumes : Partie 2 - SAMI",
+      "location": null,
+      "scripts": [
+        "/static/js/main.3e3b8970.js"
+      ]
+    },
+    {
+      "route": "/lecture/0",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [],
+      "title": "Page introuvable - SAMI",
+      "description": "Cette page n'existe pas ou n'est plus disponible.",
+      "ogTitle": "Page introuvable - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Page introuvable - SAMI",
+      "location": null,
+      "scripts": []
+    },
+    {
+      "route": "/personnes/0",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [],
+      "title": "Page introuvable - SAMI",
+      "description": "Cette page n'existe pas ou n'est plus disponible.",
+      "ogTitle": "Page introuvable - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Page introuvable - SAMI",
+      "location": null,
+      "scripts": []
+    },
+    {
+      "route": "/lecture/2147483647",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [],
+      "title": "Page introuvable - SAMI",
+      "description": "Cette page n'existe pas ou n'est plus disponible.",
+      "ogTitle": "Page introuvable - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Page introuvable - SAMI",
+      "location": null,
+      "scripts": []
+    },
+    {
+      "route": "/seo-audit-page-inexistante-2026-11-02",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": "noindex, nofollow",
+      "canonical": [],
+      "title": "Page introuvable - SAMI",
+      "description": "Cette page n'existe pas ou n'est plus disponible.",
+      "ogTitle": "Page introuvable - SAMI",
+      "ogImage": "https://sami.worldercraft.fr/logo512.png",
+      "twitterTitle": "Page introuvable - SAMI",
+      "location": null,
+      "scripts": []
+    },
+    {
+      "route": "/static/js/seo-absent.js",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "robotsHeader": "noindex, nofollow",
+      "robotsMeta": null,
+      "canonical": [],
+      "title": "",
+      "description": null,
+      "ogTitle": null,
+      "ogImage": null,
+      "twitterTitle": null,
+      "location": null,
+      "scripts": []
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8",
+      "robotsHeader": null,
+      "robotsMeta": null,
+      "canonical": [],
+      "title": "",
+      "description": null,
+      "ogTitle": null,
+      "ogImage": null,
+      "twitterTitle": null,
+      "location": null,
+      "scripts": []
+    },
+    {
+      "route": "/robots.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "robotsHeader": null,
+      "robotsMeta": null,
+      "canonical": [],
+      "title": "",
+      "description": null,
+      "ogTitle": null,
+      "ogImage": null,
+      "twitterTitle": null,
+      "location": null,
+      "scripts": []
+    },
+    {
+      "route": "/updates/?source=seo-check",
+      "status": 308,
+      "contentType": null,
+      "robotsHeader": null,
+      "robotsMeta": null,
+      "canonical": [],
+      "title": "",
+      "description": null,
+      "ogTitle": null,
+      "ogImage": null,
+      "twitterTitle": null,
+      "location": "/updates?source=seo-check",
+      "scripts": []
+    },
+    {
+      "route": "/index.html",
+      "status": 301,
+      "contentType": null,
+      "robotsHeader": null,
+      "robotsMeta": null,
+      "canonical": [],
+      "title": "",
+      "description": null,
+      "ogTitle": null,
+      "ogImage": null,
+      "twitterTitle": null,
+      "location": "/",
+      "scripts": []
+    }
+  ],
+  "errors": []
+}

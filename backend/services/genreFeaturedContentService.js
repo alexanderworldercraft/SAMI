@@ -195,11 +195,11 @@ export const getGenreFeaturedContent = async (genreIds = []) => {
     include: {
       Genre: true,
       Video: {
-        include: { VideoGenres: { include: { Genre: true } } },
+        include: { VideoGenres: { include: { Genre: true }, orderBy: { VideoGenreID: "asc" } } },
       },
       Series: {
         include: {
-          SeriesGenres: { include: { Genre: true } },
+          SeriesGenres: { include: { Genre: true }, orderBy: { SeriesGenreID: "asc" } },
           Saisons: {
             include: {
               Episodes: {

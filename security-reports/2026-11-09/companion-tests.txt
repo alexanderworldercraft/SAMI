@@ -1,0 +1,26 @@
+✔ matérialise les playlists HLS et rend les segments distants absolus (6.021375ms)
+✔ valide uniquement les médias HTTP attendus (0.462708ms)
+✔ nettoie les noms et limite les en-têtes transmis (0.251208ms)
+✔ ignore un chemin absolu FFmpeg provenant d'un autre système (0.166ms)
+✔ retourne les lignes FFmpeg qui expliquent réellement l'échec (0.157292ms)
+✔ conserve la variante YouTube sélectionnée et sa piste audio (0.587833ms)
+✔ conserve la variante YouTube lors de l'assemblage des playlists locales (0.104292ms)
+✔ applique le traitement HLS à tous les hébergeurs (0.082291ms)
+✔ le diagnostic HLS distingue une playlist d'une réponse de refus (0.871834ms)
+✔ le diagnostic lit plusieurs blocs avant de classifier un manifeste (1.488208ms)
+✔ protocole natif : fragments, messages concaténés et taille bornée (0.815ms)
+✔ résolution Mac/Windows indépendante du PATH du navigateur et de l’ancien OS (0.236417ms)
+✔ cookies et authorization ne fuient pas sur une redirection interorigine (1.501042ms)
+✔ conserve le code HTTP exact et ne présente pas un refus comme un média (0.46975ms)
+✔ DASH : héritage des URL/templates, pistes séparées, refus DRM et entités (2.282709ms)
+✔ audio manquant : refus explicite au lieu d’une vidéo silencieuse (0.068916ms)
+✔ UMP : plages successives, signature intacte et contenu exact (12.240042ms)
+✔ UMP : refus d’une piste incorrecte, d’un fragment incomplet ou déplacé (0.275916ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.311458

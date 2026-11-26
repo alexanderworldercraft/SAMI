@@ -1,0 +1,13 @@
+
+ RUN  v2.1.9 /private/tmp/sami-audit-20261102-90mvz8o9/backend
+
+stdout | tests/auditIp20261102.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/auditIp20261102.test.js (2 tests) 65ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  10:15:21
+   Duration  894ms (transform 184ms, setup 0ms, collect 745ms, tests 65ms, environment 0ms, prepare 19ms)
+

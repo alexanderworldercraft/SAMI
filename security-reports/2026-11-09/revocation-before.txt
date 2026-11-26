@@ -1,0 +1,33 @@
+✔ les pages peuvent signaler un média mais pas lancer un transfert ou lire les autres onglets (1.9955ms)
+✔ l’observation conserve les headers, une navigation efface les anciens médias (0.757042ms)
+✔ local ne transmet aucun jeton SAMI, import utilise uniquement l’URL configurée, suivi persistant et annulation (1.708625ms)
+✔ restaure les médias du service worker et signale un ancien transfert interrompu (0.189666ms)
+✖ une panne de révocation conserve le jeton pour réessayer (0.412583ms)
+✔ une révocation confirmée ou un jeton déjà invalide efface le jeton local (0.284875ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184.365875
+
+✖ failing tests:
+
+test at ../../../../../../private/tmp/sami-audit-20261109-is0b6rf7/snapshot/extension/tests/background.test.mjs:74:1
+✖ une panne de révocation conserve le jeton pour réessayer (0.412583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///private/tmp/sami-audit-20261109-is0b6rf7/snapshot/extension/tests/background.test.mjs:83:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

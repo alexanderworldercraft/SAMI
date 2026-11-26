@@ -1,0 +1,165 @@
+{
+  "date": "2026-11-02",
+  "method": "Transcription des observations DOM en lecture seule via le navigateur intégré ; ces observations ne sont pas des inspections Googlebot.",
+  "samples": [
+    {
+      "requested": "/",
+      "url": "https://sami.worldercraft.fr/",
+      "title": "SAMI 8.7.0",
+      "description": "Bienvenue sur SAMI 8.7.0, votre application de streaming privée.",
+      "h1": [
+        "Reprenez vos envies d'évasion"
+      ],
+      "canonical": [],
+      "robotsMeta": [],
+      "openGraphTagCount": 0,
+      "jsonLdCount": 0,
+      "twitterTagCount": 0
+    },
+    {
+      "requested": "/updates",
+      "url": "https://sami.worldercraft.fr/updates",
+      "title": "Mises à jour - SAMI 8.7.0",
+      "description": "Historique des mises à jour de SAMI 8.7.0.",
+      "h1": [
+        "Mises a jour"
+      ],
+      "canonical": [],
+      "robotsMeta": [],
+      "openGraphTagCount": 0,
+      "jsonLdCount": 0,
+      "twitterTagCount": 0
+    },
+    {
+      "requested": "/politique-confidentialite",
+      "url": "https://sami.worldercraft.fr/politique-confidentialite",
+      "title": "Politique de confidentialité - SAMI 8.7.0",
+      "description": "Politique de confidentialité de SAMI 8.7.0.",
+      "h1": [
+        "Politique de confidentialité"
+      ],
+      "canonical": [],
+      "robotsMeta": [],
+      "openGraphTagCount": 0,
+      "jsonLdCount": 0,
+      "twitterTagCount": 0
+    },
+    {
+      "requested": "/register",
+      "url": "https://sami.worldercraft.fr/register",
+      "title": "Inscription - SAMI 8.7.0",
+      "description": "Créez un compte pour accéder à SAMI 8.7.0.",
+      "h1": [],
+      "canonical": [],
+      "robotsMeta": [],
+      "openGraphTagCount": 0,
+      "jsonLdCount": 0,
+      "twitterTagCount": 0
+    },
+    {
+      "requested": "/lecture/763",
+      "url": "https://sami.worldercraft.fr/login",
+      "title": "Connexion - SAMI 8.7.0",
+      "description": "Connectez-vous pour accéder à votre compte SAMI 8.7.0.",
+      "h1": [],
+      "canonical": [],
+      "robotsMeta": [],
+      "openGraphTagCount": 0,
+      "jsonLdCount": 0,
+      "twitterTagCount": 0
+    },
+    {
+      "requested": "/stats",
+      "url": "https://sami.worldercraft.fr/stats",
+      "title": "Statistiques - SAMI 8.7.0",
+      "description": "Statistiques, calendrier des ajouts et cookies utilisés par SAMI 8.7.0.",
+      "h1": [
+        "Statistiques et activité"
+      ],
+      "canonical": [],
+      "robotsMeta": [],
+      "openGraphTagCount": 0,
+      "jsonLdCount": 0
+    },
+    {
+      "requested": "/conditions-utilisation",
+      "url": "https://sami.worldercraft.fr/conditions-utilisation",
+      "title": "Conditions d'utilisation - SAMI 8.7.0",
+      "description": "Conditions d'utilisation de SAMI 8.7.0.",
+      "h1": [
+        "Conditions d'utilisation"
+      ],
+      "canonical": [],
+      "robotsMeta": [],
+      "openGraphTagCount": 0,
+      "jsonLdCount": 0
+    },
+    {
+      "requested": "/conformite-donnees",
+      "url": "https://sami.worldercraft.fr/conformite-donnees",
+      "title": "Conformité des données - SAMI 8.7.0",
+      "description": "Conformité des données de SAMI 8.7.0.",
+      "h1": [
+        "Conformité des données"
+      ],
+      "canonical": [],
+      "robotsMeta": [],
+      "openGraphTagCount": 0,
+      "jsonLdCount": 0
+    },
+    {
+      "requested": "/recuperation-mot-de-passe",
+      "url": "https://sami.worldercraft.fr/recuperation-mot-de-passe",
+      "title": "SAMI 8.7.0",
+      "description": "Bienvenue sur SAMI 8.7.0, votre application de streaming privée.",
+      "h1": [
+        "Récupération de ton compte SAMI"
+      ],
+      "canonical": [],
+      "robotsMeta": [],
+      "openGraphTagCount": 0,
+      "jsonLdCount": 0
+    },
+    {
+      "requested": "/seo-audit-page-inexistante-2026-11-02",
+      "url": "https://sami.worldercraft.fr/seo-audit-page-inexistante-2026-11-02",
+      "title": "SAMI 8.7.0",
+      "description": "Bienvenue sur SAMI 8.7.0, votre application de streaming privée.",
+      "h1": [],
+      "canonical": [],
+      "robotsMeta": [],
+      "openGraphTagCount": 0,
+      "jsonLdCount": 0
+    }
+  ],
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "home": {
+      "documentWidth": 385,
+      "images": 38,
+      "imagesMissingAlt": 0,
+      "imagesLazy": 0,
+      "imagesWithSrcset": 0
+    },
+    "otherPages": {
+      "/stats": {
+        "documentWidth": 385
+      },
+      "/conditions-utilisation": {
+        "documentWidth": 385
+      },
+      "/conformite-donnees": {
+        "documentWidth": 385
+      },
+      "/recuperation-mot-de-passe": {
+        "documentWidth": 390
+      }
+    }
+  },
+  "unknownRouteVisibleBody": "",
+  "registerVisibleForm": "Connexion",
+  "viewportRestored": true
+}

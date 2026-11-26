@@ -1,0 +1,120 @@
+--- a/extension/tests/background.test.mjs
++++ b/extension/tests/background.test.mjs
+@@ -3,11 +3,12 @@
+ import fs from "node:fs";
+ import * as detection from "../src/mediaDetection.js";
+ 
+-function setup(saved = {}) {
++function setup(saved = {}, fetch = async () => { throw new Error("Unexpected network request"); }) {
++  const local = { auth: { accessToken: "sami-token", expiresAt: "2099-01-01" } };
+   const event = () => ({ listeners: [], addListener(fn) { this.listeners.push(fn); }, emit(...args) { this.listeners.forEach((fn) => fn(...args)); } });
+   const session = { ...saved }; const ports = [];
+   const chrome = {
+-    storage: { session: { get: async () => session, set: async (values) => Object.assign(session, structuredClone(values)) }, local: { get: async () => ({ auth: { accessToken: "sami-token", expiresAt: "2099-01-01" } }) } },
++    storage: { session: { get: async () => session, set: async (values) => Object.assign(session, structuredClone(values)) }, local: { get: async () => ({ auth: local.auth }), remove: async (key) => { delete local[key]; } } },
+     webRequest: { onBeforeSendHeaders: event(), onHeadersReceived: event(), onCompleted: event(), onErrorOccurred: event() },
+     webNavigation: { onCommitted: event(), onHistoryStateUpdated: event() },
+     tabs: { onRemoved: event() },
+@@ -17,7 +18,7 @@
+     } },
+   };
+   const code = fs.readFileSync(new URL("../src/background.js", import.meta.url), "utf8").replace(/^import .*;$/gm, "");
+-  const imports = { chrome, CONFIG: { apiBaseUrl: "https://configured.test/samihub", companionHost: "test.host", appName: "Test" },
++  const imports = { chrome, fetch, CONFIG: { apiBaseUrl: "https://configured.test/samihub", companionHost: "test.host", appName: "Test" },
+     callExtensionApi: (context, method, ...args) => context[method](...args), ...detection };
+   new Function(...Object.keys(imports), code)(...Object.values(imports));
+   const ui = { id: "test", url: "chrome-extension://test/popup.html" };
+@@ -27,7 +28,7 @@
+     chrome.webRequest.onHeadersReceived.emit({ requestId: url, tabId: 1, statusCode: 200, url, responseHeaders: [{ name: "Content-Type", value: "video/mp4" }] });
+     chrome.webRequest.onCompleted.emit({ requestId: url });
+   };
+-  return { chrome, session, ports, send, capture };
++  return { chrome, session, ports, send, capture, local };
+ }
+ test("les pages peuvent signaler un média mais pas lancer un transfert ou lire les autres onglets", async () => {
+   const { send, ports } = setup();
+@@ -69,3 +70,30 @@
+   assert.equal((await send({ type: "GET_MEDIA_CANDIDATES", tabId: 1 })).result[0].id, "saved");
+   assert.equal((await send({ type: "GET_JOB", tabId: 1 })).result.state, "error");
+ });
++
++test("une panne de révocation conserve le jeton pour réessayer", async () => {
++  for (const fetch of [
++    async () => { throw new Error("network down"); },
++    async () => ({ status: 503 }),
++    async () => ({ status: 200 }),
++    async () => ({ status: 401, json: async () => ({ error: "Proxy authentication required" }) }),
++  ]) {
++    const { send, local } = setup({}, fetch);
++    const result = await send({ type: "LOGOUT" });
++    assert.equal(result.ok, false);
++    assert.match(result.error, /réessayez/i);
++    assert.equal(local.auth.accessToken, "sami-token");
++  }
++});
++test("une révocation confirmée ou un jeton déjà invalide efface le jeton local", async () => {
++  for (const status of [204, 401]) {
++    const { send, local } = setup({}, async (url, options) => {
++      assert.equal(url, "https://configured.test/samihub/api/extension-auth/revoke");
++      assert.equal(options.redirect, "error");
++      assert.equal(options.headers.Authorization, "Bearer sami-token");
++      return { status, json: async () => ({ error: "Jeton d'extension invalide ou expiré." }) };
++    });
++    assert.equal((await send({ type: "LOGOUT" })).ok, true);
++    assert.equal(local.auth, undefined);
++  }
++});
+--- a/extension/src/background.js
++++ b/extension/src/background.js
+@@ -194,10 +194,25 @@
+     }
+     if (message.type === "LOGOUT") {
+       const { auth } = await callExtensionApi(chrome.storage.local, "get", "auth");
+-      if (auth?.accessToken) await fetch(`${CONFIG.apiBaseUrl}/api/extension-auth/revoke`, {
+-        method: "POST", headers: { Authorization: `Bearer ${auth.accessToken}` },
+-      }).catch(() => {});
+-      await callExtensionApi(chrome.storage.local, "remove", "auth"); return;
++      if (auth?.accessToken) {
++        const retryMessage = "Déconnexion non confirmée. Vérifiez la connexion à SAMI puis réessayez.";
++        let response;
++        try {
++          response = await fetch(`${CONFIG.apiBaseUrl}/api/extension-auth/revoke`, {
++            method: "POST",
++            headers: { Authorization: `Bearer ${auth.accessToken}` },
++            redirect: "error",
++            signal: AbortSignal.timeout(10000),
++          });
++        } catch {
++          throw new Error(retryMessage);
++        }
++        const invalidToken = response.status === 401
++          && (await response.json().catch(() => null))?.error === "Jeton d'extension invalide ou expiré.";
++        if (response.status !== 204 && !invalidToken) throw new Error(retryMessage);
++      }
++      await callExtensionApi(chrome.storage.local, "remove", "auth");
++      return;
+     }
+     throw new Error("Commande inconnue.");
+   })().then((result) => sendResponse({ ok: true, result })).catch((error) => sendResponse({ ok: false, error: error.message }));
+--- a/extension/src/popup.js
++++ b/extension/src/popup.js
+@@ -215,7 +215,18 @@
+   if (authenticated) await Promise.all([loadCatalog(), loadEncodingAvailability()]);
+ }
+ $("login").addEventListener("click", async () => { setStatus("Ouverture de la connexion sécurisée…"); try { await send({ type: "AUTHENTICATE" }); setStatus("Connexion validée."); await refreshAuth(); await Promise.all([loadCatalog(), loadEncodingAvailability()]); } catch (error) { setStatus(error.message, true); } });
+-$("logout").addEventListener("click", async () => { await send({ type: "LOGOUT" }); setStatus("Extension déconnectée."); await refreshAuth(); });
++$("logout").addEventListener("click", async () => {
++  $("logout").disabled = true;
++  try {
++    await send({ type: "LOGOUT" });
++    await refreshAuth();
++    setStatus("Extension déconnectée.");
++  } catch (error) {
++    setStatus(error.message, true);
++  } finally {
++    $("logout").disabled = false;
++  }
++});
+ $("series-search").addEventListener("input", renderSeries);
+ $("series").addEventListener("change", loadSeasons);
+ $("genre-search").addEventListener("input", renderGenres);

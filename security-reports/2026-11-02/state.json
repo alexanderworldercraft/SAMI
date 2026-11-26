@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-02",
+  "revision": "6efa87c1e3bc36516cbfc520ca0b83d107f866f6",
+  "branch": "codex/experiment-voix-naturelle-fidele",
+  "previous_report": "2026-10-26/rapport.md",
+  "audit_status": "completed-with-scoped-limitations",
+  "production_patch_applied": false,
+  "application_checkout_modified": false,
+  "notification_reasons": [
+    "local-corrections-confirmed",
+    "Brotli-KEV-added-2026-10-27",
+    "runtime-updates-required",
+    "new-conditional-SMTP-advisories",
+    "FFmpeg-backlog-qualified"
+  ],
+  "findings": [
+    {
+      "id": "SAMI-AUTH-001",
+      "severity": "high",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "local-correction-confirmed"
+    },
+    {
+      "id": "SAMI-AUTH-002",
+      "severity": "high",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "local-correction-confirmed"
+    },
+    {
+      "id": "SAMI-DEP-001",
+      "severity": "high",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "resolved-and-installed-patched-version",
+      "change": "local-correction-confirmed"
+    },
+    {
+      "id": "SAMI-RUNTIME-001",
+      "severity": "high",
+      "new": false,
+      "production_status": "unverified",
+      "status": "open",
+      "evidence": "affected-local-runtime-and-benign-decode-path",
+      "change": "worsened-kev-added-and-python-asset-qualified",
+      "proposal": [
+        "01-python-brotli.patch",
+        "02-node-runtime-selection.patch"
+      ]
+    },
+    {
+      "id": "SAMI-AUTH-003",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "local-correction-confirmed"
+    },
+    {
+      "id": "SAMI-API-001",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "local-correction-confirmed"
+    },
+    {
+      "id": "SAMI-API-002",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "local-correction-confirmed"
+    },
+    {
+      "id": "SAMI-BILLING-001",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "documented-simulation-design",
+      "evidence": "source-docs-and-tests",
+      "change": "product-contract-requalified",
+      "conditional_risk": "real-payment-not-implemented"
+    },
+    {
+      "id": "SAMI-DEP-002",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "resolved-and-installed-patched-version",
+      "change": "local-correction-confirmed"
+    },
+    {
+      "id": "SAMI-AI-001",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "open",
+      "evidence": "affected-selected-installed-versions-reachability-unproven",
+      "change": "persistent-expanded-inventory"
+    },
+    {
+      "id": "SAMI-MEDIA-001",
+      "severity": "moderate",
+      "new": true,
+      "status": "open",
+      "production_status": "unverified",
+      "evidence": "affected-local-version-and-decoder-available",
+      "change": "newly-qualified-older-advisories"
+    },
+    {
+      "id": "SAMI-DEP-003",
+      "severity": "moderate",
+      "new": true,
+      "status": "open-conditional",
+      "production_status": "unverified",
+      "evidence": "affected-local-nodemailer-smtp-path",
+      "change": "new-advisories"
+    }
+  ],
+  "tests": {
+    "backend_passed": 192,
+    "frontend_passed": 9,
+    "mysql_recovery_included": 19,
+    "full_suite": false,
+    "build": false,
+    "dependencies_installed": false
+  },
+  "advisory_feed_complete_for_interval": true,
+  "remaining_limits": [
+    "production runtime/migration/configuration unverified",
+    "selected Python packages only",
+    "no exploitation or full dependency triage",
+    "proposed runtime upgrades not installed/tested"
+  ]
+}

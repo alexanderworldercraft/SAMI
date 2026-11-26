@@ -1,0 +1,56 @@
+[
+  {
+    "resource": "js",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "application/javascript; charset=utf-8",
+      "content-length": "2179290",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0"
+    },
+    "bytesTransferred": 2179290,
+    "gzipLocalSimulationBytes": 566919
+  },
+  {
+    "resource": "css",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/css; charset=utf-8",
+      "content-length": "234867",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0"
+    },
+    "bytesTransferred": 234867,
+    "gzipLocalSimulationBytes": 29788
+  },
+  {
+    "resource": "hero",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "image/avif",
+      "content-length": "250531",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0"
+    }
+  },
+  {
+    "resource": "og-logo",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "image/png",
+      "content-length": "32511",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0"
+    }
+  },
+  {
+    "resource": "poster",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "image/webp",
+      "content-length": "181572",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0"
+    }
+  }
+]

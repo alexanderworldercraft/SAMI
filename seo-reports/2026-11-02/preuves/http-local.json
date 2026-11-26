@@ -1,0 +1,72 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "robotsHeader": null,
+    "title": "SAMI",
+    "canonical": "[origine du build local]/",
+    "robotsMeta": false,
+    "bodyBytes": 2015
+  },
+  {
+    "path": "/updates",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "robotsHeader": null,
+    "title": "SAMI",
+    "canonical": "[origine du build local]/",
+    "robotsMeta": false,
+    "bodyBytes": 2015
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "contentType": "text/plain; charset=utf-8",
+    "robotsHeader": null,
+    "title": null,
+    "canonical": null,
+    "robotsMeta": false,
+    "bodyBytes": 67
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "robotsHeader": null,
+    "title": "SAMI",
+    "canonical": "[origine du build local]/",
+    "robotsMeta": false,
+    "bodyBytes": 2015
+  },
+  {
+    "path": "/lecture/0",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "robotsHeader": null,
+    "title": "SAMI",
+    "canonical": "[origine du build local]/",
+    "robotsMeta": false,
+    "bodyBytes": 2021
+  },
+  {
+    "path": "/personnes/0",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "robotsHeader": null,
+    "title": "Personnes - SAMI",
+    "canonical": "[origine du build local]/personnes",
+    "robotsMeta": false,
+    "bodyBytes": 2192
+  },
+  {
+    "path": "/seo-audit-page-inexistante-2026-11-02",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "robotsHeader": null,
+    "title": "SAMI",
+    "canonical": "[origine du build local]/",
+    "robotsMeta": false,
+    "bodyBytes": 2015
+  }
+]

@@ -1,0 +1,173 @@
+{
+  "date": "2026-11-17",
+  "revision": "77e7684ddb1e07f2c074f546a95464047464aa0b",
+  "branch": "master",
+  "previous_report": "2026-11-09/rapport.md",
+  "audit_status": "completed-with-scoped-limitations",
+  "application_checkout_modified": false,
+  "production_patch_applied": false,
+  "notification_reasons": [
+    "new-node-security-baseline-24.22.3",
+    "runtime-selection-proposal-updated"
+  ],
+  "findings": [
+    {
+      "id": "SAMI-AUTH-001",
+      "severity": "high",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-AUTH-002",
+      "severity": "high",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-DEP-001",
+      "severity": "high",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "resolved-and-installed-patched-version",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-RUNTIME-001",
+      "severity": "high",
+      "new": false,
+      "production_status": "unverified",
+      "status": "open",
+      "evidence": "affected-local-runtime-and-benign-decode-path",
+      "change": "new-security-release-2026-11-11-baseline-raised",
+      "proposal": [
+        "01-python-brotli.patch",
+        "02-node-runtime-selection.patch"
+      ],
+      "latest_fixed_versions": {
+        "22": "22.23.5",
+        "24": "24.22.3",
+        "26": "26.13.1"
+      }
+    },
+    {
+      "id": "SAMI-AUTH-003",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-API-001",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-API-002",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "source-and-targeted-tests",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-BILLING-001",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "documented-simulation-design",
+      "evidence": "source-docs-and-tests",
+      "change": "unchanged",
+      "conditional_risk": "real-payment-not-implemented"
+    },
+    {
+      "id": "SAMI-DEP-002",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "corrected-local",
+      "evidence": "resolved-and-installed-patched-version",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-AI-001",
+      "severity": "moderate",
+      "new": false,
+      "production_status": "unverified",
+      "status": "open",
+      "evidence": "affected-selected-installed-versions-reachability-unproven",
+      "change": "additional-aiohttp-pillow-advisories-unproven-reachability",
+      "advisories_updated": [
+        "GHSA-jm3w-gw2p-xjfj",
+        "GHSA-5pv8-vvhc-h7jv",
+        "GHSA-xgw8-8ccx-rmqh",
+        "GHSA-24c4-3p7v-29cm",
+        "GHSA-3rp8-rxj8-mvjw",
+        "GHSA-pw86-h8fm-j323",
+        "GHSA-28qf-cpwq-vmc2",
+        "GHSA-h4cc-hm5h-fmm9",
+        "GHSA-5rmc-48h2-hvcm",
+        "GHSA-wqgw-9xfh-qf2g",
+        "GHSA-xcvg-w56q-r89m",
+        "GHSA-xvh5-g6gv-559v",
+        "GHSA-2g87-pp6c-29x5",
+        "GHSA-3f63-hfp8-52jq"
+      ]
+    },
+    {
+      "id": "SAMI-MEDIA-001",
+      "severity": "moderate",
+      "new": false,
+      "status": "open",
+      "production_status": "unverified",
+      "evidence": "affected-local-version-and-decoder-available",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-DEP-003",
+      "severity": "moderate",
+      "new": false,
+      "status": "open-conditional",
+      "production_status": "unverified",
+      "evidence": "affected-local-nodemailer-smtp-path",
+      "change": "unchanged"
+    },
+    {
+      "id": "SAMI-EXT-001",
+      "new": false,
+      "severity": "moderate",
+      "priority": "P2",
+      "production_status": "unverified",
+      "status": "open-patch-revalidated-in-isolation",
+      "evidence": "synthetic-regression-fails-before-passes-after",
+      "change": "unchanged",
+      "proposal": [
+        "03-extension-confirm-revocation.patch"
+      ]
+    }
+  ],
+  "tests": {
+    "backend_targeted": 30,
+    "companion_targeted": 18,
+    "extension_original": 12,
+    "extension_patched": 14,
+    "production_reads": 5,
+    "dependency_install": false,
+    "runtime_upgrade": false,
+    "frontend_build": false
+  },
+  "initial_git_status": " M backend/package.json\n?? backend/sami_local.js\n?? backend/server_local/\n?? security-reports/2026-11-02/\n?? security-reports/2026-11-09/\n?? seo-reports/\n"
+}

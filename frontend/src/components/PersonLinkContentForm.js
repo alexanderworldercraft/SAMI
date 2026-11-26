@@ -88,6 +88,7 @@ export default function PersonLinkContentForm({ personId, onLinked }) {
         id: video.VideoID,
         type: "video",
         label: video.Titre,
+        createdAt: Date.parse(video.CreateDate) || 0,
         meta: `Film #${video.VideoID}`,
         SaisonID: video.SaisonID ?? null,
       }));
@@ -97,12 +98,14 @@ export default function PersonLinkContentForm({ personId, onLinked }) {
       id: serie.SeriesID,
       type: "series",
       label: serie.Titre,
+      createdAt: Date.parse(serie.CreateDate) || 0,
       meta: `Série #${serie.SeriesID}`,
       SaisonID: null,
     }));
 
     return [...videoItems, ...seriesItems].sort((left, right) =>
-      (left.label || "").localeCompare(right.label || "")
+      right.createdAt - left.createdAt ||
+      (left.label || "").localeCompare(right.label || "", "fr")
     );
   }, [series, videos]);
 

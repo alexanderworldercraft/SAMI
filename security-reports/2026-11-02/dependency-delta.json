@@ -1,0 +1,425 @@
+{
+  "backend": {
+    "counts_before": {
+      "info": 0,
+      "low": 1,
+      "moderate": 17,
+      "high": 37,
+      "critical": 5,
+      "total": 60
+    },
+    "counts_after": {
+      "info": 0,
+      "low": 1,
+      "moderate": 17,
+      "high": 34,
+      "critical": 4,
+      "total": 56
+    },
+    "added": [
+      {
+        "source": 1244013,
+        "name": "glob",
+        "dependency": "glob",
+        "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+        "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-400"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        },
+        "range": ">=9.0.0 <=14.0.1"
+      },
+      {
+        "source": 1243442,
+        "name": "nodemailer",
+        "dependency": "nodemailer",
+        "title": "Nodemailer: Quadratic backtracking in SMTP AUTH mechanism detection regexes allows pre-auth remote denial of service",
+        "url": "https://github.com/advisories/GHSA-4ffr-jq9g-5ffx",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-1333"
+        ],
+        "cvss": {
+          "score": 5.9,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "range": ">=3.0.0 <=10.0.12"
+      },
+      {
+        "source": 1243444,
+        "name": "nodemailer",
+        "dependency": "nodemailer",
+        "title": "Nodemailer: Quadratic (O(n^2)) SMTP client reply parsing lets a malicious server or MITM cause a pre-auth remote denial of service",
+        "url": "https://github.com/advisories/GHSA-4g23-2xm8-66gc",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-400",
+          "CWE-407"
+        ],
+        "cvss": {
+          "score": 5.9,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "range": ">=3.0.0 <=10.0.9"
+      },
+      {
+        "source": 1244012,
+        "name": "minimatch",
+        "dependency": "minimatch",
+        "title": "minimatch has potential denial of service via globparts amplification",
+        "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-405"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        },
+        "range": "<11.0.1"
+      },
+      {
+        "source": 1243443,
+        "name": "nodemailer",
+        "dependency": "nodemailer",
+        "title": "Nodemailer: RFC 5322 comment inside an angle-bracket address is never stripped",
+        "url": "https://github.com/advisories/GHSA-g73g-hqqh-jr95",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-20",
+          "CWE-436"
+        ],
+        "cvss": {
+          "score": 5.3,
+          "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        "range": ">=3.0.0 <=10.0.12"
+      }
+    ],
+    "removed": [
+      "https://github.com/advisories/GHSA-2464-fhr4-w9xw",
+      "https://github.com/advisories/GHSA-247c-9743-5963",
+      "https://github.com/advisories/GHSA-2xp9-vwfh-vxw4",
+      "https://github.com/advisories/GHSA-36qx-fr4f-26g5",
+      "https://github.com/advisories/GHSA-3g8h-86w9-wvmq",
+      "https://github.com/advisories/GHSA-3h52-269p-cp9r",
+      "https://github.com/advisories/GHSA-3x4c-7xq6-9pq8",
+      "https://github.com/advisories/GHSA-4342-x723-ch2f",
+      "https://github.com/advisories/GHSA-444r-cwp2-x5xf",
+      "https://github.com/advisories/GHSA-4633-3j49-mh5q",
+      "https://github.com/advisories/GHSA-4c39-4ccg-62r3",
+      "https://github.com/advisories/GHSA-4mh8-r7rc-xpvc",
+      "https://github.com/advisories/GHSA-5j59-xgg2-r9c4",
+      "https://github.com/advisories/GHSA-667r-xxjv-c9mm",
+      "https://github.com/advisories/GHSA-68g3-v927-f742",
+      "https://github.com/advisories/GHSA-7gfc-8cq8-jh5f",
+      "https://github.com/advisories/GHSA-8h8q-6873-q5fj",
+      "https://github.com/advisories/GHSA-955p-x3mx-jcvp",
+      "https://github.com/advisories/GHSA-9g9p-9gw9-jx7f",
+      "https://github.com/advisories/GHSA-9q9j-q6p8-xq58",
+      "https://github.com/advisories/GHSA-c4j6-fc7j-m34r",
+      "https://github.com/advisories/GHSA-c96f-x56v-gq3h",
+      "https://github.com/advisories/GHSA-ffhc-5mcf-pf4q",
+      "https://github.com/advisories/GHSA-fr5h-rqp8-mj6g",
+      "https://github.com/advisories/GHSA-g5qg-72qw-gw5v",
+      "https://github.com/advisories/GHSA-g77x-44xx-532m",
+      "https://github.com/advisories/GHSA-ggv3-7p47-pfv8",
+      "https://github.com/advisories/GHSA-gx5p-jg67-6x7h",
+      "https://github.com/advisories/GHSA-gxm5-99cw-xjw9",
+      "https://github.com/advisories/GHSA-h25m-26qc-wcjf",
+      "https://github.com/advisories/GHSA-h64f-5h5j-jqjh",
+      "https://github.com/advisories/GHSA-hwr6-493r-vm6h",
+      "https://github.com/advisories/GHSA-jx2c-rxcm-jvmq",
+      "https://github.com/advisories/GHSA-m99w-x7hq-7vfj",
+      "https://github.com/advisories/GHSA-mrq3-vjjr-p77c",
+      "https://github.com/advisories/GHSA-mwv6-3258-q52c",
+      "https://github.com/advisories/GHSA-p293-qw3h-jr36",
+      "https://github.com/advisories/GHSA-p3m5-59mp-jv5r",
+      "https://github.com/advisories/GHSA-p68q-wchp-6fh7",
+      "https://github.com/advisories/GHSA-p9j2-gv94-2wf4",
+      "https://github.com/advisories/GHSA-q4gf-8mx6-v5v3",
+      "https://github.com/advisories/GHSA-qpjv-v59x-3qc4",
+      "https://github.com/advisories/GHSA-vfv6-92ff-j949",
+      "https://github.com/advisories/GHSA-w2qp-rph6-63g4",
+      "https://github.com/advisories/GHSA-x8mw-p69m-v3mx",
+      "https://github.com/advisories/GHSA-xjh9-v7x6-24jw",
+      "https://github.com/advisories/GHSA-xv57-4mr9-wg8v"
+    ]
+  },
+  "frontend": {
+    "counts_before": {
+      "info": 0,
+      "low": 10,
+      "moderate": 14,
+      "high": 38,
+      "critical": 3,
+      "total": 65
+    },
+    "counts_after": {
+      "info": 0,
+      "low": 12,
+      "moderate": 59,
+      "high": 35,
+      "critical": 3,
+      "total": 109
+    },
+    "added": [
+      {
+        "source": 1244019,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: verifyCertificateChain() removes trusted CA certificates with the same subject from the CA store",
+        "url": "https://github.com/advisories/GHSA-4487-j8r4-4g2f",
+        "severity": "low",
+        "cwe": [
+          "CWE-295",
+          "CWE-471"
+        ],
+        "cvss": {
+          "score": 3.7,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1244014,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: ASN.1 OID first arc truncation in asn1.oidToDer",
+        "url": "https://github.com/advisories/GHSA-4642-5mcj-2rqw",
+        "severity": "low",
+        "cwe": [
+          "CWE-190"
+        ],
+        "cvss": {
+          "score": 3.7,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1244016,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: TLS client crash when the server sends no certificate",
+        "url": "https://github.com/advisories/GHSA-525v-9gp9-w22h",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-476"
+        ],
+        "cvss": {
+          "score": 5.9,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1244020,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: AES-GCM authentication bypass via unvalidated tagLength option",
+        "url": "https://github.com/advisories/GHSA-5cwg-6vw7-rj6p",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-354",
+          "CWE-1284"
+        ],
+        "cvss": {
+          "score": 5.9,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1244024,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: X.509 basicConstraints bypass in verifyCertificateChain() via deprecated extension OIDs 2.5.29.10 and 2.5.29.13",
+        "url": "https://github.com/advisories/GHSA-5x38-2vff-x55p",
+        "severity": "high",
+        "cwe": [
+          "CWE-295",
+          "CWE-436"
+        ],
+        "cvss": {
+          "score": 7.4,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1243687,
+        "name": "qs",
+        "dependency": "qs",
+        "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+        "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-248",
+          "CWE-704"
+        ],
+        "cvss": {
+          "score": 5.3,
+          "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        "range": ">=6.7.0 <=6.16.0"
+      },
+      {
+        "source": 1244015,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: Prototype Pollution in forge.http cookie handling via a malicious Set-Cookie",
+        "url": "https://github.com/advisories/GHSA-6wvx-3r32-xmcg",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-1321"
+        ],
+        "cvss": {
+          "score": 4.8,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1244017,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: Regular expression denial of service in PEM decoding (pem.decode)",
+        "url": "https://github.com/advisories/GHSA-7wch-p9px-956x",
+        "severity": "high",
+        "cwe": [
+          "CWE-400",
+          "CWE-1333"
+        ],
+        "cvss": {
+          "score": 7.5,
+          "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1244022,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: Denial of service in TLS record processing via a record interleaved with a fragmented handshake message",
+        "url": "https://github.com/advisories/GHSA-8hrf-8g6f-7xwp",
+        "severity": "high",
+        "cwe": [
+          "CWE-248",
+          "CWE-476"
+        ],
+        "cvss": {
+          "score": 7.5,
+          "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1244012,
+        "name": "minimatch",
+        "dependency": "minimatch",
+        "title": "minimatch has potential denial of service via globparts amplification",
+        "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-405"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        },
+        "range": "<11.0.1"
+      },
+      {
+        "source": 1243505,
+        "name": "deepmerge",
+        "dependency": "deepmerge",
+        "title": "deepmerge mergeObject() allows prototype poisoning of returned objects",
+        "url": "https://github.com/advisories/GHSA-gcqx-w48m-w2h4",
+        "severity": "low",
+        "cwe": [
+          "CWE-1321"
+        ],
+        "cvss": {
+          "score": 5.3,
+          "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        "range": ">=4.2.0 <=4.3.1"
+      },
+      {
+        "source": 1244018,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: Denial of Service via infinite loop in BigInteger.modInverse() with negative input (incomplete fix of CVE-2026-33891)",
+        "url": "https://github.com/advisories/GHSA-h6cr-wjv9-3cpp",
+        "severity": "low",
+        "cwe": [
+          "CWE-835"
+        ],
+        "cvss": {
+          "score": 2.9,
+          "vectorString": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1244023,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: Denial of service in TLS record processing via call stack exhaustion",
+        "url": "https://github.com/advisories/GHSA-hqq3-7jhf-c5jx",
+        "severity": "high",
+        "cwe": [
+          "CWE-674"
+        ],
+        "cvss": {
+          "score": 7.5,
+          "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1244021,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: PKCS#12 MAC forgery and constant-key PBE via zero iteration count",
+        "url": "https://github.com/advisories/GHSA-jc66-7q78-782g",
+        "severity": "high",
+        "cwe": [
+          "CWE-354",
+          "CWE-1284"
+        ],
+        "cvss": {
+          "score": 7.5,
+          "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        },
+        "range": "<=1.4.0"
+      }
+    ],
+    "removed": []
+  },
+  "companion": {
+    "counts_before": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "counts_after": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "added": [],
+    "removed": []
+  }
+}

@@ -1,0 +1,2112 @@
+[
+  {
+    "route": "/",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/robots.txt",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "content-length": "67",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0"
+    },
+    "sha256": "90d24bc3bf698ac1e173739502298ccca72adf1f564fab05f484b8c48d1cadd2",
+    "htmlBytes": 67,
+    "title": "",
+    "canonical": [],
+    "meta": [],
+    "h1": 0,
+    "links": 0,
+    "scripts": [],
+    "styles": []
+  },
+  {
+    "route": "/sitemap.xml",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/login",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/register",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/recuperation-mot-de-passe",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/updates",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/updates/",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/stats",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/politique-confidentialite",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/conditions-utilisation",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/conformite-donnees",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/videos",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/administration",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/lecture/763",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "no-cache",
+      "content-encoding": "gzip"
+    },
+    "sha256": "dae4980289690d6ee796dff3301dd71caa06ab3b4bf9ddf5e7d27bfbeabf393e",
+    "htmlBytes": 2776,
+    "title": "Les Trois Royaumes : Partie 2 - SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/lecture/763"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "L’alliance fragile entre les forces de Sun Quan (Chang Chen) et Liu Bei (You Yong) est mise à l’épreuve alors que l’armée de Cao Cao (Zhang Fengyi), forte de centaines de milliers de soldats, se prép…"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "video.movie"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "Les Trois Royaumes : Partie 2 - SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "L’alliance fragile entre les forces de Sun Quan (Chang Chen) et Liu Bei (You Yong) est mise à l’épreuve alors que l’armée de Cao Cao (Zhang Fengyi), forte de centaines de milliers de soldats, se prép…"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/uploads/images/1737366131024.webp"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Affiche de Les Trois Royaumes : Partie 2"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/lecture/763"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "Les Trois Royaumes : Partie 2 - SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "L’alliance fragile entre les forces de Sun Quan (Chang Chen) et Liu Bei (You Yong) est mise à l’épreuve alors que l’armée de Cao Cao (Zhang Fengyi), forte de centaines de milliers de soldats, se prép…"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/uploads/images/1737366131024.webp"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Affiche de Les Trois Royaumes : Partie 2"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/lecture/0",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "no-cache",
+      "content-encoding": "gzip"
+    },
+    "sha256": "013e81427f1047fa77a77c0b837a59538e0ac279ade42d4d1ae8c32b341bcfe9",
+    "htmlBytes": 2053,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Découvrez les contenus disponibles sur SAMI."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Découvrez les contenus disponibles sur SAMI."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo de SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Découvrez les contenus disponibles sur SAMI."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo de SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/personnes/0",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "no-cache",
+      "content-encoding": "gzip"
+    },
+    "sha256": "d988b650f463954ba7f27248fcd95f830243cf331ef3f052182a9ae1e5c4fea0",
+    "htmlBytes": 2224,
+    "title": "Personnes - SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/personnes"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Découvrez les acteurs, actrices, réalisateurs et réalisatrices du catalogue SAMI."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "Personnes - SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Découvrez les acteurs, actrices, réalisateurs et réalisatrices du catalogue SAMI."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo de SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/personnes"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "Personnes - SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Découvrez les acteurs, actrices, réalisateurs et réalisatrices du catalogue SAMI."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo de SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  },
+  {
+    "route": "/seo-audit-page-inexistante-2026-11-02",
+    "status": "HTTP/2 200 ",
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "vary": "Origin",
+      "cache-control": "public, max-age=0",
+      "content-encoding": "gzip"
+    },
+    "sha256": "3b5ac4174a3537706081787bec559f6f3e3b4cad1f70fc38d04df1c2f0b4ddc9",
+    "htmlBytes": 2019,
+    "title": "SAMI",
+    "canonical": [
+      "https://sami.worldercraft.fr/"
+    ],
+    "meta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      },
+      {
+        "name": "theme-color",
+        "content": "#000000"
+      },
+      {
+        "name": "sami-meta-start",
+        "content": ""
+      },
+      {
+        "data-rh": "true",
+        "name": "description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "application-name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:locale",
+        "content": "fr_FR"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:site_name",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "property": "og:url",
+        "content": "https://sami.worldercraft.fr/"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "property": "og:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:title",
+        "content": "SAMI"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:description",
+        "content": "Bienvenue sur SAMI, votre application de streaming privée."
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image",
+        "content": "https://sami.worldercraft.fr/logo512.png"
+      },
+      {
+        "data-rh": "true",
+        "name": "twitter:image:alt",
+        "content": "Logo SAMI"
+      },
+      {
+        "name": "sami-meta-end",
+        "content": ""
+      }
+    ],
+    "h1": 0,
+    "links": 0,
+    "scripts": [
+      {
+        "defer": "defer",
+        "src": "/static/js/main.423a16b9.js"
+      }
+    ],
+    "styles": [
+      "/static/css/main.d957f179.css"
+    ]
+  }
+]

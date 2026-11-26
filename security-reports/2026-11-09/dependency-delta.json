@@ -1,0 +1,54 @@
+{
+  "backend": {
+    "advisory_ids_before": 156,
+    "advisory_ids_after": 155,
+    "added": [],
+    "removed": [
+      {
+        "source": 1115809,
+        "name": "lodash-es",
+        "dependency": "lodash-es",
+        "title": "lodash vulnerable to Prototype Pollution via array path bypass in `_.unset` and `_.omit`",
+        "url": "https://github.com/advisories/GHSA-f23m-r3pf-42rh",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-1321"
+        ],
+        "cvss": {
+          "score": 6.5,
+          "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+        },
+        "range": "<=4.17.23"
+      }
+    ]
+  },
+  "frontend": {
+    "advisory_ids_before": 154,
+    "advisory_ids_after": 153,
+    "added": [],
+    "removed": [
+      {
+        "source": 1244012,
+        "name": "minimatch",
+        "dependency": "minimatch",
+        "title": "minimatch has potential denial of service via globparts amplification",
+        "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-405"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        },
+        "range": "<11.0.1"
+      }
+    ]
+  },
+  "companion": {
+    "advisory_ids_before": 0,
+    "advisory_ids_after": 0,
+    "added": [],
+    "removed": []
+  }
+}

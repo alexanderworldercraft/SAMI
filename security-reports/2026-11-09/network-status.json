@@ -1,0 +1,96 @@
+[
+  [
+    "production",
+    [
+      [
+        "https://sami.worldercraft.fr/",
+        0,
+        [
+          "200 2 0"
+        ]
+      ],
+      [
+        "http://sami.worldercraft.fr/",
+        0,
+        [
+          "301 1.1 0"
+        ]
+      ],
+      [
+        "https://sami.worldercraft.fr/api/users/me",
+        0,
+        [
+          "401 2 0"
+        ]
+      ],
+      [
+        "https://sami.worldercraft.fr/documentation/",
+        0,
+        [
+          "200 2 0"
+        ]
+      ],
+      [
+        "https://sami.worldercraft.fr/robots.txt",
+        0,
+        [
+          "200 2 0"
+        ]
+      ]
+    ]
+  ],
+  [
+    "kev",
+    "2026.11.06"
+  ],
+  [
+    "companion",
+    {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  ],
+  [
+    "osv",
+    34,
+    34
+  ],
+  [
+    "pip",
+    1,
+    39,
+    null
+  ],
+  [
+    "npm",
+    1,
+    50,
+    null
+  ],
+  [
+    "frontend",
+    {
+      "info": 0,
+      "low": 17,
+      "moderate": 15,
+      "high": 35,
+      "critical": 3,
+      "total": 70
+    }
+  ],
+  [
+    "backend",
+    {
+      "info": 0,
+      "low": 1,
+      "moderate": 11,
+      "high": 41,
+      "critical": 4,
+      "total": 57
+    }
+  ]
+]

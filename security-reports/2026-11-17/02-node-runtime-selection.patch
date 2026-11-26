@@ -1,0 +1,49 @@
+--- /dev/null
++++ b/.nvmrc
+@@ -0,0 +1 @@
++24.22.3
+--- a/backend/package.json
++++ b/backend/package.json
+@@ -54,5 +54,8 @@
+   },
+   "overrides": {
+     "@fastify/busboy": "3.2.2"
++  },
++  "engines": {
++    "node": ">=24.22.3 <25 || >=26.13.1 <27"
+   }
+ }
+--- a/backend/package-lock.json
++++ b/backend/package-lock.json
+@@ -32,6 +32,9 @@
+       },
+       "devDependencies": {
+         "prisma-erd-generator": "^2.3.0"
++      },
++      "engines": {
++        "node": ">=24.22.3 <25 || >=26.13.1 <27"
+       }
+     },
+     "node_modules/@alloc/quick-lru": {
+--- a/extension/companion/package.json
++++ b/extension/companion/package.json
+@@ -9,7 +9,7 @@
+     "test": "node --test tests/*.test.mjs"
+   },
+   "engines": {
+-    "node": ">=22"
++    "node": ">=22.23.5 <23 || >=24.22.3 <25 || >=26.13.1 <27"
+   },
+   "dependencies": {
+     "fast-xml-parser": "5.11.1",
+--- a/extension/companion/package-lock.json
++++ b/extension/companion/package-lock.json
+@@ -12,7 +12,7 @@
+         "googlevideo": "4.1.1"
+       },
+       "engines": {
+-        "node": ">=22"
++        "node": ">=22.23.5 <23 || >=24.22.3 <25 || >=26.13.1 <27"
+       }
+     },
+     "node_modules/@bufbuild/protobuf": {

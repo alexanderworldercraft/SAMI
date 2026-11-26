@@ -1,0 +1,297 @@
+{
+  "rows": [
+    {
+      "url": "/static/js/main.f2c08ba6.js",
+      "requestedEncoding": "identity",
+      "status": 200,
+      "encoding": null,
+      "bytes": 2184288,
+      "decodedBytes": 2184288,
+      "sha256": "2e0db0d61be4135b2a43348dcad65463a6c8b1deb70064b7aa741bb4dedc6514",
+      "cache": "public, max-age=31536000, immutable",
+      "vary": "Origin, Accept-Encoding",
+      "type": "application/javascript; charset=utf-8",
+      "headStatus": 200,
+      "conditionalStatus": 304
+    },
+    {
+      "url": "/static/js/main.f2c08ba6.js",
+      "requestedEncoding": "gzip",
+      "status": 200,
+      "encoding": "gzip",
+      "bytes": 570070,
+      "decodedBytes": 2184288,
+      "sha256": "2e0db0d61be4135b2a43348dcad65463a6c8b1deb70064b7aa741bb4dedc6514",
+      "cache": "public, max-age=31536000, immutable",
+      "vary": "Origin, Accept-Encoding",
+      "type": "application/javascript; charset=utf-8",
+      "headStatus": 200,
+      "conditionalStatus": 304
+    },
+    {
+      "url": "/static/js/main.f2c08ba6.js",
+      "requestedEncoding": "br",
+      "status": 200,
+      "encoding": "br",
+      "bytes": 497811,
+      "decodedBytes": 2184288,
+      "sha256": "2e0db0d61be4135b2a43348dcad65463a6c8b1deb70064b7aa741bb4dedc6514",
+      "cache": "public, max-age=31536000, immutable",
+      "vary": "Origin, Accept-Encoding",
+      "type": "application/javascript; charset=utf-8",
+      "headStatus": 200,
+      "conditionalStatus": 304
+    },
+    {
+      "url": "/static/css/main.fc20c6bb.css",
+      "requestedEncoding": "identity",
+      "status": 200,
+      "encoding": null,
+      "bytes": 234904,
+      "decodedBytes": 234904,
+      "sha256": "078f88013f0d803afc0b7e78bb2772797051cef25f829318eebfd84109f1b94a",
+      "cache": "public, max-age=31536000, immutable",
+      "vary": "Origin, Accept-Encoding",
+      "type": "text/css; charset=utf-8",
+      "headStatus": 200,
+      "conditionalStatus": 304
+    },
+    {
+      "url": "/static/css/main.fc20c6bb.css",
+      "requestedEncoding": "gzip",
+      "status": 200,
+      "encoding": "gzip",
+      "bytes": 29857,
+      "decodedBytes": 234904,
+      "sha256": "078f88013f0d803afc0b7e78bb2772797051cef25f829318eebfd84109f1b94a",
+      "cache": "public, max-age=31536000, immutable",
+      "vary": "Origin, Accept-Encoding",
+      "type": "text/css; charset=utf-8",
+      "headStatus": 200,
+      "conditionalStatus": 304
+    },
+    {
+      "url": "/static/css/main.fc20c6bb.css",
+      "requestedEncoding": "br",
+      "status": 200,
+      "encoding": "br",
+      "bytes": 26158,
+      "decodedBytes": 234904,
+      "sha256": "078f88013f0d803afc0b7e78bb2772797051cef25f829318eebfd84109f1b94a",
+      "cache": "public, max-age=31536000, immutable",
+      "vary": "Origin, Accept-Encoding",
+      "type": "text/css; charset=utf-8",
+      "headStatus": 200,
+      "conditionalStatus": 304
+    },
+    {
+      "url": "/",
+      "status": 200,
+      "cache": "no-cache",
+      "canonical": [
+        "https://sami.worldercraft.fr/"
+      ],
+      "robotsMeta": "index, follow",
+      "robotsHeader": "index, follow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/updates",
+      "status": 200,
+      "cache": "no-cache",
+      "canonical": [
+        "https://sami.worldercraft.fr/updates"
+      ],
+      "robotsMeta": "index, follow",
+      "robotsHeader": "index, follow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/politique-confidentialite",
+      "status": 200,
+      "cache": "no-cache",
+      "canonical": [
+        "https://sami.worldercraft.fr/politique-confidentialite"
+      ],
+      "robotsMeta": "index, follow",
+      "robotsHeader": "index, follow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/conditions-utilisation",
+      "status": 200,
+      "cache": "no-cache",
+      "canonical": [
+        "https://sami.worldercraft.fr/conditions-utilisation"
+      ],
+      "robotsMeta": "index, follow",
+      "robotsHeader": "index, follow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/conformite-donnees",
+      "status": 200,
+      "cache": "no-cache",
+      "canonical": [
+        "https://sami.worldercraft.fr/conformite-donnees"
+      ],
+      "robotsMeta": "index, follow",
+      "robotsHeader": "index, follow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/login",
+      "status": 200,
+      "cache": "no-cache",
+      "canonical": [
+        "https://sami.worldercraft.fr/login"
+      ],
+      "robotsMeta": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/stats",
+      "status": 200,
+      "cache": "no-cache",
+      "canonical": [
+        "https://sami.worldercraft.fr/stats"
+      ],
+      "robotsMeta": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/recuperation-mot-de-passe",
+      "status": 200,
+      "cache": "no-cache",
+      "canonical": [
+        "https://sami.worldercraft.fr/recuperation-mot-de-passe"
+      ],
+      "robotsMeta": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/videos",
+      "status": 200,
+      "cache": "no-cache",
+      "canonical": [
+        "https://sami.worldercraft.fr/videos"
+      ],
+      "robotsMeta": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/lecture/763",
+      "status": 200,
+      "cache": "no-cache",
+      "canonical": [
+        "https://sami.worldercraft.fr/lecture/763"
+      ],
+      "robotsMeta": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/lecture/0",
+      "status": 404,
+      "cache": "no-cache",
+      "canonical": [],
+      "robotsMeta": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/personnes/0",
+      "status": 404,
+      "cache": "no-cache",
+      "canonical": [],
+      "robotsMeta": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/seo-audit-page-inexistante-2026-11-02",
+      "status": 404,
+      "cache": "no-cache",
+      "canonical": [],
+      "robotsMeta": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "type": "text/html; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/static/js/absent.a1b2c3d4.js",
+      "status": 404,
+      "cache": null,
+      "canonical": [],
+      "robotsMeta": null,
+      "robotsHeader": "noindex, nofollow",
+      "type": "application/json; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/logo512.png",
+      "status": 200,
+      "cache": "public, max-age=0",
+      "canonical": [],
+      "robotsMeta": null,
+      "robotsHeader": null,
+      "type": "image/png",
+      "location": null
+    },
+    {
+      "url": "/sitemap.xml",
+      "status": 200,
+      "cache": "no-cache",
+      "canonical": [],
+      "robotsMeta": null,
+      "robotsHeader": null,
+      "type": "application/xml; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/robots.txt",
+      "status": 200,
+      "cache": "no-cache",
+      "canonical": [],
+      "robotsMeta": null,
+      "robotsHeader": null,
+      "type": "text/plain; charset=utf-8",
+      "location": null
+    },
+    {
+      "url": "/updates/?source=seo-check",
+      "status": 308,
+      "cache": null,
+      "canonical": [],
+      "robotsMeta": null,
+      "robotsHeader": null,
+      "location": "/updates?source=seo-check"
+    },
+    {
+      "url": "/index.html",
+      "status": 301,
+      "cache": null,
+      "canonical": [],
+      "robotsMeta": null,
+      "robotsHeader": null,
+      "location": "/"
+    }
+  ],
+  "errors": []
+}

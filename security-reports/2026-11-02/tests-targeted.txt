@@ -1,0 +1,35 @@
+
+ RUN  v2.1.9 /private/tmp/sami-audit-20261102-90mvz8o9/backend
+
+ ✓ tests/userPremium.test.js (23 tests) 65ms
+stdout | tests/serverFactory.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/voiceLibrary.test.js (27 tests) 1033ms
+   ✓ intégrité des originaux et des générations > importe un fichier, le conserve intact et sert l'écoute par plages et le téléchargement admin 541ms
+   ✓ intégrité des originaux et des générations > normalise un vrai extrait et refuse une plage hors du média 477ms
+stdout | tests/voiceCrud.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/voiceCrud.test.js (20 tests) 7ms
+stdout | tests/aiDubbingVoiceMode.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/aiDubbingVoiceMode.test.js (17 tests) 7ms
+ ✓ tests/serverFactory.test.js (7 tests) 139ms
+stdout | tests/protectedMediaService.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/protectedMediaService.test.js (4 tests) 2ms
+ ✓ tests/userSessionService.test.js (10 tests) 5ms
+ ✓ tests/videoMediaAccessToken.test.js (3 tests) 4ms
+stderr | tests/videoMediaAccessToken.test.js > videoMediaAccessToken > refuse un jeton signé qui n'est pas une autorisation média SAMI
+Invalid video media token: jwt audience invalid. expected: sami-video-media
+
+ ✓ tests/mailService.test.js (5 tests) 3ms
+
+ Test Files  9 passed (9)
+      Tests  116 passed (116)
+   Start at  10:12:10
+   Duration  1.78s (transform 250ms, setup 0ms, collect 1.52s, tests 1.27s, environment 1ms, prepare 180ms)
+

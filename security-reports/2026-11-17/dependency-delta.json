@@ -1,0 +1,279 @@
+{
+  "backend": {
+    "counts_previous": {
+      "info": 0,
+      "low": 1,
+      "moderate": 11,
+      "high": 41,
+      "critical": 4,
+      "total": 57
+    },
+    "counts_current": {
+      "info": 0,
+      "low": 1,
+      "moderate": 11,
+      "high": 41,
+      "critical": 4,
+      "total": 57
+    },
+    "added": [
+      {
+        "source": 1246355,
+        "name": "basic-ftp",
+        "dependency": "basic-ftp",
+        "title": "basic-ftp: Uncaught TypeError in MLSD directory-listing parser via __proto__ fact name causes DoS in Client.list()",
+        "url": "https://github.com/advisories/GHSA-5pm8-86m8-9m6r",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-248",
+          "CWE-1321"
+        ],
+        "cvss": {
+          "score": 5.3,
+          "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        "range": "<=6.2.3"
+      },
+      {
+        "source": 1246367,
+        "name": "basic-ftp",
+        "dependency": "basic-ftp",
+        "title": "basic-ftp: Uncaught exception crashes the Node.js process when a password (or resumed-download path) contains CR/LF",
+        "url": "https://github.com/advisories/GHSA-r4jh-29pc-gfqr",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-248",
+          "CWE-755"
+        ],
+        "cvss": {
+          "score": 5.9,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "range": "<=6.2.2"
+      }
+    ],
+    "removed": []
+  },
+  "frontend": {
+    "counts_previous": {
+      "info": 0,
+      "low": 17,
+      "moderate": 15,
+      "high": 35,
+      "critical": 3,
+      "total": 70
+    },
+    "counts_current": {
+      "info": 0,
+      "low": 10,
+      "moderate": 14,
+      "high": 38,
+      "critical": 3,
+      "total": 65
+    },
+    "added": [
+      {
+        "source": 1245926,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: Incomplete PKCS#7 padding validation in AES/DES CBC and ECB decryption",
+        "url": "https://github.com/advisories/GHSA-2vgq-wchc-25w7",
+        "severity": "low",
+        "cwe": [
+          "CWE-20",
+          "CWE-354"
+        ],
+        "cvss": {
+          "score": 3.7,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1246031,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: Ed25519 signature verification accepts small-order public keys",
+        "url": "https://github.com/advisories/GHSA-6889-vf6x-f3g5",
+        "severity": "low",
+        "cwe": [
+          "CWE-347"
+        ],
+        "cvss": {
+          "score": 3.7,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        "range": "<=1.4.2"
+      },
+      {
+        "source": 1246033,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: ReDoS in forge.http response header and cookie trimming",
+        "url": "https://github.com/advisories/GHSA-6cv4-p8m7-4r25",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-1333"
+        ],
+        "cvss": {
+          "score": 5.9,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "range": ">=0.1.2 <=1.4.2"
+      },
+      {
+        "source": 1245929,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: RSA PKCS#1 v1.5 signature forgery via non-canonical DigestInfo encoding",
+        "url": "https://github.com/advisories/GHSA-6qrw-m8cv-hcxf",
+        "severity": "high",
+        "cwe": [
+          "CWE-347"
+        ],
+        "cvss": {
+          "score": 7.5,
+          "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1245925,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: Certificate signature verified with the issuer's RSA signature scheme",
+        "url": "https://github.com/advisories/GHSA-9wg5-mj3p-v49q",
+        "severity": "low",
+        "cwe": [
+          "CWE-347"
+        ],
+        "cvss": {
+          "score": 3.7,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1245927,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: X.509 pathLenConstraint not enforced by verifyCertificateChain() for CA certificates without keyUsage",
+        "url": "https://github.com/advisories/GHSA-h46v-rmh6-fq4f",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-295"
+        ],
+        "cvss": {
+          "score": 5.9,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1246034,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: TLS client crash on a handshake record received without a session",
+        "url": "https://github.com/advisories/GHSA-j8rw-jp99-435v",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-476"
+        ],
+        "cvss": {
+          "score": 5.9,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "range": "<=1.4.2"
+      },
+      {
+        "source": 1245928,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: ASN.1 resource exhaustion via BIT STRING decoding in asn1.fromDer",
+        "url": "https://github.com/advisories/GHSA-rhr8-3pm8-cq29",
+        "severity": "high",
+        "cwe": [
+          "CWE-400",
+          "CWE-674"
+        ],
+        "cvss": {
+          "score": 7.5,
+          "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "range": "<=1.4.0"
+      },
+      {
+        "source": 1246032,
+        "name": "node-forge",
+        "dependency": "node-forge",
+        "title": "Forge: TLS client crash on an unsupported ServerHello compression method",
+        "url": "https://github.com/advisories/GHSA-w4xr-hqv8-ch44",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-20",
+          "CWE-248"
+        ],
+        "cvss": {
+          "score": 5.9,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "range": "<=1.4.2"
+      }
+    ],
+    "removed": [
+      {
+        "source": 1243505,
+        "name": "deepmerge",
+        "dependency": "deepmerge",
+        "title": "deepmerge mergeObject() allows prototype poisoning of returned objects",
+        "url": "https://github.com/advisories/GHSA-gcqx-w48m-w2h4",
+        "severity": "low",
+        "cwe": [
+          "CWE-1321"
+        ],
+        "cvss": {
+          "score": 5.3,
+          "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        "range": ">=4.2.0 <=4.3.1"
+      }
+    ]
+  },
+  "companion": {
+    "counts_previous": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "counts_current": {
+      "info": 0,
+      "low": 1,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 1
+    },
+    "added": [
+      {
+        "source": 1246029,
+        "name": "fast-xml-parser",
+        "dependency": "fast-xml-parser",
+        "title": "fast-xml-parser: Quadratic CPU consumption scanning unterminated stop-node tags",
+        "url": "https://github.com/advisories/GHSA-474x-hrwr-fgx4",
+        "severity": "low",
+        "cwe": [
+          "CWE-407"
+        ],
+        "cvss": {
+          "score": 3.7,
+          "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        "range": "<=5.11.2"
+      }
+    ],
+    "removed": []
+  }
+}

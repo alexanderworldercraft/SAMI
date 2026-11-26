@@ -1,0 +1,54 @@
+2026-11-02T09:12:51.740902Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.
+2026-11-02T09:12:51.744594Z 0 [System] [MY-013169] [Server] /opt/homebrew/bin/mysqld (mysqld 9.5.0) initializing of server in progress as process 64025
+2026-11-02T09:12:51.750057Z 0 [Warning] [MY-010159] [Server] Setting lower_case_table_names=2 because file system for /private/tmp/sami-security-mysql-2uil6yt4/data/ is case insensitive
+2026-11-02T09:12:51.754287Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-11-02T09:12:51.796098Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-11-02T09:12:52.061992Z 5 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+2026-11-02T09:12:52.276466Z 0 [System] [MY-013172] [Server] Received SHUTDOWN from user <via user signal>. Shutting down mysqld (Version: 9.5.0).
+2026-11-02T09:12:52.943804Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": MySQL database "sami_security_test" at "unix:/private/tmp/sami-security-mysql-2uil6yt4/mysql.sock"
+
+🚀  Your database is now in sync with your Prisma schema. Done in 576ms
+
+
+ RUN  v2.1.9 /private/tmp/sami-audit-20261102-90mvz8o9/backend
+
+stdout | tests/passwordRecovery.integration.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/videoTransferSecurity.test.js (49 tests) 38ms
+ ✓ tests/internalVideoTransferAuth.test.js (3 tests) 3ms
+stderr | tests/passwordRecovery.integration.test.js > récupération et sessions — vrai MySQL isolé > la première connexion temporaire n’ouvre que me et le changement obligatoire
+Action 'connexion' non trouvée dans la table Action
+
+stderr | tests/passwordRecovery.integration.test.js > récupération et sessions — vrai MySQL isolé > la déconnexion invalide aussi les médias dérivés de cette session
+Action 'connexion' non trouvée dans la table Action
+
+stderr | tests/passwordRecovery.integration.test.js > récupération et sessions — vrai MySQL isolé > la déconnexion invalide aussi les médias dérivés de cette session
+⚠️ Action 'deconnexion' introuvable en BDD (table Action).
+
+stderr | tests/passwordRecovery.integration.test.js > récupération et sessions — vrai MySQL isolé > ne publie ni secret ni stacktrace pour les liens invalides et permet de désactiver explicitement la simulation Premium
+Action 'connexion' non trouvée dans la table Action
+
+stderr | tests/passwordRecovery.integration.test.js > récupération et sessions — vrai MySQL isolé > ne permet qu’une première connexion temporaire et qu’un changement concurrent
+Action 'connexion' non trouvée dans la table Action
+
+stderr | tests/passwordRecovery.integration.test.js > récupération et sessions — vrai MySQL isolé > lie l’autorisation extension à l’identité serveur malgré les champs fournis par le client
+Action 'connexion' non trouvée dans la table Action
+
+stderr | tests/passwordRecovery.integration.test.js > récupération et sessions — vrai MySQL isolé > refuse l’échange d’un code extension antérieur à une révocation
+Action 'connexion' non trouvée dans la table Action
+
+ ✓ tests/passwordRecovery.integration.test.js (19 tests) 1290ms
+   ✓ récupération et sessions — vrai MySQL isolé > la première connexion temporaire n’ouvre que me et le changement obligatoire 313ms
+stdout | tests/extensionAuthService.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/extensionAuthService.test.js (3 tests) 1ms
+
+ Test Files  4 passed (4)
+      Tests  74 passed (74)
+   Start at  10:12:54
+   Duration  2.24s (transform 206ms, setup 0ms, collect 821ms, tests 1.33s, environment 0ms, prepare 80ms)
+

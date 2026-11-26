@@ -1,0 +1,3 @@
+01-python-brotli.patch : vérification réussie sur 77e7684d
+02-node-runtime-selection.patch : vérification réussie sur 77e7684d
+03-extension-confirm-revocation.patch : vérification réussie sur 77e7684d

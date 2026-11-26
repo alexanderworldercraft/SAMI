@@ -1,0 +1,1351 @@
+[
+  {
+    "id": "GHSA-r4jh-29pc-gfqr",
+    "cve": "CVE-2026-126346",
+    "summary": "basic-ftp: Uncaught exception crashes the Node.js process when a password (or resumed-download path) contains CR/LF",
+    "published": "2026-11-12T22:23:50Z",
+    "updated": "2026-11-12T22:23:50Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "score": 5.9
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 5.9
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "basic-ftp",
+        "range": "<= 6.2.2",
+        "fixed": "6.2.3",
+        "instances": [
+          {
+            "project": "backend",
+            "path": "node_modules/basic-ftp",
+            "resolved": "5.1.0",
+            "installed": "5.1.0",
+            "dev": true
+          }
+        ]
+      }
+    ],
+    "qualification": "5.1.0, transitif de get-uri dans les outils backend marqués dev. Aucune utilisation FTP du chemin applicatif inspecté."
+  },
+  {
+    "id": "GHSA-5pm8-86m8-9m6r",
+    "cve": "CVE-2026-126345",
+    "summary": "basic-ftp: Uncaught TypeError in MLSD directory-listing parser via __proto__ fact name causes DoS in Client.list()",
+    "published": "2026-11-12T21:42:12Z",
+    "updated": "2026-11-12T21:42:13Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "score": 5.3
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "score": 5.3
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "basic-ftp",
+        "range": "<= 6.2.3",
+        "fixed": "6.2.4",
+        "instances": [
+          {
+            "project": "backend",
+            "path": "node_modules/basic-ftp",
+            "resolved": "5.1.0",
+            "installed": "5.1.0",
+            "dev": true
+          }
+        ]
+      }
+    ],
+    "qualification": "5.1.0, transitif de get-uri dans les outils backend marqués dev. Aucune utilisation FTP du chemin applicatif inspecté."
+  },
+  {
+    "id": "GHSA-6889-vf6x-f3g5",
+    "cve": "CVE-2026-125335",
+    "summary": "Forge: Ed25519 signature verification accepts small-order public keys",
+    "published": "2026-11-10T21:18:23Z",
+    "updated": "2026-11-10T21:18:23Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "score": 3.7
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 3.7
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "node-forge",
+        "range": "<= 1.4.2",
+        "fixed": "1.4.3",
+        "instances": [
+          {
+            "project": "frontend",
+            "path": "node_modules/node-forge",
+            "resolved": "1.3.3",
+            "installed": "1.3.3",
+            "dev": false
+          }
+        ]
+      }
+    ],
+    "qualification": "1.3.3 dans la chaîne webpack-dev-server/selfsigned. Fonctions de signatures, ASN.1, déchiffrement ou TLS du paquet non utilisées par le serveur SAMI inspecté."
+  },
+  {
+    "id": "GHSA-w4xr-hqv8-ch44",
+    "cve": "CVE-2026-125332",
+    "summary": "Forge: TLS client crash on an unsupported ServerHello compression method",
+    "published": "2026-11-10T21:17:14Z",
+    "updated": "2026-11-10T21:17:15Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "score": 5.9
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 5.9
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "node-forge",
+        "range": "<= 1.4.2",
+        "fixed": "1.4.3",
+        "instances": [
+          {
+            "project": "frontend",
+            "path": "node_modules/node-forge",
+            "resolved": "1.3.3",
+            "installed": "1.3.3",
+            "dev": false
+          }
+        ]
+      }
+    ],
+    "qualification": "1.3.3 dans la chaîne webpack-dev-server/selfsigned. Fonctions de signatures, ASN.1, déchiffrement ou TLS du paquet non utilisées par le serveur SAMI inspecté."
+  },
+  {
+    "id": "GHSA-6cv4-p8m7-4r25",
+    "cve": "CVE-2026-125333",
+    "summary": "Forge: ReDoS in forge.http response header and cookie trimming",
+    "published": "2026-11-10T21:16:22Z",
+    "updated": "2026-11-10T21:16:23Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "score": 5.9
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 5.9
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "node-forge",
+        "range": ">= 0.1.2, <= 1.4.2",
+        "fixed": "1.4.3",
+        "instances": [
+          {
+            "project": "frontend",
+            "path": "node_modules/node-forge",
+            "resolved": "1.3.3",
+            "installed": "1.3.3",
+            "dev": false
+          }
+        ]
+      }
+    ],
+    "qualification": "1.3.3 dans la chaîne webpack-dev-server/selfsigned. Fonctions de signatures, ASN.1, déchiffrement ou TLS du paquet non utilisées par le serveur SAMI inspecté."
+  },
+  {
+    "id": "GHSA-j8rw-jp99-435v",
+    "cve": "CVE-2026-125334",
+    "summary": "Forge: TLS client crash on a handshake record received without a session",
+    "published": "2026-11-10T21:14:26Z",
+    "updated": "2026-11-10T21:14:26Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "score": 5.9
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 5.9
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "node-forge",
+        "range": "<= 1.4.2",
+        "fixed": "1.4.3",
+        "instances": [
+          {
+            "project": "frontend",
+            "path": "node_modules/node-forge",
+            "resolved": "1.3.3",
+            "installed": "1.3.3",
+            "dev": false
+          }
+        ]
+      }
+    ],
+    "qualification": "1.3.3 dans la chaîne webpack-dev-server/selfsigned. Fonctions de signatures, ASN.1, déchiffrement ou TLS du paquet non utilisées par le serveur SAMI inspecté."
+  },
+  {
+    "id": "GHSA-474x-hrwr-fgx4",
+    "cve": "CVE-2026-126066",
+    "summary": "fast-xml-parser: Quadratic CPU consumption scanning unterminated stop-node tags",
+    "published": "2026-11-10T21:09:44Z",
+    "updated": "2026-11-10T21:09:45Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "score": 3.7
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "score": 3.7
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "fast-xml-parser",
+        "range": "<= 5.11.2",
+        "fixed": "5.12.0",
+        "instances": [
+          {
+            "project": "extension/companion",
+            "path": "node_modules/fast-xml-parser",
+            "resolved": "5.11.1",
+            "installed": "5.11.1",
+            "dev": false
+          }
+        ]
+      }
+    ],
+    "qualification": "stopNodes est vide et non configuré dans le lecteur DASH. Précondition absente du chemin inspecté. Version 5.11.1 affectée au niveau du paquet."
+  },
+  {
+    "id": "GHSA-9wg5-mj3p-v49q",
+    "cve": "CVE-2026-118774",
+    "summary": "Forge: Certificate signature verified with the issuer's RSA signature scheme",
+    "published": "2026-11-10T15:57:48Z",
+    "updated": "2026-11-10T15:57:49Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "score": 3.7
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 3.7
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "node-forge",
+        "range": "<= 1.4.0",
+        "fixed": "1.4.1",
+        "instances": [
+          {
+            "project": "frontend",
+            "path": "node_modules/node-forge",
+            "resolved": "1.3.3",
+            "installed": "1.3.3",
+            "dev": false
+          }
+        ]
+      }
+    ],
+    "qualification": "1.3.3 dans la chaîne webpack-dev-server/selfsigned. Fonctions de signatures, ASN.1, déchiffrement ou TLS du paquet non utilisées par le serveur SAMI inspecté."
+  },
+  {
+    "id": "GHSA-2vgq-wchc-25w7",
+    "cve": "CVE-2026-118776",
+    "summary": "Forge: Incomplete PKCS#7 padding validation in AES/DES CBC and ECB decryption",
+    "published": "2026-11-10T15:57:46Z",
+    "updated": "2026-11-10T15:57:48Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "score": 3.7
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 3.7
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "node-forge",
+        "range": "<= 1.4.0",
+        "fixed": "1.4.1",
+        "instances": [
+          {
+            "project": "frontend",
+            "path": "node_modules/node-forge",
+            "resolved": "1.3.3",
+            "installed": "1.3.3",
+            "dev": false
+          }
+        ]
+      }
+    ],
+    "qualification": "1.3.3 dans la chaîne webpack-dev-server/selfsigned. Fonctions de signatures, ASN.1, déchiffrement ou TLS du paquet non utilisées par le serveur SAMI inspecté."
+  },
+  {
+    "id": "GHSA-h46v-rmh6-fq4f",
+    "cve": "CVE-2026-119189",
+    "summary": "Forge: X.509 pathLenConstraint not enforced by verifyCertificateChain() for CA certificates without keyUsage",
+    "published": "2026-11-10T15:57:43Z",
+    "updated": "2026-11-10T15:57:45Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "score": 5.9
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "score": 5.9
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "node-forge",
+        "range": "<= 1.4.0",
+        "fixed": "1.4.1",
+        "instances": [
+          {
+            "project": "frontend",
+            "path": "node_modules/node-forge",
+            "resolved": "1.3.3",
+            "installed": "1.3.3",
+            "dev": false
+          }
+        ]
+      }
+    ],
+    "qualification": "1.3.3 dans la chaîne webpack-dev-server/selfsigned. Fonctions de signatures, ASN.1, déchiffrement ou TLS du paquet non utilisées par le serveur SAMI inspecté."
+  },
+  {
+    "id": "GHSA-rhr8-3pm8-cq29",
+    "cve": "CVE-2026-119191",
+    "summary": "Forge: ASN.1 resource exhaustion via BIT STRING decoding in asn1.fromDer",
+    "published": "2026-11-10T15:57:41Z",
+    "updated": "2026-11-10T15:57:42Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "score": 7.5
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "node-forge",
+        "range": "<= 1.4.0",
+        "fixed": "1.4.1",
+        "instances": [
+          {
+            "project": "frontend",
+            "path": "node_modules/node-forge",
+            "resolved": "1.3.3",
+            "installed": "1.3.3",
+            "dev": false
+          }
+        ]
+      }
+    ],
+    "qualification": "1.3.3 dans la chaîne webpack-dev-server/selfsigned. Fonctions de signatures, ASN.1, déchiffrement ou TLS du paquet non utilisées par le serveur SAMI inspecté."
+  },
+  {
+    "id": "GHSA-6qrw-m8cv-hcxf",
+    "cve": "CVE-2026-119192",
+    "summary": "Forge: RSA PKCS#1 v1.5 signature forgery via non-canonical DigestInfo encoding",
+    "published": "2026-11-10T15:57:34Z",
+    "updated": "2026-11-10T15:57:35Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "score": 7.5
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "score": 7.5
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "node-forge",
+        "range": "<= 1.4.0",
+        "fixed": "1.4.1",
+        "instances": [
+          {
+            "project": "frontend",
+            "path": "node_modules/node-forge",
+            "resolved": "1.3.3",
+            "installed": "1.3.3",
+            "dev": false
+          }
+        ]
+      }
+    ],
+    "qualification": "1.3.3 dans la chaîne webpack-dev-server/selfsigned. Fonctions de signatures, ASN.1, déchiffrement ou TLS du paquet non utilisées par le serveur SAMI inspecté."
+  },
+  {
+    "id": "GHSA-chp3-j5qr-2vfr",
+    "cve": "CVE-2026-115779",
+    "summary": "Effect: Cookie attribute injection via domain, path, and name fields in @effect/platform makeCookie()",
+    "published": "2026-11-10T15:57:32Z",
+    "updated": "2026-11-10T15:57:33Z",
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": 0.0
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N",
+        "score": 6.3
+      }
+    },
+    "matches": [
+      {
+        "package": "effect",
+        "range": ">= 4.0.0-beta.0, < 4.0.0-beta.103",
+        "fixed": "4.0.0-beta.103",
+        "instances": [
+          {
+            "project": "backend",
+            "path": "node_modules/effect",
+            "resolved": "3.18.4",
+            "installed": "3.18.4",
+            "dev": false
+          }
+        ]
+      }
+    ],
+    "qualification": "effect 3.18.4 est hors de la plage 4.0.0-beta affectée. Aucun correctif requis pour cette occurrence."
+  },
+  {
+    "id": "GHSA-gcqx-w48m-w2h4",
+    "cve": "CVE-2026-93753",
+    "summary": "Withdrawn Advisory: deepmerge mergeObject() allows prototype poisoning of returned objects",
+    "published": "2026-09-18T18:31:44Z",
+    "updated": "2026-11-16T18:55:42Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "score": 5.3
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 5.3
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:U",
+        "score": 2.7
+      }
+    },
+    "matches": [
+      {
+        "package": "deepmerge",
+        "range": ">= 4.2.0, <= 4.3.1",
+        "fixed": null,
+        "instances": [
+          {
+            "project": "frontend",
+            "path": "node_modules/deepmerge",
+            "resolved": "4.3.1",
+            "installed": "4.3.1",
+            "dev": false
+          }
+        ]
+      }
+    ],
+    "qualification": "Avis retiré le 2026-11-16T18:55:38Z. Retirer ce signal du stock exploitable. Aucun changement de version du dépôt constaté."
+  },
+  {
+    "id": "GHSA-jm3w-gw2p-xjfj",
+    "cve": "CVE-2026-128124",
+    "summary": "AIOHTTP: Event loop stall in add_domain() wildcard matching",
+    "published": "2026-11-16T14:56:35Z",
+    "updated": "2026-11-16T14:56:37Z",
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": 0.0
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "score": 8.2
+      }
+    },
+    "matches": [
+      {
+        "package": "aiohttp",
+        "range": "<= 3.14.3",
+        "fixed": "3.14.4",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "3.14.3"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "3.14.3"
+          }
+        ]
+      }
+    ],
+    "qualification": "3.14.3 dans diarisation et Sortformer. Aucun serveur aiohttp ni ClientSession explicite dans les scripts applicatifs. Risque par fonction à qualifier dans les transitives. Correction 3.14.4."
+  },
+  {
+    "id": "GHSA-5pv8-vvhc-h7jv",
+    "cve": "CVE-2026-128125",
+    "summary": "AIOHTTP: Unbounded cookie storage in client CookieJar",
+    "published": "2026-11-16T14:55:06Z",
+    "updated": "2026-11-16T14:55:07Z",
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": 0.0
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "score": 6.3
+      }
+    },
+    "matches": [
+      {
+        "package": "aiohttp",
+        "range": "<= 3.14.3",
+        "fixed": "3.14.4",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "3.14.3"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "3.14.3"
+          }
+        ]
+      }
+    ],
+    "qualification": "3.14.3 dans diarisation et Sortformer. Aucun serveur aiohttp ni ClientSession explicite dans les scripts applicatifs. Risque par fonction à qualifier dans les transitives. Correction 3.14.4."
+  },
+  {
+    "id": "GHSA-xgw8-8ccx-rmqh",
+    "cve": "CVE-2026-128126",
+    "summary": "AIOHTTP: Too many URL-encoded form fields block the event loop",
+    "published": "2026-11-16T14:54:10Z",
+    "updated": "2026-11-16T14:54:12Z",
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": 0.0
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "score": 8.7
+      }
+    },
+    "matches": [
+      {
+        "package": "aiohttp",
+        "range": "<= 3.14.3",
+        "fixed": "3.14.4",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "3.14.3"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "3.14.3"
+          }
+        ]
+      }
+    ],
+    "qualification": "3.14.3 dans diarisation et Sortformer. Aucun serveur aiohttp ni ClientSession explicite dans les scripts applicatifs. Risque par fonction à qualifier dans les transitives. Correction 3.14.4."
+  },
+  {
+    "id": "GHSA-24c4-3p7v-29cm",
+    "cve": "CVE-2026-128127",
+    "summary": "AIOHTTP: Base64 multipart parts bypass client_max_size",
+    "published": "2026-11-16T14:53:12Z",
+    "updated": "2026-11-16T14:53:12Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "score": 7.5
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 8.7
+      }
+    },
+    "matches": [
+      {
+        "package": "aiohttp",
+        "range": "<= 3.14.3",
+        "fixed": "3.14.4",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "3.14.3"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "3.14.3"
+          }
+        ]
+      }
+    ],
+    "qualification": "3.14.3 dans diarisation et Sortformer. Aucun serveur aiohttp ni ClientSession explicite dans les scripts applicatifs. Risque par fonction à qualifier dans les transitives. Correction 3.14.4."
+  },
+  {
+    "id": "GHSA-3rp8-rxj8-mvjw",
+    "cve": "CVE-2026-128128",
+    "summary": "AIOHTTP: WebSocket max_msg_size bypass via integer overflow",
+    "published": "2026-11-16T14:52:40Z",
+    "updated": "2026-11-16T14:52:42Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "score": 7.5
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "aiohttp",
+        "range": "<= 3.14.3",
+        "fixed": "3.14.4",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "3.14.3"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "3.14.3"
+          }
+        ]
+      }
+    ],
+    "qualification": "3.14.3 dans diarisation et Sortformer. Aucun serveur aiohttp ni ClientSession explicite dans les scripts applicatifs. Risque par fonction à qualifier dans les transitives. Correction 3.14.4."
+  },
+  {
+    "id": "GHSA-pw86-h8fm-j323",
+    "cve": "CVE-2026-128129",
+    "summary": "AIOHTTP: Unbounded buffering of data received during an upgrade request",
+    "published": "2026-11-16T14:52:05Z",
+    "updated": "2026-11-16T14:52:06Z",
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": 0.0
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "score": 8.2
+      }
+    },
+    "matches": [
+      {
+        "package": "aiohttp",
+        "range": "<= 3.14.3",
+        "fixed": "3.14.4",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "3.14.3"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "3.14.3"
+          }
+        ]
+      }
+    ],
+    "qualification": "3.14.3 dans diarisation et Sortformer. Aucun serveur aiohttp ni ClientSession explicite dans les scripts applicatifs. Risque par fonction à qualifier dans les transitives. Correction 3.14.4."
+  },
+  {
+    "id": "GHSA-28qf-cpwq-vmc2",
+    "cve": "CVE-2026-128130",
+    "summary": "AIOHTTP: Pure-Python parser request replay and buffer growth behind a declined upgrade",
+    "published": "2026-11-16T14:51:53Z",
+    "updated": "2026-11-16T14:51:56Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+      "score": 8.2
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+        "score": 8.2
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 8.3
+      }
+    },
+    "matches": [
+      {
+        "package": "aiohttp",
+        "range": "<= 3.14.3",
+        "fixed": "3.14.4",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "3.14.3"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "3.14.3"
+          }
+        ]
+      }
+    ],
+    "qualification": "3.14.3 dans diarisation et Sortformer. Aucun serveur aiohttp ni ClientSession explicite dans les scripts applicatifs. Risque par fonction à qualifier dans les transitives. Correction 3.14.4."
+  },
+  {
+    "id": "GHSA-h4cc-hm5h-fmm9",
+    "cve": "CVE-2026-128131",
+    "summary": "AIOHTTP: Concatenated compressed streams cause excessive CPU use",
+    "published": "2026-11-16T14:51:27Z",
+    "updated": "2026-11-16T14:51:31Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "score": 7.5
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 8.7
+      }
+    },
+    "matches": [
+      {
+        "package": "aiohttp",
+        "range": "<= 3.14.3",
+        "fixed": "3.14.4",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "3.14.3"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "3.14.3"
+          }
+        ]
+      }
+    ],
+    "qualification": "3.14.3 dans diarisation et Sortformer. Aucun serveur aiohttp ni ClientSession explicite dans les scripts applicatifs. Risque par fonction à qualifier dans les transitives. Correction 3.14.4."
+  },
+  {
+    "id": "GHSA-5rmc-48h2-hvcm",
+    "cve": "CVE-2026-128132",
+    "summary": "AIOHTTP: WebSocket receive queue limits bypassed by small or compressed messages",
+    "published": "2026-11-16T14:51:01Z",
+    "updated": "2026-11-16T14:51:02Z",
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": 0.0
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "score": 8.7
+      }
+    },
+    "matches": [
+      {
+        "package": "aiohttp",
+        "range": "<= 3.14.3",
+        "fixed": "3.14.4",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "3.14.3"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "3.14.3"
+          }
+        ]
+      }
+    ],
+    "qualification": "3.14.3 dans diarisation et Sortformer. Aucun serveur aiohttp ni ClientSession explicite dans les scripts applicatifs. Risque par fonction à qualifier dans les transitives. Correction 3.14.4."
+  },
+  {
+    "id": "GHSA-mf5v-w3w3-f6cg",
+    "cve": "CVE-2026-126360",
+    "summary": "OpenTelemetry Python API: Denial of service through quadratic-time traceparent parsing",
+    "published": "2026-11-13T16:43:18Z",
+    "updated": "2026-11-13T16:43:19Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "score": 5.3
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "score": 5.3
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "opentelemetry-api",
+        "range": "<= 1.45.1",
+        "fixed": "1.45.2",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "1.34.0"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "1.44.0"
+          }
+        ]
+      }
+    ],
+    "qualification": "opentelemetry-api 1.34.0/1.44.0 affectés. Aucun extracteur de trace JSON non fiable ou serveur Python exposé identifié dans les scripts SAMI inspectés. Correction 1.45.2 à intégrer avec les dépendances parentes."
+  },
+  {
+    "id": "GHSA-wqgw-9xfh-qf2g",
+    "cve": "CVE-2026-128066",
+    "summary": "Pillow: Memory DoS in TIFF and EXIF IFD parsing via overlapping tag data",
+    "published": "2026-11-12T23:35:39Z",
+    "updated": "2026-11-12T23:35:40Z",
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": 0.0
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "Pillow",
+        "range": "<= 12.3.0",
+        "fixed": "13.0.0",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "12.3.0"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "12.3.0"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/venv",
+            "version": "12.3.0"
+          }
+        ]
+      }
+    ],
+    "qualification": "12.3.0 dans les environnements de doublage. Aucun chemin TIFF/EXIF hostile démontré dans le traitement audio. Migration majeure vers 13.0.0 à valider."
+  },
+  {
+    "id": "GHSA-xcvg-w56q-r89m",
+    "cve": "CVE-2026-128067",
+    "summary": "Pillow: Heap buffer overflow saving TIFF with libtiff when tags override image size",
+    "published": "2026-11-12T23:34:43Z",
+    "updated": "2026-11-12T23:34:44Z",
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": 0.0
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:H/SC:N/SI:N/SA:N",
+        "score": 8.4
+      }
+    },
+    "matches": [
+      {
+        "package": "Pillow",
+        "range": "<= 12.3.0",
+        "fixed": "13.0.0",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "12.3.0"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "12.3.0"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/venv",
+            "version": "12.3.0"
+          }
+        ]
+      }
+    ],
+    "qualification": "12.3.0 dans les environnements de doublage. Aucun chemin TIFF/EXIF hostile démontré dans le traitement audio. Migration majeure vers 13.0.0 à valider."
+  },
+  {
+    "id": "GHSA-xvh5-g6gv-559v",
+    "cve": "CVE-2026-112902",
+    "summary": " Pillow: Memory disclosure and segfault in libtiff encoder via crafted TIFF tags",
+    "published": "2026-10-21T21:29:16Z",
+    "updated": "2026-11-10T19:35:10Z",
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": 0.0
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "score": 8.8
+      }
+    },
+    "matches": [
+      {
+        "package": "Pillow",
+        "range": ">= 5.4.0, <= 12.3.0",
+        "fixed": "13.0.0",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "12.3.0"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "12.3.0"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/venv",
+            "version": "12.3.0"
+          }
+        ]
+      }
+    ],
+    "qualification": "12.3.0 dans les environnements de doublage. Aucun chemin TIFF/EXIF hostile démontré dans le traitement audio. Migration majeure vers 13.0.0 à valider."
+  },
+  {
+    "id": "GHSA-2g87-pp6c-29x5",
+    "cve": "CVE-2026-123817",
+    "summary": "aiohttp: Multiple instances of excessive or unbounded memory/CPU use",
+    "published": "2026-10-19T17:07:23Z",
+    "updated": "2026-11-09T21:18:34Z",
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": 0.0
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "score": 8.7
+      }
+    },
+    "matches": [
+      {
+        "package": "aiohttp",
+        "range": "<= 3.14.3",
+        "fixed": "3.14.4",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "3.14.3"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "3.14.3"
+          }
+        ]
+      }
+    ],
+    "qualification": "3.14.3 dans diarisation et Sortformer. Aucun serveur aiohttp ni ClientSession explicite dans les scripts applicatifs. Risque par fonction à qualifier dans les transitives. Correction 3.14.4."
+  },
+  {
+    "id": "GHSA-w37p-236h-pfx3",
+    "cve": "CVE-2026-44484",
+    "summary": "Compromise of PyTorch Lightning PyPi Package Versions",
+    "published": "2026-05-07T00:52:55Z",
+    "updated": "2026-11-16T16:11:16Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "score": 9.8
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "score": 9.8
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+        "score": 9.3
+      }
+    },
+    "matches": [
+      {
+        "package": "pytorch-lightning",
+        "range": "= 2.6.2",
+        "fixed": null,
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "2.6.5"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "2.6.6"
+          }
+        ]
+      },
+      {
+        "package": "pytorch-lightning",
+        "range": "= 2.6.3",
+        "fixed": null,
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "2.6.5"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "2.6.6"
+          }
+        ]
+      }
+    ],
+    "qualification": "Les versions locales pytorch-lightning 2.6.5/2.6.6 sont hors des versions compromises 2.6.2/2.6.3. Historique des installations non vérifié."
+  },
+  {
+    "id": "GHSA-4cv3-v7pv-rfhf",
+    "cve": "CVE-2024-8019",
+    "summary": "PyTorch Lightning path traversal vulnerability",
+    "published": "2025-03-20T12:32:46Z",
+    "updated": "2026-11-16T16:13:01Z",
+    "cvss": {
+      "vector_string": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+      "score": 9.1
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+        "score": 9.1
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "pytorch-lightning",
+        "range": "< 2.4.0",
+        "fixed": "2.4.0",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "2.6.5"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "2.6.6"
+          }
+        ]
+      },
+      {
+        "package": "lightning",
+        "range": "< 2.4.0",
+        "fixed": "2.4.0",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "2.6.5"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "2.4.0"
+          }
+        ]
+      }
+    ],
+    "qualification": "Les versions locales lightning 2.4.0/2.6.5 et pytorch-lightning 2.6.5/2.6.6 sont hors des plages affectées. Aucun correctif requis pour ces occurrences."
+  },
+  {
+    "id": "GHSA-mr7h-w2qc-ffc2",
+    "cve": "CVE-2024-5980",
+    "summary": "pytorch-lightning vulnerable to Arbitrary File Write via /v1/runs API endpoint",
+    "published": "2024-06-27T21:32:08Z",
+    "updated": "2026-11-16T14:43:15Z",
+    "cvss": {
+      "vector_string": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+      "score": 9.1
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+        "score": 9.1
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "lightning",
+        "range": "< 2.3.3",
+        "fixed": "2.3.3",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "2.6.5"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "2.4.0"
+          }
+        ]
+      },
+      {
+        "package": "pytorch-lightning",
+        "range": "< 2.3.3",
+        "fixed": "2.3.3",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "2.6.5"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "2.6.6"
+          }
+        ]
+      }
+    ],
+    "qualification": "Les versions locales lightning 2.4.0/2.6.5 et pytorch-lightning 2.6.5/2.6.6 sont hors des plages affectées. Aucun correctif requis pour ces occurrences."
+  },
+  {
+    "id": "GHSA-cgwc-qvrx-rf7f",
+    "cve": "CVE-2024-5452",
+    "summary": "Remote code execution in pytorch lightning",
+    "published": "2024-06-06T18:30:58Z",
+    "updated": "2026-11-16T15:15:31Z",
+    "cvss": {
+      "vector_string": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "score": 9.8
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "score": 9.8
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "matches": [
+      {
+        "package": "lightning",
+        "range": "< 2.3.3",
+        "fixed": "2.3.3",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "2.6.5"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "2.4.0"
+          }
+        ]
+      },
+      {
+        "package": "pytorch-lightning",
+        "range": "< 2.3.3",
+        "fixed": "2.3.3",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "2.6.5"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "2.6.6"
+          }
+        ]
+      }
+    ],
+    "qualification": "Les versions locales lightning 2.4.0/2.6.5 et pytorch-lightning 2.6.5/2.6.6 sont hors des plages affectées. Aucun correctif requis pour ces occurrences."
+  },
+  {
+    "id": "GHSA-3f63-hfp8-52jq",
+    "cve": "CVE-2023-50447",
+    "summary": "Arbitrary Code Execution in Pillow",
+    "published": "2024-01-19T21:30:35Z",
+    "updated": "2026-11-16T15:52:32Z",
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "score": 8.1
+    },
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "score": 8.1
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+        "score": 9.3
+      }
+    },
+    "matches": [
+      {
+        "package": "Pillow",
+        "range": "< 10.2.0",
+        "fixed": "10.2.0",
+        "instances": [
+          {
+            "environment": "backend/var/ai-dubbing/diarization-venv",
+            "version": "12.3.0"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/sortformer-venv",
+            "version": "12.3.0"
+          },
+          {
+            "environment": "backend/var/ai-dubbing/venv",
+            "version": "12.3.0"
+          }
+        ]
+      }
+    ],
+    "qualification": "12.3.0 dans les environnements de doublage. Aucun chemin TIFF/EXIF hostile démontré dans le traitement audio. Migration majeure vers 13.0.0 à valider."
+  }
+]

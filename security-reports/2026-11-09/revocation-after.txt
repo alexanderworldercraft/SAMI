@@ -1,0 +1,22 @@
+✔ les pages peuvent signaler un média mais pas lancer un transfert ou lire les autres onglets (2.294708ms)
+✔ l’observation conserve les headers, une navigation efface les anciens médias (0.885333ms)
+✔ local ne transmet aucun jeton SAMI, import utilise uniquement l’URL configurée, suivi persistant et annulation (2.148042ms)
+✔ restaure les médias du service worker et signale un ancien transfert interrompu (0.230625ms)
+✔ une panne de révocation conserve le jeton pour réessayer (0.56525ms)
+✔ une révocation confirmée ou un jeton déjà invalide efface le jeton local (0.285ms)
+✔ le modèle de configuration ne contient aucun secret (0.385166ms)
+✔ écarte les segments HLS et conserve les manifestes (0.513ms)
+✔ retire les paramètres de plage des URL YouTube avant téléchargement (0.116209ms)
+✔ conserve les pistes YouTube directes avec un manifeste DASH (0.429959ms)
+✔ lit les variantes, résolutions et durées HLS (0.413583ms)
+✔ priorise les playlists valides sans perdre les MP4 à URL opaque (0.089ms)
+✔ préserve les paramètres signés et le transport UMP (0.094291ms)
+✔ ne mélange pas les pistes audio de vidéos YouTube différentes (0.282084ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 185.222625

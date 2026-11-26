@@ -1,0 +1,132 @@
+
+> frontend@8.7.0 test
+> react-scripts test --watch=false --runInBand --runTestsByPath src/components/ForcedPasswordChangeModal.test.js src/components/PasswordChangeGate.test.js src/components/PasswordRecoveryPage.test.js
+
+PASS src/components/ForcedPasswordChangeModal.test.js
+  ● Console
+
+    console.error
+      Warning: `ReactDOMTestUtils.act` is deprecated in favor of `React.act`. Import `act` from `react` instead of `react-dom/test-utils`. See https://react.dev/warnings/react-dom-test-utils for more info.
+
+       9 | };
+      10 | it("impose la modale, les deux champs et refuse Échap", async () => {
+    > 11 |   render(<ForcedPasswordChangeModal onCompleted={jest.fn()} />);
+         |         ^
+      12 |   const dialog=await screen.findByRole("dialog");
+      13 |   fireEvent.keyDown(document,{key:"Escape",code:"Escape"});
+      14 |   expect(dialog).toBeInTheDocument();
+
+      at printWarning (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom-test-utils.development.js:71:30)
+      at error (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom-test-utils.development.js:45:7)
+      at actWithWarning (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom-test-utils.development.js:1736:7)
+      at ../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@testing-library/react/dist/act-compat.js:63:25
+      at renderRoot (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@testing-library/react/dist/pure.js:159:26)
+      at render (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@testing-library/react/dist/pure.js:246:10)
+      at Object.<anonymous> (src/components/ForcedPasswordChangeModal.test.js:11:9)
+
+    console.error
+      Warning: An update to TransitionRootFn inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at TransitionRootFn (/Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:9401:9)
+          at MainTreeProvider (/Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:8733:3)
+          at DialogFn (/Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:9671:21)
+          at ForcedPasswordChangeModal (/private/tmp/sami-audit-20261102-90mvz8o9/frontend/src/components/ForcedPasswordChangeModal.js:6:53)
+
+      at printWarning (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at Object.current (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:9447:7)
+      at ../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:1031:66
+      at ../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:9320:40
+      at ../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:9221:106
+
+    console.error
+      Warning: An update to TransitionRootFn inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at TransitionRootFn (/Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:9401:9)
+          at MainTreeProvider (/Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:8733:3)
+          at DialogFn (/Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:9671:21)
+          at ForcedPasswordChangeModal (/private/tmp/sami-audit-20261102-90mvz8o9/frontend/src/components/ForcedPasswordChangeModal.js:6:53)
+
+      at printWarning (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at Object.current (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:9447:7)
+      at ../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:1031:66
+      at ../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:9320:40
+      at ../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@headlessui/react/dist/headlessui.dev.cjs:9221:106
+
+PASS src/components/PasswordChangeGate.test.js
+  ● Console
+
+    console.error
+      Warning: `ReactDOMTestUtils.act` is deprecated in favor of `React.act`. Import `act` from `react` instead of `react-dom/test-utils`. See https://react.dev/warnings/react-dom-test-utils for more info.
+
+       7 | beforeEach(()=>jest.clearAllMocks());
+       8 | it("restaure la modale après rafraîchissement sans monter le contenu",async()=>{
+    >  9 |   api.get.mockResolvedValue({data:{passwordChangeRequired:true}});render(<PasswordChangeGate><main>Contenu protégé</main></PasswordChangeGate>);
+         |                                                                         ^
+      10 |   expect(await screen.findByRole("dialog")).toBeInTheDocument();expect(screen.queryByText("Contenu protégé")).not.toBeInTheDocument();
+      11 | });
+      12 | it("laisse passer une session normale",async()=>{
+
+      at printWarning (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom-test-utils.development.js:71:30)
+      at error (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom-test-utils.development.js:45:7)
+      at actWithWarning (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom-test-utils.development.js:1736:7)
+      at ../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@testing-library/react/dist/act-compat.js:63:25
+      at renderRoot (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@testing-library/react/dist/pure.js:159:26)
+      at render (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@testing-library/react/dist/pure.js:246:10)
+      at Object.<anonymous> (src/components/PasswordChangeGate.test.js:9:73)
+
+PASS src/components/PasswordRecoveryPage.test.js
+  ● Console
+
+    console.error
+      Warning: `ReactDOMTestUtils.act` is deprecated in favor of `React.act`. Import `act` from `react` instead of `react-dom/test-utils`. See https://react.dev/warnings/react-dom-test-utils for more info.
+
+       6 | beforeEach(()=>{jest.clearAllMocks();window.history.replaceState(null,"","/recuperation-mot-de-passe#token=synthetic");});
+       7 | it("retire le jeton de l’URL et attend une confirmation explicite",async()=>{
+    >  8 |   api.post.mockResolvedValue({data:{temporaryPassword:"Synthetic-123!",surnom:"Test"}});render(<PasswordRecoveryPage />);
+         |                                                                                               ^
+       9 |   await waitFor(()=>expect(window.location.hash).toBe(""));expect(api.post).not.toHaveBeenCalled();
+      10 |   fireEvent.click(screen.getByRole("button",{name:"Confirmer la récupération"}));
+      11 |   expect(await screen.findByLabelText("Mot de passe temporaire")).toHaveValue("Synthetic-123!");
+
+      at printWarning (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom-test-utils.development.js:71:30)
+      at error (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom-test-utils.development.js:45:7)
+      at actWithWarning (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/react-dom/cjs/react-dom-test-utils.development.js:1736:7)
+      at ../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@testing-library/react/dist/act-compat.js:63:25
+      at renderRoot (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@testing-library/react/dist/pure.js:159:26)
+      at render (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@testing-library/react/dist/pure.js:246:10)
+      at Object.<anonymous> (src/components/PasswordRecoveryPage.test.js:8:95)
+      at TestScheduler.scheduleTests (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@jest/core/build/TestScheduler.js:333:13)
+      at runJest (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@jest/core/build/runJest.js:404:19)
+      at _run10000 (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@jest/core/build/cli/index.js:320:7)
+      at runCLI (../../../../Users/patricktarroz/Documents/pro/dev/sami/frontend/node_modules/@jest/core/build/cli/index.js:173:3)
+
+
+Test Suites: 3 passed, 3 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        1.03 s
+Ran all test suites within paths "src/components/ForcedPasswordChangeModal.test.js", "src/components/PasswordChangeGate.test.js", "src/components/PasswordRecoveryPage.test.js".

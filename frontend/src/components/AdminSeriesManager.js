@@ -187,9 +187,8 @@ const AdminSeriesManager = () => {
   };
 
   const sameGenres = () => {
-    const a = [...selectedGenres].sort((left, right) => left - right);
-    const b = [...initialGenres].sort((left, right) => left - right);
-    return a.length === b.length && a.every((value, index) => value === b[index]);
+    return selectedGenres.length === initialGenres.length
+      && selectedGenres.every((value, index) => value === initialGenres[index]);
   };
 
   const handleSave = async (event) => {
@@ -437,6 +436,7 @@ const AdminSeriesManager = () => {
                       </div>
                       <GenreList
                         genres={genres}
+                        allowReorder
                         selectedGenres={selectedGenres}
                         setSelectedGenres={setSelectedGenres}
                       />

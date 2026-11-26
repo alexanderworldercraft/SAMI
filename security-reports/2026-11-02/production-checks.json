@@ -1,0 +1,54 @@
+[
+  {
+    "http_code": 200,
+    "http_version": "2",
+    "ssl_verify_result": 0,
+    "redirect_url": null,
+    "url_effective": "https://sami.worldercraft.fr/",
+    "time_total": 0.022892,
+    "size_download": 2019,
+    "name": "https-root",
+    "utc": "2026-11-02T09:07:47.794613+00:00",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "http_code": 301,
+    "http_version": "1.1",
+    "ssl_verify_result": 0,
+    "redirect_url": "https://sami.worldercraft.fr/",
+    "url_effective": "http://sami.worldercraft.fr/",
+    "time_total": 0.012821,
+    "size_download": 0,
+    "name": "http-root",
+    "utc": "2026-11-02T09:07:47.814238+00:00",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "http_code": 401,
+    "http_version": "2",
+    "ssl_verify_result": 0,
+    "redirect_url": null,
+    "url_effective": "https://sami.worldercraft.fr/api/users/me",
+    "time_total": 0.018201,
+    "size_download": 53,
+    "name": "anonymous-me",
+    "utc": "2026-11-02T09:07:47.839598+00:00",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "http_code": 200,
+    "http_version": "2",
+    "ssl_verify_result": 0,
+    "redirect_url": null,
+    "url_effective": "https://sami.worldercraft.fr/documentation/",
+    "time_total": 0.023535,
+    "size_download": 0,
+    "name": "documentation",
+    "utc": "2026-11-02T09:07:47.870418+00:00",
+    "exit": 0,
+    "error": ""
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "method": "Observations DOM du navigateur intégré sur le vrai build, avec APIs interceptées et données factices ; transcription des résultats.",
+  "base": "http://127.0.0.1:1896",
+  "version": "8.7.1",
+  "navigation": [
+    {
+      "step": "GET /updates puis rendu",
+      "title": "Mises à jour - SAMI",
+      "canonical": "/updates",
+      "canonicalCount": 1,
+      "robots": "index, follow",
+      "ogTitle": "Mises à jour - SAMI",
+      "twitterTitle": "Mises à jour - SAMI"
+    },
+    {
+      "step": "clic interne Politique de confidentialité",
+      "title": "Politique de confidentialité - SAMI",
+      "canonical": "/politique-confidentialite",
+      "canonicalCount": 1,
+      "robots": "index, follow",
+      "ogTitle": "Politique de confidentialité - SAMI",
+      "twitterTitle": "Politique de confidentialité - SAMI"
+    },
+    {
+      "step": "retour arrière",
+      "title": "Mises à jour - SAMI",
+      "canonical": "/updates",
+      "canonicalCount": 1,
+      "robots": "index, follow"
+    },
+    {
+      "step": "accès anonyme /lecture/42",
+      "finalPath": "/login",
+      "title": "Connexion - SAMI",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "step": "URL inconnue",
+      "title": "Page introuvable - SAMI",
+      "h1": "Page introuvable",
+      "canonical": null,
+      "scripts": 0,
+      "homeLink": "/",
+      "robots": "noindex, nofollow"
+    }
+  ],
+  "mobile404": {
+    "viewportWidth": 390,
+    "viewportHeight": 844,
+    "documentWidth": 390,
+    "contrast": "Texte clair sur fond sombre vérifié visuellement après correction.",
+    "viewportRestored": true
+  },
+  "productionCheckedAfterImplementation": false
+}

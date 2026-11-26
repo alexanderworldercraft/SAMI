@@ -1,0 +1,100 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "robots": "index, follow",
+    "canonical": "http://127.0.0.1:1896/",
+    "title": "SAMI"
+  },
+  {
+    "path": "/updates",
+    "status": 200,
+    "robots": "index, follow",
+    "canonical": "http://127.0.0.1:1896/updates",
+    "title": "Mises à jour - SAMI"
+  },
+  {
+    "path": "/politique-confidentialite",
+    "status": 200,
+    "robots": "index, follow",
+    "canonical": "http://127.0.0.1:1896/politique-confidentialite",
+    "title": "Politique de confidentialité - SAMI"
+  },
+  {
+    "path": "/conditions-utilisation",
+    "status": 200,
+    "robots": "index, follow",
+    "canonical": "http://127.0.0.1:1896/conditions-utilisation",
+    "title": "Conditions d&#39;utilisation - SAMI"
+  },
+  {
+    "path": "/conformite-donnees",
+    "status": 200,
+    "robots": "index, follow",
+    "canonical": "http://127.0.0.1:1896/conformite-donnees",
+    "title": "Conformité des données - SAMI"
+  },
+  {
+    "path": "/login",
+    "status": 200,
+    "robots": "noindex, nofollow",
+    "canonical": "http://127.0.0.1:1896/login",
+    "title": "Connexion - SAMI"
+  },
+  {
+    "path": "/stats",
+    "status": 200,
+    "robots": "noindex, nofollow",
+    "canonical": "http://127.0.0.1:1896/stats",
+    "title": "Statistiques - SAMI"
+  },
+  {
+    "path": "/lecture/42",
+    "status": 200,
+    "robots": "noindex, nofollow",
+    "canonical": "http://127.0.0.1:1896/lecture/42",
+    "title": "Film factice - SAMI"
+  },
+  {
+    "path": "/personnes/7",
+    "status": 200,
+    "robots": "noindex, nofollow",
+    "canonical": "http://127.0.0.1:1896/personnes/7",
+    "title": "Profil factice - SAMI"
+  },
+  {
+    "path": "/lecture/0",
+    "status": 404,
+    "robots": "noindex, nofollow",
+    "canonical": null,
+    "title": "Page introuvable - SAMI"
+  },
+  {
+    "path": "/personnes/0",
+    "status": 404,
+    "robots": "noindex, nofollow",
+    "canonical": null,
+    "title": "Page introuvable - SAMI"
+  },
+  {
+    "path": "/seo-audit-page-inexistante-2026-11-02",
+    "status": 404,
+    "robots": "noindex, nofollow",
+    "canonical": null,
+    "title": "Page introuvable - SAMI"
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "robots": null,
+    "canonical": null,
+    "title": null
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "robots": null,
+    "canonical": null,
+    "title": null
+  }
+]

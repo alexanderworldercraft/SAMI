@@ -1,0 +1,37 @@
+
+ RUN  v2.1.9 /private/tmp/sami-audit-20261117-7bb5mtyu/snapshot/backend
+
+stdout | tests/auditLocalFactory.test.js
+[DEBUG] Connected to DB
+
+stdout | tests/serverFactory.test.js
+[DEBUG] Connected to DB
+
+ ❯ tests/serverFactory.test.js (7 tests | 1 failed) 192ms
+   × createServer > ne rend publiques que les affiches d'une destination transférée publiée 20ms
+     → listen EPERM: operation not permitted 127.0.0.1
+ ❯ tests/auditLocalFactory.test.js (7 tests | 1 failed) 192ms
+   × createServer > ne rend publiques que les affiches d'une destination transférée publiée 20ms
+     → listen EPERM: operation not permitted 127.0.0.1
+stderr | tests/videoMediaAccessToken.test.js > videoMediaAccessToken > refuse un jeton signé qui n'est pas une autorisation média SAMI
+Invalid video media token: jwt audience invalid. expected: sami-video-media
+
+ ✓ tests/videoMediaAccessToken.test.js (3 tests) 4ms
+ ✓ tests/userSessionService.test.js (10 tests) 5ms
+stdout | tests/extensionAuthService.test.js
+[DEBUG] Connected to DB
+
+ ✓ tests/extensionAuthService.test.js (3 tests) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/auditLocalFactory.test.js > createServer > ne rend publiques que les affiches d'une destination transférée publiée
+ FAIL  tests/serverFactory.test.js > createServer > ne rend publiques que les affiches d'une destination transférée publiée
+Error: listen EPERM: operation not permitted 127.0.0.1
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  2 failed | 28 passed (30)
+   Start at  10:39:27
+   Duration  1.46s (transform 231ms, setup 0ms, collect 2.03s, tests 393ms, environment 0ms, prepare 109ms)
+
