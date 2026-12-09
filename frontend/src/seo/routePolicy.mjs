@@ -41,8 +41,10 @@ export function getSeoRoute(pathname) {
   return { path, dynamic: true, indexable: false };
 }
 
+export const normalizeSiteName = (value) => String(value || "SAMI").replace(/\s+/g, " ").trim() || "SAMI";
+
 export function buildRouteSeo({ pathname, siteName = "SAMI", origin, statusCode = 200 }) {
-  const name = String(siteName || "SAMI").replace(/\s+/g, " ").trim() || "SAMI";
+  const name = normalizeSiteName(siteName);
   const route = getSeoRoute(pathname);
   const unavailable = statusCode >= 500;
   const missing = !route || statusCode === 404;

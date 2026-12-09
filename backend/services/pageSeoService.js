@@ -3,10 +3,13 @@ import path from "node:path";
 import { buildRouteSeo, INDEXABLE_PAGE_PATHS } from "../../frontend/src/seo/routePolicy.mjs";
 import { injectSocialMetaBlock, renderSocialMetaBlock, resolvePublicOrigin } from "./socialPreviewService.js";
 
+import { resolveFrontendSiteName } from "./frontendBuildMetadata.js";
+
 export function createPageShellSender({ frontendBuildRoot, appName, publicUrl }) {
   const origin = resolvePublicOrigin(publicUrl);
   return async (reply, pathname, statusCode = 200) => {
-    const meta = buildRouteSeo({ pathname, siteName: appName, origin, statusCode });
+    const siteName = await resolveFrontendSiteName(frontendBuildRoot, appName);
+    const meta = buildRouteSeo({ pathname, siteName, origin, statusCode });
     let template = await fs.readFile(path.join(frontendBuildRoot, "index.html"), "utf8");
     if (statusCode >= 400) {
       const heading = statusCode >= 500 ? "Service temporairement indisponible" : "Page introuvable";

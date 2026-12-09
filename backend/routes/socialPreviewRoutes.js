@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { resolveFrontendSiteName } from "../services/frontendBuildMetadata.js";
 import { createPageShellSender } from "../services/pageSeoService.js";
 import {
   buildLectureSocialMeta, buildPersonSocialMeta,
@@ -17,8 +18,8 @@ export function registerSocialPreviewRoute(server, {
   sendPageShell = createPageShellSender({ frontendBuildRoot, appName, publicUrl }),
 } = {}) {
   const routes = [
-    { path: "/lecture/:id", parse: parseLectureVideoId, load: loadMetadata, build: (content, id, origin) => buildLectureSocialMeta({ content, videoId: id, appName, publicOrigin: origin }) },
-    { path: "/personnes/:id", parse: parsePersonId, load: loadPersonMetadata, build: (person, id, origin) => buildPersonSocialMeta({ person, personId: id, appName, publicOrigin: origin }) },
+    { path: "/lecture/:id", parse: parseLectureVideoId, load: loadMetadata, build: (content, id, origin, siteName) => buildLectureSocialMeta({ content, videoId: id, appName: siteName, publicOrigin: origin }) },
+    { path: "/personnes/:id", parse: parsePersonId, load: loadPersonMetadata, build: (person, id, origin, siteName) => buildPersonSocialMeta({ person, personId: id, appName: siteName, publicOrigin: origin }) },
   ];
   for (const route of routes) {
     server.get(route.path, async (request, reply) => {
@@ -34,7 +35,8 @@ export function registerSocialPreviewRoute(server, {
         return sendPageShell(reply, pathname, 503);
       }
       if (!content) return sendPageShell(reply, pathname, 404);
-      const meta = route.build(content, id, resolvePublicOrigin(publicUrl));
+      const siteName = await resolveFrontendSiteName(frontendBuildRoot, appName);
+      const meta = route.build(content, id, resolvePublicOrigin(publicUrl), siteName);
       // Le build peut être remplacé sans redémarrage : ne pas garder ses anciens hashes.
       const template = await fs.readFile(path.join(frontendBuildRoot, "index.html"), "utf8");
       return reply.header("Cache-Control", "no-cache")

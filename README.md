@@ -2,7 +2,7 @@
 
 SAMI (**Système d’Archivage Multimédia Intégré**) est une médiathèque web privée permettant d’organiser, diffuser et suivre des films, séries et musiques depuis une seule interface.
 
-La version actuelle est la **8.7.2**. Elle repose sur un backend Fastify, une interface React, Prisma avec MySQL, un pipeline vidéo FFmpeg/HLS et Socket.IO pour le retour en temps réel des traitements.
+La version actuelle est la **8.7.3**. Elle repose sur un backend Fastify, une interface React, Prisma avec MySQL, un pipeline vidéo FFmpeg/HLS et Socket.IO pour le retour en temps réel des traitements.
 
 ## Fonctionnalités
 
@@ -98,6 +98,11 @@ Les URL, les droits d'accès, les services et les contextes restent communs.
 `data-interface-mode` indique le choix demandé ; `data-interface-rendered`
 indique le mode réellement affiché. Aucun changement de BDD pour cette étape.
 Voir [l'organisation et le contrat des interfaces](frontend/src/interfaces/README.md).
+
+## Nouveautés de la version 8.7.3
+
+- nom du site issu du build frontend pour les métadonnées HTML et les aperçus sociaux, afin de rester cohérent avec React malgré un nom de démarrage backend différent ;
+- [déploiement et validation du correctif SEO-001](docs/seo-001-site-name.md).
 
 ## Nouveautés de la version 8.7.2
 
@@ -205,7 +210,7 @@ le déploiement. Les détails sont dans la section « Génériques proposés par
 
 Les consignes de déploiement, la migration et les limites sont détaillées dans [la documentation de la bibliothèque de voix](backend/docs/voice-library.md).
 
-L’historique complet des versions, de la 6.1.0 à la 8.7.2, est disponible dans l’application à l’adresse `/updates` et dans `frontend/src/interfaces/classic/pages/UpdatesPage.js`.
+L’historique complet des versions, de la 6.1.0 à la 8.7.3, est disponible dans l’application à l’adresse `/updates` et dans `frontend/src/interfaces/classic/pages/UpdatesPage.js`.
 
 ## Stack technique
 
@@ -304,7 +309,7 @@ Les principales variables du backend sont :
 | `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Connexion utilisée notamment par les sauvegardes |
 | `JWT_SECRET` | Signature des jetons d’authentification |
 | `NODE_ENV` | Environnement d’exécution ; doit valoir `production` sur les serveurs déployés |
-| `APP_NAME` | Nom affiché au démarrage et dans les aperçus sociaux servis par le backend |
+| `APP_NAME` | Nom affiché au démarrage ; repli SEO pour les anciens builds sans métadonnées |
 | `PORTS` | Port d’écoute du backend |
 | `PUBLIC_URL`, `PUBLIC_HOST` | URL et hôte publics, utilisés par CORS, Socket.IO, Swagger et les URL canoniques des aperçus sociaux |
 | `SAMI_INSTANCE_ROLE` | Rôle de l’installation : `clone` pour exporter ou `primary` pour recevoir |
@@ -327,9 +332,12 @@ Les principales variables du backend sont :
 | `USERNAMESUPERADMIN`, `PASSWORDSUPERADMIN`, `EMAILSUPERADMIN` | Compte super administrateur créé par le seed |
 
 Le frontend utilise principalement `REACT_APP_URL_LOCAL`, `REACT_APP_NAME` et `REACT_APP_VER`.
-Pour que les aperçus de partage restent cohérents, `APP_NAME` et `REACT_APP_NAME`
-doivent porter le même nom, et `PUBLIC_URL` doit contenir en premier l'origine HTTPS
-publique qui sert l'application.
+Le build produit `frontend/build/sami-build.json` avec uniquement le nom public
+`REACT_APP_NAME` et la version de l’interface. Le backend utilise ce nom pour le
+HTML et les aperçus sociaux ; `APP_NAME` reste indépendant pour le démarrage et
+sert de repli aux anciens builds. Déployer ce fichier avec le build complet.
+`PUBLIC_URL` doit contenir en premier l’origine HTTPS publique qui sert l’application.
+Voir [la procédure de cohérence du nom](docs/seo-001-site-name.md).
 
 Ne versionnez jamais les fichiers `.env`, les secrets, les certificats privés ou les sauvegardes de production.
 

@@ -2,6 +2,20 @@ import React, { useEffect, useState } from "react";
 
 const updates = [
   {
+    "version": "8.7.3",
+    "title": "Un nom de site cohérent avant et après le chargement",
+    "date": "9 décembre 2026",
+    "sections": [
+      {
+        "title": "Conserver le nom de l’interface",
+        "items": [
+          "Les titres, descriptions et aperçus de partage utilisent le nom de l’interface dès la première réponse du serveur, puis pendant la navigation.",
+          "Les noms personnalisés des autres installations restent possibles. Les pages proposées aux moteurs et les accès réservés conservent leurs règles."
+        ]
+      }
+    ]
+  },
+  {
     "version": "8.7.2",
     "title": "Chargement plus léger des pages et des affiches",
     "date": "2 novembre 2026",

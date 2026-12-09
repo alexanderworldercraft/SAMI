@@ -9,16 +9,17 @@ describe("UpdatesPage", () => {
     const navigation = screen.getByRole("navigation", {
       name: "Navigation des mises a jour",
     });
-    const latestVersionLink = screen.getByRole("link", { name: /Version 8\.7\.2/ });
+    const latestVersionLink = screen.getByRole("link", { name: /Version 8\.7\.3/ });
 
     expect(navigation).toContainElement(latestVersionLink);
-    expect(latestVersionLink).toHaveAttribute("href", "#version-8-7-2");
+    expect(latestVersionLink).toHaveAttribute("href", "#version-8-7-3");
     expect(
       screen.getByRole("article", {
-        name: /Chargement plus léger des pages et des affiches/,
+        name: /Un nom de site cohérent avant et après le chargement/,
       })
-    ).toHaveAttribute("data-version", "8.7.2");
+    ).toHaveAttribute("data-version", "8.7.3");
     expect(latestVersionLink).toHaveAttribute("aria-current", "location");
+    expect(screen.getByRole("link", { name: /Version 8\.7\.2/ })).toHaveAttribute("href", "#version-8-7-2");
     expect(screen.getByRole("link", { name: /Version 8\.7\.1/ })).toHaveAttribute("href", "#version-8-7-1");
     expect(screen.getByRole("link", { name: /Version 8\.7\.0/ })).toHaveAttribute("href", "#version-8-7-0");
     expect(screen.getByRole("link", { name: /Version 8\.6\.0/ })).toHaveAttribute("href", "#version-8-6-0");

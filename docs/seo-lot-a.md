@@ -30,7 +30,9 @@ contournant Fastify ne bénéficie pas de cette politique. Son bloc par défaut 
 volontairement hors index pour éviter l'indexation d'un shell générique.
 
 Conserver la première origine HTTPS publique dans `PUBLIC_URL` du backend et le
-même nom d'application dans `APP_NAME` et `REACT_APP_NAME`. Construire le frontend
+même nom d'application dans `APP_NAME` et `REACT_APP_NAME` pour les builds anciens.
+À partir de 8.7.3, le nom public suit le build frontend ; voir
+[SEO-001](seo-001-site-name.md). Construire le frontend
 avec les variables de l'environnement cible, dont `REACT_APP_VER=8.7.1` ; ne pas
 publier les variables, adresses ou builds propres à une autre machine.
 
