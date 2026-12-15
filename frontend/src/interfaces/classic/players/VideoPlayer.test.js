@@ -124,6 +124,30 @@ const prepareInteractionLayer = (container) => {
   };
 };
 
+it("active et désactive la boucle native et la réinitialise à chaque vidéo", () => {
+  const player = (id) => (
+    <VideoPlayer
+      video={{ VideoID: id, CheminAcces: `uploads/video/${id}/hls/master.m3u8`, subtitles: [] }}
+      backgroundBlur={{ current: null }}
+    />
+  );
+  const { container, rerender } = render(player(12));
+  const button = screen.getByRole("button", { name: "Lecture en boucle" });
+  const checkLoop = (enabled) => {
+    expect(container.querySelector("video").loop).toBe(enabled);
+    expect(button).toHaveAttribute("aria-pressed", String(enabled));
+  };
+
+  checkLoop(false);
+  fireEvent.click(button);
+  checkLoop(true);
+  fireEvent.click(button);
+  checkLoop(false);
+  fireEvent.click(button);
+  rerender(player(13));
+  checkLoop(false);
+});
+
 it("remplace les contrôles natifs par la barre de progression personnalisée", () => {
   const { container } = render(
     <VideoPlayer
@@ -1186,7 +1210,7 @@ test("Haut et Bas relient les deux lignes remote sans modifier la progression", 
 
 test("gauche/droite restent sur la ligne des boutons remote, du son aux options", () => {
   render(<VideoPlayer video={{ VideoID: 14, CheminAcces: "test.m3u8", subtitles: [] }} backgroundBlur={{ current: null }} interactionMode="remote" />);
-  const names = ["Lire", "Régler le volume", "Ouvrir les réglages du lecteur", "Afficher les commandes du lecteur", "Basculer en plein écran"];
+  const names = ["Lire", "Régler le volume", "Lecture en boucle", "Ouvrir les réglages du lecteur", "Afficher les commandes du lecteur", "Basculer en plein écran"];
   const buttons = names.map((name) => screen.getByRole("button", { name }));
   buttons[0].focus();
   for (let i = 0; i < buttons.length - 1; i += 1) {

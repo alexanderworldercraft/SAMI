@@ -44,7 +44,11 @@ describe("édition de voix", () => {
     expect(database.voiceAudio.update.mock.calls[0][0].data).toEqual({ [column]: value });
     expect(fs.readFileSync(file, "utf8")).toBe("audio conservé");
   });
-  it.each([{ text: "x".repeat(501) }, { language: "xx" }, { personId: 3 }, { kind: "ORIGINAL" }, { public: true }, { authorizationNote: "autre" }, { text: "Bonsoir", regenerate: true }])("refuse les données invalides ou les champs protégés : %j", async body => {
+  it("accepte la correction d’un texte IA de 2500 caractères", async () => {
+    const text = "x".repeat(2500);
+    expect(await update({ text })).toMatchObject({ text, status: "READY" });
+  });
+  it.each([{ text: "x".repeat(2501) }, { language: "xx" }, { personId: 3 }, { kind: "ORIGINAL" }, { public: true }, { authorizationNote: "autre" }, { text: "Bonsoir", regenerate: true }])("refuse les données invalides ou les champs protégés : %j", async body => {
     await expect(update(body)).rejects.toMatchObject({ statusCode: 400 });
     expect(database.voiceAudio.update).not.toHaveBeenCalled();
   });

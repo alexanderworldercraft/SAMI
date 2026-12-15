@@ -60,7 +60,7 @@ export async function finishVoice(workerId, id, body, database = prisma) {
     return { ready: true };
   }
   assertVoiceMode(row.Models?.voiceMode, body.voiceMode);
-  if (body.watermarked !== true || !(body.watermarkConfidence >= 0.5) || typeof body.audio !== "string" || body.audio.length > 20 * 1024 * 1024 || !/^[A-Za-z0-9+/]+={0,2}$/.test(body.audio)) fail("Sortie vocale invalide ou non watermarquée.");
+  if (body.watermarked !== true || !(body.watermarkConfidence >= 0.5) || typeof body.audio !== "string" || body.audio.length > 100 * 1024 * 1024 || !/^[A-Za-z0-9+/]+={0,2}$/.test(body.audio)) fail("Sortie vocale invalide ou non watermarquée.");
   const audio = Buffer.from(body.audio, "base64");
   if (audio.subarray(0, 4).toString() !== "RIFF" || audio.subarray(8, 12).toString() !== "WAVE") fail("Format WAV requis.");
   const directory = path.dirname(voicePath(id));
@@ -71,7 +71,7 @@ export async function finishVoice(workerId, id, body, database = prisma) {
     await fs.promises.writeFile(temporary, audio, { mode: 0o600 });
     const probe = await probeAudio(temporary);
     const duration = Number(probe.format.duration);
-    if (!Number.isFinite(duration) || duration <= 0 || duration > 180 || !probe.streams.some(s => s.codec_type === "audio")) fail("Durée audio invalide.");
+    if (!Number.isFinite(duration) || duration <= 0 || duration > 900 || !probe.streams.some(s => s.codec_type === "audio")) fail("Durée audio invalide.");
     await database.$transaction(async tx => {
       const updated = await tx.voiceAudio.updateMany({ where: leaseWhere(workerId, id, body.token), data: { Status: "READY", Duration: duration, Watermarked: true, LeaseToken: null, LeaseExpiresAt: null, ErrorMessage: null } });
       if (!updated.count) fail("Bail vocal expiré.", 409);

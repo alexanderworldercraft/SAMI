@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "schemaVersion": 1,
+    "siteName": "SAMI",
+    "version": "8.7.3"
+  },
+  "backendName": "SAMI-LOCAL",
+  "pages": [
+    {
+      "url": "/",
+      "status": 200,
+      "title": "SAMI",
+      "robots": "index, follow",
+      "canonical": [
+        "https://audit.example/"
+      ]
+    },
+    {
+      "url": "/updates",
+      "status": 200,
+      "title": "Mises à jour - SAMI",
+      "robots": "index, follow",
+      "canonical": [
+        "https://audit.example/updates"
+      ]
+    },
+    {
+      "url": "/politique-confidentialite",
+      "status": 200,
+      "title": "Politique de confidentialité - SAMI",
+      "robots": "index, follow",
+      "canonical": [
+        "https://audit.example/politique-confidentialite"
+      ]
+    },
+    {
+      "url": "/conditions-utilisation",
+      "status": 200,
+      "title": "Conditions d&#39;utilisation - SAMI",
+      "robots": "index, follow",
+      "canonical": [
+        "https://audit.example/conditions-utilisation"
+      ]
+    },
+    {
+      "url": "/conformite-donnees",
+      "status": 200,
+      "title": "Conformité des données - SAMI",
+      "robots": "index, follow",
+      "canonical": [
+        "https://audit.example/conformite-donnees"
+      ]
+    },
+    {
+      "url": "/login",
+      "status": 200,
+      "title": "Connexion - SAMI",
+      "robots": "noindex, nofollow",
+      "canonical": [
+        "https://audit.example/login"
+      ]
+    },
+    {
+      "url": "/lecture/42",
+      "status": 200,
+      "title": "Un film de test - SAMI",
+      "robots": "noindex, nofollow",
+      "canonical": [
+        "https://audit.example/lecture/42"
+      ]
+    },
+    {
+      "url": "/personnes/7",
+      "status": 200,
+      "title": "Une Personne - SAMI",
+      "robots": "noindex, nofollow",
+      "canonical": [
+        "https://audit.example/personnes/7"
+      ]
+    },
+    {
+      "url": "/seo-inconnue",
+      "status": 404,
+      "title": "Page introuvable - SAMI",
+      "robots": "noindex, nofollow",
+      "canonical": []
+    },
+    {
+      "url": "/lecture/0",
+      "status": 404,
+      "title": "Page introuvable - SAMI",
+      "robots": "noindex, nofollow",
+      "canonical": []
+    },
+    {
+      "url": "/personnes/0",
+      "status": 404,
+      "title": "Page introuvable - SAMI",
+      "robots": "noindex, nofollow",
+      "canonical": []
+    }
+  ],
+  "sitemapCount": 5,
+  "compressed": [
+    {
+      "url": "/static/js/main.fd9058a1.js",
+      "encoding": "br",
+      "bytes": 498240
+    },
+    {
+      "url": "/static/css/main.65c1cec2.css",
+      "encoding": "br",
+      "bytes": 24579
+    }
+  ]
+}

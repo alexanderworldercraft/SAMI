@@ -180,6 +180,30 @@ describe("intégrité des originaux et des générations", () => {
     }
     expect(db.voiceAudio.updateMany).not.toHaveBeenCalled();
   });
+  it.each([900, 901])("valide la nouvelle borne de durée audio : %s secondes", async duration => {
+    const id = crypto.randomUUID();
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), "sami-voice-duration-"));
+    const destination = path.dirname(voicePath(id));
+    try {
+      const source = path.join(directory, "long.wav");
+      execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "anullsrc=r=8000:cl=mono", "-t", String(duration), "-c:a", "pcm_s16le", source]);
+      db.voiceAudio.findFirst.mockResolvedValue({ Kind: "AI", Models: {} });
+      db.voiceAudio.updateMany.mockResolvedValue({ count: 1 });
+      const result = finishVoice("clone", id, { token: "lease", audio: fs.readFileSync(source).toString("base64"), watermarked: true, watermarkConfidence: 0.9 }, db);
+      if (duration === 900) {
+        await expect(result).resolves.toEqual({ ready: true });
+        expect(db.voiceAudio.updateMany).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ Duration: 900, Status: "READY" }) }));
+        expect(fs.existsSync(voicePath(id))).toBe(true);
+      } else {
+        await expect(result).rejects.toMatchObject({ statusCode: 400 });
+        expect(db.voiceAudio.updateMany).not.toHaveBeenCalled();
+        expect(fs.existsSync(voicePath(id))).toBe(false);
+      }
+    } finally {
+      fs.rmSync(directory, { recursive: true, force: true });
+      fs.rmSync(destination, { recursive: true, force: true });
+    }
+  });
   it("refuse une sortie sans watermark avant toute écriture", async () => {
     db.voiceAudio.findFirst.mockResolvedValue({ VoiceAudioID: "id" });
     await expect(finishVoice("clone", "id", { token: "valid", audio: "YWJj", watermarked: false }, db)).rejects.toMatchObject({ statusCode: 400 });

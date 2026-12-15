@@ -14,7 +14,7 @@ export async function updateVoice({ id, body, userId, database = prisma }) {
     if (row.Status === "PROCESSING") fail("Attendez la fin de la génération avant de modifier cet audio.", 409);
     const data = {};
     if (body.title !== undefined) data.Title = textField(body.title, "Titre", 191);
-    if (body.text !== undefined) data.Text = row.Kind === "ORIGINAL" && typeof body.text === "string" && !body.text.trim() ? "" : textField(body.text, row.Kind === "AI" ? "Texte de l’audio" : "Transcription originale", row.Kind === "AI" ? 500 : 1000);
+    if (body.text !== undefined) data.Text = row.Kind === "ORIGINAL" && typeof body.text === "string" && !body.text.trim() ? "" : textField(body.text, row.Kind === "AI" ? "Texte de l’audio" : "Transcription originale", row.Kind === "AI" ? 2500 : 1000);
     if (body.language !== undefined) data.Language = languageField(body.language);
     if (body.voiceMode !== undefined) {
       if (row.Kind !== "AI") fail("Le mode vocal concerne uniquement les répliques IA.");

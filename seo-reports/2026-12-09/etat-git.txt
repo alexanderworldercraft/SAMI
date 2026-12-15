@@ -1,0 +1,18 @@
+ M backend/docs/voice-library.md
+ M backend/routes/internalVoiceRoutes.js
+ M backend/scripts/ai-dubbing/runtime.py
+ M backend/scripts/ai-dubbing/test_voice_library.py
+ M backend/scripts/ai-dubbing/voice_library.py
+ M backend/services/aiDubbing/generationWatchdog.js
+ M backend/services/voices/crud.js
+ M backend/services/voices/leases.js
+ M backend/services/voices/library.js
+ M backend/services/voices/worker.js
+ M backend/tests/aiDubbingGenerationWatchdog.test.js
+ M backend/tests/aiDubbingVoiceMode.test.js
+ M backend/tests/voiceCrud.test.js
+ M backend/tests/voiceLibrary.test.js
+ M backend/tests/voiceWorker.test.js
+ M frontend/src/interfaces/classic/pages/VoiceLibrary.js
+ M frontend/src/interfaces/classic/pages/VoiceLibrary.test.js
+?? seo-reports/2026-12-09/

@@ -63,15 +63,15 @@ describe("limites indépendantes de la synthèse Python/CUDA", () => {
     f.watchdog.handle(event); f.watchdog.clear();
     expect(vi.getTimerCount()).toBe(0);
   });
-  it("laisse la bibliothèque dépasser 600 s puis interrompt à 1800 s", () => {
+  it("laisse la bibliothèque dépasser 1800 s puis interrompt à 9000 s", () => {
     const f = fixture(); f.watchdog.handle({ ...event, kind: "library" });
-    vi.advanceTimersByTime(600_000);
+    vi.advanceTimersByTime(1_800_000);
     expect(f.onTimeout).not.toHaveBeenCalled();
-    vi.advanceTimersByTime(1_199_000);
+    vi.advanceTimersByTime(7_199_000);
     expect(f.onTimeout).not.toHaveBeenCalled();
     vi.advanceTimersByTime(1000);
     expect(f.onTimeout).toHaveBeenCalledOnce();
-    expect(f.onTimeout.mock.calls[0][0].message).toContain("1800s");
+    expect(f.onTimeout.mock.calls[0][0].message).toContain("9000s");
     f.watchdog.clear();
     expect(vi.getTimerCount()).toBe(0);
   });

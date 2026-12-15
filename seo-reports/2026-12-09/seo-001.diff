@@ -1,0 +1,470 @@
+diff --git a/README.md b/README.md
+index 8977d5fe..373d9390 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ SAMI (**Système d’Archivage Multimédia Intégré**) est une médiathèque web privée permettant d’organiser, diffuser et suivre des films, séries et musiques depuis une seule interface.
+ 
+-La version actuelle est la **8.7.2**. Elle repose sur un backend Fastify, une interface React, Prisma avec MySQL, un pipeline vidéo FFmpeg/HLS et Socket.IO pour le retour en temps réel des traitements.
++La version actuelle est la **8.7.3**. Elle repose sur un backend Fastify, une interface React, Prisma avec MySQL, un pipeline vidéo FFmpeg/HLS et Socket.IO pour le retour en temps réel des traitements.
+ 
+ ## Fonctionnalités
+ 
+@@ -99,6 +99,11 @@ Les URL, les droits d'accès, les services et les contextes restent communs.
+ indique le mode réellement affiché. Aucun changement de BDD pour cette étape.
+ Voir [l'organisation et le contrat des interfaces](frontend/src/interfaces/README.md).
+ 
++## Nouveautés de la version 8.7.3
++
++- nom du site issu du build frontend pour les métadonnées HTML et les aperçus sociaux, afin de rester cohérent avec React malgré un nom de démarrage backend différent ;
++- [déploiement et validation du correctif SEO-001](docs/seo-001-site-name.md).
++
+ ## Nouveautés de la version 8.7.2
+ 
+ - JS/CSS précompressés en Brotli et gzip après chaque build et négociés par Fastify, avec repli vers les originaux ;
+@@ -205,7 +210,7 @@ le déploiement. Les détails sont dans la section « Génériques proposés par
+ 
+ Les consignes de déploiement, la migration et les limites sont détaillées dans [la documentation de la bibliothèque de voix](backend/docs/voice-library.md).
+ 
+-L’historique complet des versions, de la 6.1.0 à la 8.7.2, est disponible dans l’application à l’adresse `/updates` et dans `frontend/src/interfaces/classic/pages/UpdatesPage.js`.
++L’historique complet des versions, de la 6.1.0 à la 8.7.3, est disponible dans l’application à l’adresse `/updates` et dans `frontend/src/interfaces/classic/pages/UpdatesPage.js`.
+ 
+ ## Stack technique
+ 
+@@ -304,7 +309,7 @@ Les principales variables du backend sont :
+ | `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Connexion utilisée notamment par les sauvegardes |
+ | `JWT_SECRET` | Signature des jetons d’authentification |
+ | `NODE_ENV` | Environnement d’exécution ; doit valoir `production` sur les serveurs déployés |
+-| `APP_NAME` | Nom affiché au démarrage et dans les aperçus sociaux servis par le backend |
++| `APP_NAME` | Nom affiché au démarrage ; repli SEO pour les anciens builds sans métadonnées |
+ | `PORTS` | Port d’écoute du backend |
+ | `PUBLIC_URL`, `PUBLIC_HOST` | URL et hôte publics, utilisés par CORS, Socket.IO, Swagger et les URL canoniques des aperçus sociaux |
+ | `SAMI_INSTANCE_ROLE` | Rôle de l’installation : `clone` pour exporter ou `primary` pour recevoir |
+@@ -327,9 +332,12 @@ Les principales variables du backend sont :
+ | `USERNAMESUPERADMIN`, `PASSWORDSUPERADMIN`, `EMAILSUPERADMIN` | Compte super administrateur créé par le seed |
+ 
+ Le frontend utilise principalement `REACT_APP_URL_LOCAL`, `REACT_APP_NAME` et `REACT_APP_VER`.
+-Pour que les aperçus de partage restent cohérents, `APP_NAME` et `REACT_APP_NAME`
+-doivent porter le même nom, et `PUBLIC_URL` doit contenir en premier l'origine HTTPS
+-publique qui sert l'application.
++Le build produit `frontend/build/sami-build.json` avec uniquement le nom public
++`REACT_APP_NAME` et la version de l’interface. Le backend utilise ce nom pour le
++HTML et les aperçus sociaux ; `APP_NAME` reste indépendant pour le démarrage et
++sert de repli aux anciens builds. Déployer ce fichier avec le build complet.
++`PUBLIC_URL` doit contenir en premier l’origine HTTPS publique qui sert l’application.
++Voir [la procédure de cohérence du nom](docs/seo-001-site-name.md).
+ 
+ Ne versionnez jamais les fichiers `.env`, les secrets, les certificats privés ou les sauvegardes de production.
+ 
+diff --git a/backend/routes/socialPreviewRoutes.js b/backend/routes/socialPreviewRoutes.js
+index 100ed226..98bf46ce 100644
+--- a/backend/routes/socialPreviewRoutes.js
++++ b/backend/routes/socialPreviewRoutes.js
+@@ -1,5 +1,6 @@
+ import fs from "node:fs/promises";
+ import path from "node:path";
++import { resolveFrontendSiteName } from "../services/frontendBuildMetadata.js";
+ import { createPageShellSender } from "../services/pageSeoService.js";
+ import {
+   buildLectureSocialMeta, buildPersonSocialMeta,
+@@ -17,8 +18,8 @@ export function registerSocialPreviewRoute(server, {
+   sendPageShell = createPageShellSender({ frontendBuildRoot, appName, publicUrl }),
+ } = {}) {
+   const routes = [
+-    { path: "/lecture/:id", parse: parseLectureVideoId, load: loadMetadata, build: (content, id, origin) => buildLectureSocialMeta({ content, videoId: id, appName, publicOrigin: origin }) },
+-    { path: "/personnes/:id", parse: parsePersonId, load: loadPersonMetadata, build: (person, id, origin) => buildPersonSocialMeta({ person, personId: id, appName, publicOrigin: origin }) },
++    { path: "/lecture/:id", parse: parseLectureVideoId, load: loadMetadata, build: (content, id, origin, siteName) => buildLectureSocialMeta({ content, videoId: id, appName: siteName, publicOrigin: origin }) },
++    { path: "/personnes/:id", parse: parsePersonId, load: loadPersonMetadata, build: (person, id, origin, siteName) => buildPersonSocialMeta({ person, personId: id, appName: siteName, publicOrigin: origin }) },
+   ];
+   for (const route of routes) {
+     server.get(route.path, async (request, reply) => {
+@@ -34,7 +35,8 @@ export function registerSocialPreviewRoute(server, {
+         return sendPageShell(reply, pathname, 503);
+       }
+       if (!content) return sendPageShell(reply, pathname, 404);
+-      const meta = route.build(content, id, resolvePublicOrigin(publicUrl));
++      const siteName = await resolveFrontendSiteName(frontendBuildRoot, appName);
++      const meta = route.build(content, id, resolvePublicOrigin(publicUrl), siteName);
+       // Le build peut être remplacé sans redémarrage : ne pas garder ses anciens hashes.
+       const template = await fs.readFile(path.join(frontendBuildRoot, "index.html"), "utf8");
+       return reply.header("Cache-Control", "no-cache")
+diff --git a/backend/services/frontendBuildMetadata.js b/backend/services/frontendBuildMetadata.js
+new file mode 100644
+index 00000000..99e21850
+--- /dev/null
++++ b/backend/services/frontendBuildMetadata.js
+@@ -0,0 +1,17 @@
++import fs from "node:fs/promises";
++import path from "node:path";
++import { normalizeSiteName } from "../../frontend/src/seo/routePolicy.mjs";
++
++// Relire le nom à chaque requête, comme index.html : un build peut être remplacé
++// sans redémarrage. APP_NAME reste le repli pour les anciens builds.
++export async function resolveFrontendSiteName(frontendBuildRoot, fallbackName) {
++  try {
++    const metadata = JSON.parse(await fs.readFile(path.join(frontendBuildRoot, "sami-build.json"), "utf8"));
++    if (metadata?.schemaVersion === 1 && typeof metadata.siteName === "string" && metadata.siteName.trim()) {
++      return normalizeSiteName(metadata.siteName);
++    }
++  } catch (error) {
++    if (error.code !== "ENOENT" && !(error instanceof SyntaxError)) throw error;
++  }
++  return normalizeSiteName(fallbackName);
++}
+diff --git a/backend/services/pageSeoService.js b/backend/services/pageSeoService.js
+index 78a6ce39..8379a5fa 100644
+--- a/backend/services/pageSeoService.js
++++ b/backend/services/pageSeoService.js
+@@ -3,10 +3,13 @@ import path from "node:path";
+ import { buildRouteSeo, INDEXABLE_PAGE_PATHS } from "../../frontend/src/seo/routePolicy.mjs";
+ import { injectSocialMetaBlock, renderSocialMetaBlock, resolvePublicOrigin } from "./socialPreviewService.js";
+ 
++import { resolveFrontendSiteName } from "./frontendBuildMetadata.js";
++
+ export function createPageShellSender({ frontendBuildRoot, appName, publicUrl }) {
+   const origin = resolvePublicOrigin(publicUrl);
+   return async (reply, pathname, statusCode = 200) => {
+-    const meta = buildRouteSeo({ pathname, siteName: appName, origin, statusCode });
++    const siteName = await resolveFrontendSiteName(frontendBuildRoot, appName);
++    const meta = buildRouteSeo({ pathname, siteName, origin, statusCode });
+     let template = await fs.readFile(path.join(frontendBuildRoot, "index.html"), "utf8");
+     if (statusCode >= 400) {
+       const heading = statusCode >= 500 ? "Service temporairement indisponible" : "Page introuvable";
+diff --git a/backend/tests/frontendBuildMetadata.test.js b/backend/tests/frontendBuildMetadata.test.js
+new file mode 100644
+index 00000000..7ccd7af7
+--- /dev/null
++++ b/backend/tests/frontendBuildMetadata.test.js
+@@ -0,0 +1,97 @@
++import fs from "node:fs/promises";
++import os from "node:os";
++import path from "node:path";
++import { spawnSync } from "node:child_process";
++import { fileURLToPath } from "node:url";
++import { afterEach, beforeEach, describe, expect, it } from "vitest";
++import { createServer } from "../server/createServer.js";
++import { INDEXABLE_PAGE_PATHS, buildRouteSeo } from "../../frontend/src/seo/routePolicy.mjs";
++import { resolveFrontendSiteName } from "../services/frontendBuildMetadata.js";
++
++let root;
++let server;
++const script = fileURLToPath(new URL("../../frontend/scripts/write-build-metadata.cjs", import.meta.url));
++const writeMetadata = (metadata) => fs.writeFile(path.join(root, "build/sami-build.json"), JSON.stringify(metadata));
++beforeEach(async () => {
++  root = await fs.mkdtemp(path.join(os.tmpdir(), "sami-site-name-"));
++  await fs.mkdir(path.join(root, "build"));
++  await fs.mkdir(path.join(root, "uploads"));
++  await fs.writeFile(path.join(root, "package.json"), '{"name":"fixture","version":"1.0.0"}');
++  await fs.writeFile(path.join(root, "build/index.html"), '<html><head><meta name="sami-meta-start" content=""><title>SAMI</title><meta name="sami-meta-end" content=""></head><body><div id="root"></div></body></html>');
++});
++afterEach(async () => { await server?.close(); server = undefined; await fs.rm(root, { recursive: true, force: true }); });
++
++async function startServer() {
++  server = createServer({
++    frontendBuildRootPath: path.join(root, "build"), uploadsRootPath: path.join(root, "uploads"),
++    appName: "SAMI-LOCAL", publicUrl: "https://sami.example", publicHost: "sami.example",
++    loadSocialPreviewMetadata: async () => ({ type: "movie", video: { title: "Un film", summary: "Un résumé" } }),
++    loadPersonSocialPreviewMetadata: async () => ({ personId: 7, firstName: "Une", lastName: "Personne" }),
++  });
++  await server.ready();
++}
++
++describe("nom public issu du build frontend", () => {
++  it("produit uniquement le nom et la version avec la hiérarchie .env de React", async () => {
++    await fs.writeFile(path.join(root, ".env"), 'REACT_APP_NAME="Nom de base"\nREACT_APP_VER="8.7.3"\n');
++    await fs.writeFile(path.join(root, ".env.production.local"), 'REACT_APP_NAME="  Médiathèque & amis  "\n');
++    const env = { ...process.env, APP_NAME: "SAMI-LOCAL", REACT_APP_SECRET_TEST: "ne-pas-exporter", PRIVATE_SECRET_TEST: "ne-pas-exporter" };
++    delete env.REACT_APP_NAME; delete env.REACT_APP_VER; delete env.BUILD_PATH;
++    const result = spawnSync(process.execPath, [script], { cwd: root, env, encoding: "utf8" });
++    expect(result.status, result.stderr).toBe(0);
++    expect(JSON.parse(await fs.readFile(path.join(root, "build/sami-build.json"), "utf8"))).toEqual({ schemaVersion: 1, siteName: "Médiathèque & amis", version: "8.7.3" });
++    const cliResult = spawnSync(process.execPath, [script], { cwd: root, env: { ...env, REACT_APP_NAME: "Autre instance", REACT_APP_VER: "9.0.0" }, encoding: "utf8" });
++    expect(cliResult.status, cliResult.stderr).toBe(0);
++    expect(JSON.parse(await fs.readFile(path.join(root, "build/sami-build.json"), "utf8"))).toEqual({ schemaVersion: 1, siteName: "Autre instance", version: "9.0.0" });
++  });
++
++  it("aligne les cinq pages sur React malgré APP_NAME=SAMI-LOCAL", async () => {
++    await writeMetadata({ schemaVersion: 1, siteName: "SAMI", version: "8.7.3" });
++    await startServer();
++    for (const pathname of INDEXABLE_PAGE_PATHS) {
++      const response = await server.inject({ url: pathname });
++      const meta = buildRouteSeo({ pathname, siteName: "SAMI", origin: "https://sami.example" });
++      expect(response.statusCode).toBe(200);
++      expect(response.headers["x-robots-tag"]).toBe("index, follow");
++      expect(response.body).not.toContain("SAMI-LOCAL");
++      expect(response.body).toContain(`content="${meta.description.replaceAll("'", "&#39;")}"`);
++      expect(response.body).toContain(`href="${meta.canonicalUrl}"`);
++      expect(response.body).toContain('property="og:site_name" content="SAMI"');
++      expect(response.body).toContain('name="application-name" content="SAMI"');
++    }
++    for (const url of ["/lecture/42", "/personnes/7"]) {
++      const response = await server.inject({ url });
++      expect(response.statusCode).toBe(200);
++      expect(response.headers["x-robots-tag"]).toBe("noindex, nofollow");
++      expect(response.body).toContain('property="og:site_name" content="SAMI"');
++      expect(response.body).not.toContain("SAMI-LOCAL");
++    }
++    for (const url of ["/login", "/inconnue"]) {
++      const response = await server.inject({ url });
++      expect(response.headers["x-robots-tag"]).toBe("noindex, nofollow");
++      expect(response.body).not.toContain("SAMI-LOCAL");
++    }
++  });
++
++  it("relit le nom personnalisé quand le build est remplacé, y compris les aperçus", async () => {
++    await writeMetadata({ schemaVersion: 1, siteName: "SAMI" });
++    await startServer();
++    expect((await server.inject({ url: "/" })).body).toContain("<title data-rh=\"true\">SAMI</title>");
++    await writeMetadata({ schemaVersion: 1, siteName: '  Médiathèque & "amis"  ' });
++    for (const url of ["/", "/lecture/42", "/personnes/7"]) {
++      const response = await server.inject({ url });
++      expect(response.body).toContain('property="og:site_name" content="Médiathèque &amp; &quot;amis&quot;"');
++      expect(response.body).not.toContain("SAMI-LOCAL");
++    }
++  });
++
++  it("préserve le nom backend pour les anciens builds ou métadonnées invalides", async () => {
++    expect(await resolveFrontendSiteName(path.join(root, "build"), "Mon instance")).toBe("Mon instance");
++    for (const metadata of [null, { schemaVersion: 2, siteName: "Nouveau" }, { schemaVersion: 1, siteName: " " }, { schemaVersion: 1, siteName: 42 }]) {
++      await writeMetadata(metadata);
++      expect(await resolveFrontendSiteName(path.join(root, "build"), "Mon instance")).toBe("Mon instance");
++    }
++    await fs.writeFile(path.join(root, "build/sami-build.json"), "{");
++    expect(await resolveFrontendSiteName(path.join(root, "build"), "Mon instance")).toBe("Mon instance");
++  });
++});
+diff --git a/docs/seo-001-site-name.md b/docs/seo-001-site-name.md
+new file mode 100644
+index 00000000..85d7f0c6
+--- /dev/null
++++ b/docs/seo-001-site-name.md
+@@ -0,0 +1,66 @@
++# SEO-001 — cohérence du nom public, version 8.7.3
++
++## Correction
++
++L'audit du 9 décembre 2026 observe `SAMI-LOCAL` dans les titres/descriptions
++et cartes sociales du HTML public, puis `SAMI` après React. Le nom backend
++`APP_NAME` et le nom de build `REACT_APP_NAME` étaient indépendants.
++
++Après un build réussi, `npm run build` génère `frontend/build/sami-build.json`
++avec une liste fermée de champs : `schemaVersion`, `siteName` et `version`.
++La configuration est chargée avec le même module react-scripts que le build
++(priorité aux variables du processus, puis `.env.production.local`, `.env.local`,
++`.env.production` et `.env`). Aucun autre champ de l'environnement n'est exporté.
++
++Le serveur relit le nom du build à chaque réponse HTML et aperçu social,
++comme il relit déjà index.html. Les routes publiques, comptes, erreurs et aperçus
++utilisent donc le même nom que React. Les instances personnalisées conservent
++leur `REACT_APP_NAME`. `APP_NAME` garde son rôle au démarrage et sert de repli
++si le build ancien ne fournit pas de métadonnées valides. Une erreur de lecture
++autre qu'un fichier absent n'est pas masquée.
++
++## Déploiement cible SAMI
++
++La configuration privée du serveur public n'est pas accessible depuis ce
++checkout ; elle n'a pas été modifiée. Les réponses publiques ont établi le
++décalage, pas la révision Git ou les fichiers d'environnement du serveur.
++
++1. Après validation et autorisation de publication, préparer le build avec
++   `REACT_APP_NAME=SAMI` et `REACT_APP_VER=8.7.3`. Conserver les URL, secrets et
++   autres variables propres à l'environnement cible. Ne pas copier un `.env`
++   complet d'une autre machine. Vérifier également l'absence de surcharge de
++   ces deux valeurs dans le processus ou les fichiers `.env.production*`.
++2. Exécuter `npm run build` dans frontend. Vérifier que `sami-build.json` contient
++   `siteName: "SAMI"` et `version: "8.7.3"`. Ne pas relancer séparément la génération
++   de métadonnées avec un environnement différent de celui du build.
++3. Déployer le backend et le **build complet**, dont `sami-build.json` et les
++   variantes gzip/Brotli, ensemble. Une bascule atomique du répertoire de build
++   évite un mélange transitoire entre deux versions. Redémarrer le backend.
++4. Ne pas modifier automatiquement `APP_NAME` des autres installations. Il peut
++   rester différent pour identifier le processus ; le nom public suit le build.
++
++## Validation
++
++- Backend : tests `frontendBuildMetadata`, `pageSeoRoutes`, `socialPreviewRoute`,
++  `socialPreviewService`, `serverFactory` et `frontendAssetDelivery`.
++- Frontend : tests `MetaUpdater`, `UpdatesPage`, métadonnées vidéo/personne et
++  routage ; build complet et `git diff --check`.
++- Cas de régression : un backend nommé SAMI-LOCAL et un build nommé SAMI donnent
++  SAMI dans les cinq pages publiques et les aperçus vidéo/personne.
++- Vérifier les réponses HTTP puis le DOM et la navigation interne sur `/`,
++  `/updates`, `/politique-confidentialite`, `/conditions-utilisation`,
++  `/conformite-donnees` : titres/descriptions/OG/Twitter identiques, une canonique
++  propre à chaque page, aucun SAMI-LOCAL pour l'instance publique.
++- Vérifier `noindex` des comptes et des aperçus, sitemap limité aux cinq URL,
++  vraies 404, nom personnalisé et remplacement d'un build sans redémarrage.
++
++Les tests locaux ne prouvent pas le déploiement. Attendre la publication autorisée,
++la mise à jour par l'utilisateur et son message « check » avant la validation publique.
++Aucun contenu privé supplémentaire n'est indexé. Ce correctif n'ajoute ni rendu
++serveur du contenu ni données structurées (SEO-005 et SEO-007 non approuvés).
++
++## Retour arrière
++
++Restaurer ensemble backend et build antérieurs. Sans fichier de métadonnées
++valide, le comportement ancien utilise APP_NAME : aligner ce nom avec le build
++pour éviter le retour de l'incohérence. Aucune migration de données.
+diff --git a/docs/seo-lot-a.md b/docs/seo-lot-a.md
+index 63b33db3..9a5a78f9 100644
+--- a/docs/seo-lot-a.md
++++ b/docs/seo-lot-a.md
+@@ -30,7 +30,9 @@ contournant Fastify ne bénéficie pas de cette politique. Son bloc par défaut
+ volontairement hors index pour éviter l'indexation d'un shell générique.
+ 
+ Conserver la première origine HTTPS publique dans `PUBLIC_URL` du backend et le
+-même nom d'application dans `APP_NAME` et `REACT_APP_NAME`. Construire le frontend
++même nom d'application dans `APP_NAME` et `REACT_APP_NAME` pour les builds anciens.
++À partir de 8.7.3, le nom public suit le build frontend ; voir
++[SEO-001](seo-001-site-name.md). Construire le frontend
+ avec les variables de l'environnement cible, dont `REACT_APP_VER=8.7.1` ; ne pas
+ publier les variables, adresses ou builds propres à une autre machine.
+ 
+diff --git a/frontend/.env.exemple b/frontend/.env.exemple
+index a3cb305d..6abac756 100644
+--- a/frontend/.env.exemple
++++ b/frontend/.env.exemple
+@@ -1,5 +1,5 @@
+ REACT_APP_URL_LOCAL="https://localhost:1234"
+ REACT_APP_NAME="SAMI"
+-REACT_APP_VER="8.7.2"
++REACT_APP_VER="8.7.3"
+ REACT_APP_URL_CLONE="https://example.com"
+ REACT_APP_NAME_CLONE_URL="SAMI"
+diff --git a/frontend/package-lock.json b/frontend/package-lock.json
+index a763b8b7..3cc1f983 100644
+--- a/frontend/package-lock.json
++++ b/frontend/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "frontend",
+-  "version": "8.7.2",
++  "version": "8.7.3",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "frontend",
+-      "version": "8.7.2",
++      "version": "8.7.3",
+       "dependencies": {
+         "@headlessui/react": "^2.2.4",
+         "@heroicons/react": "^2.2.0",
+diff --git a/frontend/package.json b/frontend/package.json
+index 65360450..4b4a074f 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "frontend",
+-  "version": "8.7.2",
++  "version": "8.7.3",
+   "private": true,
+   "dependencies": {
+     "@headlessui/react": "^2.2.4",
+@@ -25,7 +25,7 @@
+     "build:css": "tailwindcss -i ./src/tailwind.css -o ./src/tailwind.generated.css --optimize && node ./scripts/normalize-tailwind-css.js",
+     "start": "concurrently \"tailwindcss -i ./src/tailwind.css -o ./src/tailwind.generated.css --optimize --watch\" \"react-scripts start\"",
+     "build": "npm run build:css && react-scripts build",
+-    "postbuild": "node scripts/precompress-assets.mjs",
++    "postbuild": "node scripts/write-build-metadata.cjs && node scripts/precompress-assets.mjs",
+     "test": "react-scripts test",
+     "eject": "react-scripts eject"
+   },
+diff --git a/frontend/scripts/write-build-metadata.cjs b/frontend/scripts/write-build-metadata.cjs
+new file mode 100644
+index 00000000..8efc6df8
+--- /dev/null
++++ b/frontend/scripts/write-build-metadata.cjs
+@@ -0,0 +1,23 @@
++const fs = require("node:fs/promises");
++const path = require("node:path");
++
++// Charger exactement la même hiérarchie .env.production/.env que react-scripts.
++process.env.NODE_ENV = "production";
++const getClientEnvironment = require("react-scripts/config/env");
++const paths = require("react-scripts/config/paths");
++
++async function main() {
++  const { normalizeSiteName } = await import("../src/seo/routePolicy.mjs");
++  const { raw } = getClientEnvironment();
++  // Liste fermée : ne jamais sérialiser l'environnement de build.
++  const metadata = {
++    schemaVersion: 1,
++    siteName: normalizeSiteName(raw.REACT_APP_NAME),
++    version: raw.REACT_APP_VER || require("../package.json").version,
++  };
++  const target = path.join(paths.appBuild, "sami-build.json");
++  await fs.writeFile(target + ".tmp", JSON.stringify(metadata) + "\n");
++  await fs.rename(target + ".tmp", target);
++}
++
++main().catch((error) => { console.error(error.message); process.exitCode = 1; });
+diff --git a/frontend/src/interfaces/classic/pages/UpdatesPage.js b/frontend/src/interfaces/classic/pages/UpdatesPage.js
+index 97de1241..4355f9c7 100644
+--- a/frontend/src/interfaces/classic/pages/UpdatesPage.js
++++ b/frontend/src/interfaces/classic/pages/UpdatesPage.js
+@@ -1,6 +1,20 @@
+ import React, { useEffect, useState } from "react";
+ 
+ const updates = [
++  {
++    "version": "8.7.3",
++    "title": "Un nom de site cohérent avant et après le chargement",
++    "date": "9 décembre 2026",
++    "sections": [
++      {
++        "title": "Conserver le nom de l’interface",
++        "items": [
++          "Les titres, descriptions et aperçus de partage utilisent le nom de l’interface dès la première réponse du serveur, puis pendant la navigation.",
++          "Les noms personnalisés des autres installations restent possibles. Les pages proposées aux moteurs et les accès réservés conservent leurs règles."
++        ]
++      }
++    ]
++  },
+   {
+     "version": "8.7.2",
+     "title": "Chargement plus léger des pages et des affiches",
+diff --git a/frontend/src/interfaces/classic/pages/UpdatesPage.test.js b/frontend/src/interfaces/classic/pages/UpdatesPage.test.js
+index e7a1d4b3..24eeaa06 100644
+--- a/frontend/src/interfaces/classic/pages/UpdatesPage.test.js
++++ b/frontend/src/interfaces/classic/pages/UpdatesPage.test.js
+@@ -9,16 +9,17 @@ describe("UpdatesPage", () => {
+     const navigation = screen.getByRole("navigation", {
+       name: "Navigation des mises a jour",
+     });
+-    const latestVersionLink = screen.getByRole("link", { name: /Version 8\.7\.2/ });
++    const latestVersionLink = screen.getByRole("link", { name: /Version 8\.7\.3/ });
+ 
+     expect(navigation).toContainElement(latestVersionLink);
+-    expect(latestVersionLink).toHaveAttribute("href", "#version-8-7-2");
++    expect(latestVersionLink).toHaveAttribute("href", "#version-8-7-3");
+     expect(
+       screen.getByRole("article", {
+-        name: /Chargement plus léger des pages et des affiches/,
++        name: /Un nom de site cohérent avant et après le chargement/,
+       })
+-    ).toHaveAttribute("data-version", "8.7.2");
++    ).toHaveAttribute("data-version", "8.7.3");
+     expect(latestVersionLink).toHaveAttribute("aria-current", "location");
++    expect(screen.getByRole("link", { name: /Version 8\.7\.2/ })).toHaveAttribute("href", "#version-8-7-2");
+     expect(screen.getByRole("link", { name: /Version 8\.7\.1/ })).toHaveAttribute("href", "#version-8-7-1");
+     expect(screen.getByRole("link", { name: /Version 8\.7\.0/ })).toHaveAttribute("href", "#version-8-7-0");
+     expect(screen.getByRole("link", { name: /Version 8\.6\.0/ })).toHaveAttribute("href", "#version-8-6-0");
+diff --git a/frontend/src/seo/routePolicy.mjs b/frontend/src/seo/routePolicy.mjs
+index 8e610e57..72ecae87 100644
+--- a/frontend/src/seo/routePolicy.mjs
++++ b/frontend/src/seo/routePolicy.mjs
+@@ -41,8 +41,10 @@ export function getSeoRoute(pathname) {
+   return { path, dynamic: true, indexable: false };
+ }
+ 
++export const normalizeSiteName = (value) => String(value || "SAMI").replace(/\s+/g, " ").trim() || "SAMI";
++
+ export function buildRouteSeo({ pathname, siteName = "SAMI", origin, statusCode = 200 }) {
+-  const name = String(siteName || "SAMI").replace(/\s+/g, " ").trim() || "SAMI";
++  const name = normalizeSiteName(siteName);
+   const route = getSeoRoute(pathname);
+   const unavailable = statusCode >= 500;
+   const missing = !route || statusCode === 404;

@@ -2122,7 +2122,7 @@ def guarded_voice_operation(operation, *, workspace, profile, speaker, source_st
     """The Node supervisor owns the deadline, even if Python/CUDA stops responding."""
     if os.environ.get("SAMI_DUBBING_WATCHDOG_PROTOCOL") != "1":
         raise DubbingInputQualityError("R5-R1 nécessite le superviseur SAMI mis à jour ; génération directe non protégée refusée.")
-    timeout_seconds = {"sample": 180, "cue": 600, "library": 1800, "watermark": 60}[kind]
+    timeout_seconds = {"sample": 180, "cue": 600, "library": 9000, "watermark": 60}[kind]
     identity = uuid.uuid4().hex
     report = {
         "schemaVersion": 1, "pipelineVersion": profile, "id": identity,

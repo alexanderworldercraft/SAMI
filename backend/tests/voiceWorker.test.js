@@ -24,7 +24,7 @@ describe("worker de répliques", () => {
     const job = lease();
     signedFetch.mockResolvedValueOnce({ lease: job }).mockResolvedValue({ ready: true });
     runAiDubbingCommand.mockImplementation(async (command, args, { cwd, timeoutMs }) => {
-      expect(timeoutMs).toBe(100 * 60 * 1000);
+      expect(timeoutMs).toBe(500 * 60 * 1000);
       expect(command).toBe("/configured-dubbing");
       expect(args.slice(0, 2)).toEqual(["--phase", "voice"]);
       const input = JSON.parse(fs.readFileSync(args[3], "utf8"));
@@ -35,7 +35,7 @@ describe("worker de répliques", () => {
       fs.writeFileSync(args[5], JSON.stringify({ audioPath, watermarked: true, watermarkConfidence: 0.9 }));
     });
     await runVoiceLease({ config: { workRoot: root, command: "/configured-dubbing" } });
-    expect(signedFetch).toHaveBeenLastCalledWith(expect.objectContaining({ path: `/api/internal/voices/${job.id}/finish`, body: expect.objectContaining({ token: job.token, watermarked: true, watermarkConfidence: 0.9 }) }));
+    expect(signedFetch).toHaveBeenLastCalledWith(expect.objectContaining({ path: `/api/internal/voices/${job.id}/finish`, timeoutMs: 10 * 60 * 1000, body: expect.objectContaining({ token: job.token, watermarked: true, watermarkConfidence: 0.9 }) }));
     expect(fs.existsSync(path.join(root, "voices", job.id))).toBe(false);
   });
   it("transcrit un original avec le moteur des sous-titres sans lancer Qwen", async () => {

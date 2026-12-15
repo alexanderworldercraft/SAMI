@@ -1,0 +1,88 @@
+[
+  {
+    "url": "/",
+    "status": 200,
+    "robots": "index, follow",
+    "contentType": "text/html; charset=utf-8",
+    "title": "SAMI",
+    "h1": 0,
+    "canonicalCount": 1
+  },
+  {
+    "url": "/updates",
+    "status": 200,
+    "robots": "index, follow",
+    "contentType": "text/html; charset=utf-8",
+    "title": "Mises à jour - SAMI",
+    "h1": 0,
+    "canonicalCount": 1
+  },
+  {
+    "url": "/politique-confidentialite",
+    "status": 200,
+    "robots": "index, follow",
+    "contentType": "text/html; charset=utf-8",
+    "title": "Politique de confidentialité - SAMI",
+    "h1": 0,
+    "canonicalCount": 1
+  },
+  {
+    "url": "/conditions-utilisation",
+    "status": 200,
+    "robots": "index, follow",
+    "contentType": "text/html; charset=utf-8",
+    "title": "Conditions d&#39;utilisation - SAMI",
+    "h1": 0,
+    "canonicalCount": 1
+  },
+  {
+    "url": "/conformite-donnees",
+    "status": 200,
+    "robots": "index, follow",
+    "contentType": "text/html; charset=utf-8",
+    "title": "Conformité des données - SAMI",
+    "h1": 0,
+    "canonicalCount": 1
+  },
+  {
+    "url": "/login",
+    "status": 200,
+    "robots": "noindex, nofollow",
+    "contentType": "text/html; charset=utf-8",
+    "title": "Connexion - SAMI",
+    "h1": 0,
+    "canonicalCount": 1
+  },
+  {
+    "url": "/sitemap.xml",
+    "status": 200,
+    "contentType": "application/xml; charset=utf-8",
+    "h1": 0,
+    "canonicalCount": 0
+  },
+  {
+    "url": "/robots.txt",
+    "status": 200,
+    "contentType": "text/plain; charset=utf-8",
+    "h1": 0,
+    "canonicalCount": 0
+  },
+  {
+    "url": "/audit-inconnue",
+    "status": 404,
+    "robots": "noindex, nofollow",
+    "contentType": "text/html; charset=utf-8",
+    "title": "Page introuvable - SAMI",
+    "h1": 1,
+    "canonicalCount": 0
+  },
+  {
+    "url": "/lecture/0",
+    "status": 404,
+    "robots": "noindex, nofollow",
+    "contentType": "text/html; charset=utf-8",
+    "title": "Page introuvable - SAMI",
+    "h1": 1,
+    "canonicalCount": 0
+  }
+]

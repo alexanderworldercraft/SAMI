@@ -104,7 +104,7 @@ export async function queueReplica({ originalId, body, userId, database = prisma
   if (models.voiceMode === "faithful" && !original.Text?.trim()) fail("Le mode fidèle exige la transcription exacte de l’original.");
   return database.voiceAudio.create({ data: {
     VoiceAudioID: crypto.randomUUID(), PersonneID: original.PersonneID, OriginalID: originalId, Kind: "AI",
-    Title: textField(body.title, "Titre", 191), Text: textField(body.text, "Texte à prononcer", 500), Language: languageField(body.language),
+    Title: textField(body.title, "Titre", 191), Text: textField(body.text, "Texte à prononcer", 2500), Language: languageField(body.language),
     Status: "QUEUED", Models: models, CreatedBy: userId, AuthorizedBy: original.AuthorizedBy, AuthorizedAt: original.AuthorizedAt, AuthorizationNote: original.AuthorizationNote,
   }, include: voiceInclude });
 }

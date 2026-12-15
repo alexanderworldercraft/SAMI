@@ -44,6 +44,15 @@ describe("choix du mode vocal", () => {
     expect(database.aiDubbingJob.create).not.toHaveBeenCalled();
   });
 
+  it("accepte 2500 caractères et refuse 2501 avant la mise en file", async () => {
+    const database = { voiceAudio: { findFirst: vi.fn(async () => ({ Text: "Référence", PersonneID: 4 })), create: vi.fn(async ({ data }) => data) } };
+    const request = { originalId: "original", body: { title: "Longue réplique", text: "x".repeat(2500), language: "fr" }, userId: 7, database };
+    expect((await queueReplica(request)).Text).toHaveLength(2500);
+    database.voiceAudio.create.mockClear();
+    await expect(queueReplica({ ...request, body: { ...request.body, text: "x".repeat(2501) } })).rejects.toMatchObject({ statusCode: 400 });
+    expect(database.voiceAudio.create).not.toHaveBeenCalled();
+  });
+
   it("refuse le mode fidèle sans transcription de l’original", async () => {
     const database = { voiceAudio: { findFirst: vi.fn(async () => ({ Text: "" })), create: vi.fn() } };
     await expect(queueReplica({ originalId: "original", body: { voiceMode: "faithful" }, database })).rejects.toThrow(/transcription exacte/);

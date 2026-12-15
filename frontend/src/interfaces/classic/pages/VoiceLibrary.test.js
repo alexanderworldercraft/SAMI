@@ -61,6 +61,7 @@ test("une référence existante préremplit la présentation et conserve les tex
   fireEvent.click(await screen.findByRole("button", { name: "Utiliser comme référence" }));
   const text = screen.getByLabelText(/Texte à prononcer/);
   expect(text).toHaveValue(VOICE_PRESENTATION_TEXT.fr);
+  expect(text).toHaveAttribute("maxlength", "2500");
   fireEvent.change(screen.getByLabelText("Langue"), { target: { value: "en" } });
   expect(text).toHaveValue(VOICE_PRESENTATION_TEXT.en);
   fireEvent.change(text, { target: { value: "Mon texte personnalisé." } });
@@ -69,7 +70,7 @@ test("une référence existante préremplit la présentation et conserve les tex
   fireEvent.click(screen.getByRole("button", { name: "Rétablir le texte de présentation" }));
   expect(text).toHaveValue(VOICE_PRESENTATION_TEXT.ja);
   expect(api.post).not.toHaveBeenCalled();
-  for (const presentation of Object.values(VOICE_PRESENTATION_TEXT)) expect(presentation.length).toBeLessThanOrEqual(500);
+  for (const presentation of Object.values(VOICE_PRESENTATION_TEXT)) expect(presentation.length).toBeLessThanOrEqual(2500);
 });
 test("ajoute un original depuis la fiche personne sans générer de réplique", async () => {
   api.get.mockImplementation(url => Promise.resolve({ data: url === "/voices/config" ? { workerReady: true } : url === "/people" ? [{ PersonneID: 7, Prenom: "Voix", Nom: "Exemple" }] : { items: [], admin: true, pages: 1 } }));
@@ -118,10 +119,11 @@ test("corrige les informations d’un audio IA sans demander de génération", a
   fireEvent.click(await screen.findByRole("button", { name: "Modifier" }));
   fireEvent.change(screen.getByLabelText("Titre"), { target: { value: "Titre corrigé" } });
   fireEvent.change(screen.getByLabelText("Langue"), { target: { value: "en" } });
-  fireEvent.change(screen.getByLabelText("Texte de l’audio"), { target: { value: "Bonsoir" } });
+  expect(screen.getByLabelText("Texte de l’audio")).toHaveAttribute("maxlength", "2500");
+  fireEvent.change(screen.getByLabelText("Texte de l’audio"), { target: { value: "x".repeat(2500) } });
   expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
   await act(async () => fireEvent.submit(screen.getByRole("form", { name: "Modifier une voix" })));
-  expect(api.patch).toHaveBeenCalledWith("/voices/voice-1", { title: "Titre corrigé", text: "Bonsoir", language: "en" });
+  expect(api.patch).toHaveBeenCalledWith("/voices/voice-1", { title: "Titre corrigé", text: "x".repeat(2500), language: "en" });
   expect(api.post).not.toHaveBeenCalled();
 });
 test("supprimer demande confirmation et annuler ne fait aucun appel", async () => {

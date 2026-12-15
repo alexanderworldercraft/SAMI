@@ -95,7 +95,7 @@ function ReplicaForm({ original, onSaved, onClose }) {
       setLanguage(next);
     }} />
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm"><p>Le texte de présentation est proposé par défaut. Vous pouvez le modifier librement.</p><button type="button" className="text-sky-700 underline dark:text-sky-300" onClick={() => setText(VOICE_PRESENTATION_TEXT[language])}>Rétablir le texte de présentation</button></div>
-    <label className="grid gap-2 text-sm">Texte à prononcer · {text.length}/500<textarea required maxLength={500} rows={4} className={inputClass} value={text} onChange={e => setText(e.target.value)} /></label>
+    <label className="grid gap-2 text-sm">Texte à prononcer · {text.length}/2500<textarea required maxLength={2500} rows={4} className={inputClass} value={text} onChange={e => setText(e.target.value)} /></label>
     {error && <p role="alert" className="text-red-600 dark:text-red-400">{error}</p>}
     <div className="flex gap-3"><button disabled={busy} className={buttonClass}>{busy ? "Envoi…" : "Générer la réplique"}</button><button type="button" onClick={onClose}>Annuler</button></div>
   </form>;
@@ -127,7 +127,7 @@ function EditVoiceForm({ item, onSaved, onClose }) {
     <label className="grid gap-2 text-sm">Titre<input required maxLength={191} className={inputClass} value={title} onChange={e => setTitle(e.target.value)} /></label>
     <LanguageSelect value={language} onChange={setLanguage} />
     {item.kind === "AI" && <VoiceModeSelect value={voiceMode} onChange={setVoiceMode} allowLegacy={!item.voiceMode} />}
-    <label className="grid gap-2 text-sm">{item.kind === "AI" ? "Texte de l’audio" : "Transcription exacte"}<textarea required={item.kind === "AI"} maxLength={item.kind === "AI" ? 500 : 1000} rows={4} className={inputClass} value={text} onChange={e => setText(e.target.value)} /></label>
+    <label className="grid gap-2 text-sm">{item.kind === "AI" ? "Texte de l’audio" : "Transcription exacte"}<textarea required={item.kind === "AI"} maxLength={item.kind === "AI" ? 2500 : 1000} rows={4} className={inputClass} value={text} onChange={e => setText(e.target.value)} /></label>
     {item.kind === "ORIGINAL" && <p className="text-sm">Corrigez la transcription des paroles présentes dans l’enregistrement.</p>}
     {item.kind === "ORIGINAL" && <label className="grid gap-2 text-sm">Justificatif d’autorisation<textarea required maxLength={2000} className={inputClass} value={note} onChange={e => setNote(e.target.value)} /></label>}
     {authorizationChanged && <label className="flex items-start gap-3 text-sm"><input required type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} />Je confirme disposer de l’autorisation décrite pour utiliser cette voix.</label>}

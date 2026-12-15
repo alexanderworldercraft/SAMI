@@ -33,8 +33,12 @@ class VoiceLibraryContract(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 validate_request({**self.payload, "models": {**self.payload["models"], key: "other"}}, self.install, self.runtime)
 
+    def test_accepts_text_up_to_2500_characters(self):
+        text = "x" * 2500
+        self.assertEqual(validate_request({**self.payload, "text": text}, self.install, self.runtime)[0], text)
+
     def test_invalid_text_and_language_are_rejected(self):
-        for changed in [{"text": ""}, {"text": "x" * 501}, {"language": "xx"}]:
+        for changed in [{"text": ""}, {"text": "x" * 2501}, {"language": "xx"}]:
             with self.assertRaises(ValueError):
                 validate_request({**self.payload, **changed}, self.install, self.runtime)
 

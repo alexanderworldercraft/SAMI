@@ -2,7 +2,7 @@ import { getCreditActions } from "../../../utils/videoCredits";
 import React, { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
 import { redirectToLoginForExpiredSession } from "../../../utils/authSession";
-import { ArrowLeftIcon, GlobeAltIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftIcon, ArrowPathRoundedSquareIcon, GlobeAltIcon } from "@heroicons/react/24/outline";
 import { CheckIcon, Cog6ToothIcon } from "@heroicons/react/24/solid";
 import api from "../../../services/api";
 import { AI_PREFERENCE_CHANGED_EVENT } from "../../../constants/aiFeatures";
@@ -208,6 +208,7 @@ const VideoPlayer = ({
   const [selectedLevel, setSelectedLevel] = useState(-1);
   const [aspectRatio, setAspectRatio] = useState(16 / 9);
   const [playerSize, setPlayerSize] = useState({ width: 0, height: 0 });
+  const [loopEnabled, setLoopEnabled] = useState(false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [bufferedTime, setBufferedTime] = useState(0);
@@ -287,6 +288,10 @@ const VideoPlayer = ({
 
   // ✅ 1 seule fois par chargement de page (par vidéo affichée)
   const hasLoggedFirstPlayRef = useRef(false);
+
+  useEffect(() => {
+    setLoopEnabled(false);
+  }, [video?.VideoID]);
 
   // Reset du flag à chaque changement de vidéo (si le composant reste monté)
   useEffect(() => {
@@ -1711,6 +1716,7 @@ const VideoPlayer = ({
           data-video-id={video.VideoID}
           crossOrigin="use-credentials"
           className="relative z-10 w-full h-full rounded-xl xl:rounded-2xl object-contain block"
+          loop={loopEnabled}
           preload="auto"
           playsInline
         />
@@ -1861,6 +1867,20 @@ const VideoPlayer = ({
             </span>
 
             <span className="flex-1" />
+
+            <button
+              type="button"
+              data-remote-action
+              aria-label="Lecture en boucle"
+              aria-pressed={loopEnabled}
+              title={loopEnabled ? "Désactiver la lecture en boucle" : "Activer la lecture en boucle"}
+              onClick={() => setLoopEnabled((enabled) => !enabled)}
+              className={`flex h-8 w-8 items-center justify-center rounded p-1 hover:bg-white/15 ${
+                loopEnabled ? "bg-sky-500/25 text-sky-300" : "text-white/90"
+              }`}
+            >
+              <ArrowPathRoundedSquareIcon className="h-6 w-6" aria-hidden="true" />
+            </button>
 
             <div data-player-settings="true" className="relative">
               {settingsMenuOpen && (

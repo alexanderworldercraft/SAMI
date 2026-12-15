@@ -17,7 +17,7 @@ export async function runVoiceLease({ config, signal }) {
   const controller = new AbortController();
   const abort = () => controller.abort(signal?.reason);
   if (signal?.aborted) abort(); else signal?.addEventListener("abort", abort, { once: true });
-  const request = (suffix, body) => signedFetch({ method: "POST", path: `/api/internal/voices/${lease.id}/${suffix}`, body: { token: lease.token, ...body }, signal: controller.signal });
+  const request = (suffix, body) => signedFetch({ method: "POST", path: `/api/internal/voices/${lease.id}/${suffix}`, body: { token: lease.token, ...body }, ...(suffix === "finish" ? { timeoutMs: 10 * 60 * 1000 } : {}), signal: controller.signal });
   let renewing = false;
   const timer = setInterval(async () => {
     if (renewing) return;
@@ -39,7 +39,7 @@ export async function runVoiceLease({ config, signal }) {
     const inputPath = path.join(workspace, "input.json");
     const outputPath = path.join(workspace, "output.json");
     await fs.promises.writeFile(inputPath, JSON.stringify({ ...lease, reference: undefined, referencePath }), { mode: 0o600 });
-    await runAiDubbingCommand(config.command, ["--phase", "voice", "--input", inputPath, "--output", outputPath], { cwd: workspace, signal: controller.signal, timeoutMs: 100 * 60 * 1000 });
+    await runAiDubbingCommand(config.command, ["--phase", "voice", "--input", inputPath, "--output", outputPath], { cwd: workspace, signal: controller.signal, timeoutMs: 500 * 60 * 1000 });
     const result = JSON.parse(await fs.promises.readFile(outputPath, "utf8"));
     const audioPath = path.resolve(result.audioPath);
     // Python resolves junctions and may normalize the drive letter on Windows.
@@ -48,7 +48,7 @@ export async function runVoiceLease({ config, signal }) {
       fs.promises.realpath(workspace), fs.promises.realpath(audioPath), fs.promises.lstat(audioPath),
     ]);
     if (!isDirectVoiceOutput(realWorkspace, realAudioPath) || audioInfo.isSymbolicLink() || !audioInfo.isFile()) throw new Error("Sortie vocale hors du dossier autorisé.");
-    if ((await fs.promises.stat(audioPath)).size > 15 * 1024 * 1024) throw new Error("Réplique trop volumineuse.");
+    if ((await fs.promises.stat(audioPath)).size > 75 * 1024 * 1024) throw new Error("Réplique trop volumineuse.");
     await request("finish", { audio: (await fs.promises.readFile(audioPath)).toString("base64"), voiceMode: result.voiceMode, watermarked: result.watermarked, watermarkConfidence: result.watermarkConfidence });
   } catch (error) {
     if (!controller.signal.aborted) await request("finish", { error: String(error.message).slice(0, 4000) }).catch(() => {});

@@ -5,7 +5,7 @@ from pathlib import Path
 def validate_request(payload, install, runtime):
     text = str(payload.get("text") or "").strip()
     language = payload.get("language")
-    if not text or len(text) > 500 or language not in runtime.SUPPORTED_LANGUAGES:
+    if not text or len(text) > 2500 or language not in runtime.SUPPORTED_LANGUAGES:
         raise ValueError("Texte ou langue de la réplique invalide.")
     models = payload.get("models") or {}
     profile = runtime.resolve_dubbing_profile(models.get("pipeline"))
@@ -47,7 +47,7 @@ def process_voice(input_path, output_path, root, runtime):
     engine = runtime.load_voice_model(install, {"SPEAKER_00": reference}, voice_mode=voice_mode)
     quality_model = runtime.load_quality_model(install)
     raw = workspace / "raw.wav"
-    cue = {"speaker": "SPEAKER_00", "text": text, "start": 0, "end": 180}
+    cue = {"speaker": "SPEAKER_00", "text": text, "start": 0, "end": 900}
     rejected_attempts = []
     for attempt in range(3):
         runtime.seed_synthesis(cue, payload["referenceSha256"], attempt, profile)
@@ -57,7 +57,7 @@ def process_voice(input_path, output_path, root, runtime):
         )
         runtime.save_generated_audio(waveform, rate, raw)
         duration = sf.info(raw).duration
-        if duration <= 0 or duration > 180:
+        if duration <= 0 or duration > 900:
             raise ValueError("La réplique dépasse la durée autorisée.")
         recognized = runtime.transcribe_quality(quality_model, raw, language)
         activity = runtime.generated_audio_activity(raw)
